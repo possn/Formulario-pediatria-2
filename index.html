@@ -541,6 +541,26 @@ html,body{font-family:var(--sans);font-feature-settings:'tnum' 1,'lnum' 1}
 .perf-range div:first-child{color:var(--mist)}
 .perf-range div:last-child{color:var(--brass-lt)}
 
+
+/* calculadora de perfusão: modos */
+.perf-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 18px 0}
+.perf-tab{font:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--mist);
+  border-radius:14px;padding:10px 8px;font-size:15px;font-weight:600;line-height:1.2;text-align:center;-webkit-appearance:none}
+.perf-tab small{display:block;font-size:11.5px;font-weight:400;margin-top:3px;color:#7f9aa2}
+.perf-tab.on{background:rgba(176,138,74,.18);border-color:var(--brass);color:var(--brass-lt)}
+.perf-tab.on small{color:var(--mist)}
+.perf-qrow{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:6px}
+.perf-qrow>*{min-width:0;width:100%;box-sizing:border-box}
+.perf-qsel{padding-left:9px;padding-right:20px;font-size:15px;background-position:right 7px center}
+.perf-qrow .perf-inp{padding-left:2px;padding-right:2px}
+.perf-prep{margin-top:12px;border-radius:12px;background:rgba(176,138,74,.12);border:1px solid rgba(176,138,74,.45);padding:4px 14px;text-align:left}
+.perf-prep-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;color:var(--mist)}
+.perf-prep-row:last-child{border-bottom:none}
+.perf-prep-row strong{color:var(--paper);font-size:19px;font-weight:600}
+.perf-prep-row.tot strong{color:var(--brass-lt)}
+.perf-st-ok{color:#8fd6a5!important}.perf-st-lo{color:#e8d6ac!important}.perf-st-hi{color:#ff9d92!important}
+.perf-range small{color:#7f9aa2;font-size:11.5px}
+
 /* restantes ecrãs */
 #s-cp,#s-src{padding-top:22px}
 .ptit,.src-title{font-size:30px;font-weight:500;letter-spacing:-.012em;color:var(--navy)}
@@ -1489,6 +1509,7 @@ var PERF_UNITS = [
   {l:'mcg/kg/h'},
   {l:'mg/kg/h'},
   {l:'UI/kg/h'},
+  {l:'mUI/kg/min'},
 ];
 
 // Maximum safe concentrations (mg/ml) per drug and access type
@@ -1545,6 +1566,7 @@ var PERF_UNIT_DEFAULT = {
   'midazolam':'mg/kg/h','morfina':'mg/kg/h','ketamina':'mg/kg/h',
   'propofol':'mg/kg/h','cisatracurio':'mg/kg/h','furosemida':'mg/kg/h',
   'metadona_desmame':'mg/kg/h',
+  'insulina':'UI/kg/h','vasopressina':'mUI/kg/min',
 };
 
 function perfUnitIdx(drugId) {
@@ -1607,83 +1629,192 @@ function checkConc(drugId, conc_mgml) {
   }
 }
 
+// ── Conversões base: tudo em mg (ou UI) por kg por hora ──────────────────────
+// ui: 0 mcg/kg/min · 1 mcg/kg/h · 2 mg/kg/h · 3 UI/kg/h
+function perfDoseToBase(dose, ui){
+  if(ui===0) return dose*60/1000;
+  if(ui===1) return dose/1000;
+  if(ui===4) return dose*60/1000;
+  return dose;
+}
+function perfBaseToDose(base, ui){
+  if(ui===0) return base*1000/60;
+  if(ui===1) return base*1000;
+  if(ui===4) return base*1000/60;
+  return base;
+}
+function perfFmtNum(x){
+  var a=Math.abs(x), s;
+  if(a>=100) s=Math.round(x);
+  else if(a>=10) s=Math.round(x*10)/10;
+  else if(a>=1) s=Math.round(x*100)/100;
+  else if(a>=0.01) s=Math.round(x*1000)/1000;
+  else s=Math.round(x*10000)/10000;
+  return String(s).replace('.',',');
+}
+function perfFmtMl(x){
+  var s=x>=10?Math.round(x*10)/10:Math.round(x*100)/100;
+  return String(s).replace('.',',');
+}
+// Converte um valor de dose da ficha (unidade parseDose; perMin = por minuto) para a unidade escolhida
+function perfRangeToUnit(val, punit, perMin, tui){
+  var perH = perMin ? val*60 : val;           // por hora
+  var base = (punit==='μg'||punit==='mcg') ? perH/1000 : perH;   // mg (ou UI) por kg por hora
+  return perfBaseToDose(base, tui);
+}
+function perfFichaRanges(drug){
+  var rows=[];
+  if(!drug||!drug.dose) return rows;
+  drug.dose.forEach(function(dv){
+    var p=parseDose(dv.val); if(!p) return;
+    var isPerf=dv.val.indexOf('/min')>-1||dv.val.indexOf('/h')>-1
+      ||/perfus|contín|manuten/i.test(dv.ind+' '+(dv.freq||''));
+    if(!isPerf) return;
+    rows.push({ind:dv.ind,p:p,perMin:/\/\s*kg\s*\/\s*min/i.test(dv.val)||dv.val.indexOf('/min')>-1});
+  });
+  return rows;
+}
+
+var _perfMode='A';
+function perfSetMode(m){
+  _perfMode=m;
+  var a=document.getElementById('perf-tab-A'), b=document.getElementById('perf-tab-B');
+  if(a) a.className='perf-tab'+(m==='A'?' on':'');
+  if(b) b.className='perf-tab'+(m==='B'?' on':'');
+  var fa=document.getElementById('perf-f-A'), fb=document.getElementById('perf-f-B'), fs=document.getElementById('perf-f-stock');
+  if(fa) fa.style.display=(m==='A')?'':'none';
+  if(fb) fb.style.display=(m==='B')?'':'none';
+  if(fs) fs.style.display=(m==='A')?'':'none';
+  var ex=document.getElementById('perf-explain');
+  if(ex) ex.innerHTML=(m==='A')
+    ?'Escolha o peso, a dose desejada, o volume da seringa e o ritmo da bomba. A app diz quanto fármaco colocar na seringa.'
+    :'Diga quanto fármaco tem na seringa, até que volume está diluída e a que ritmo corre. A app diz que dose o doente está a receber.';
+  perfUpdate();
+}
+function perfVal(id){ var el=document.getElementById(id); return el?parseFloat(String(el.value).replace(',','.')):NaN; }
+
 function perfUpdate() {
   var drug = DRUGS[_perfIdx];
   var out  = document.getElementById('perfout');
   if(!drug || !out) return;
 
-  var peso  = parseFloat((document.getElementById('perf-peso')||{}).value||'');
-  var dose  = parseFloat((document.getElementById('perf-dose')||{}).value||'');
-  var vol   = parseFloat((document.getElementById('perf-vol')||{}).value||'');
-  var taxa  = parseFloat((document.getElementById('perf-taxa')||{}).value||'');
-  var ui    = parseInt((document.getElementById('perf-unit')||{}).value||'0');
+  var peso = perfVal('perf-peso');
+  var vol  = perfVal('perf-vol');
+  var taxa = perfVal('perf-taxa');
+  var ui   = parseInt((document.getElementById('perf-unit')||{}).value||'0');
   var uLabel = PERF_UNITS[ui] ? PERF_UNITS[ui].l : 'mcg/kg/min';
+  var isUI = ui>=3; var amtU = isUI ? 'UI' : 'mg';
+  var lbl=document.getElementById('perf-dose-lbl'); if(lbl) lbl.textContent='Dose alvo ('+uLabel+')';
+  var qsel=document.getElementById('perf-qunit');
+  if(qsel){
+    var want=isUI?['UI']:['mg','mcg'];
+    var cur=qsel.getAttribute('data-for');
+    if(cur!==String(isUI)){
+      qsel.innerHTML=want.map(function(u){return '<option value="'+u+'">'+u+'</option>';}).join('');
+      qsel.setAttribute('data-for',String(isUI));
+    }
+  }
+  var stl=document.getElementById('perf-stock-lbl'); if(stl) stl.textContent='Apresentação ('+amtU+'/ml) — opcional';
 
   if(!peso||peso<=0) { out.innerHTML='<div class="perf-empty">Insira o peso</div>'; return; }
-  if(!dose||dose<=0) { out.innerHTML='<div class="perf-empty">Insira a dose alvo</div>'; return; }
-  if(!vol||vol<=0)   { out.innerHTML='<div class="perf-empty">Insira o volume total</div>'; return; }
-  if(!taxa||taxa<=0) { out.innerHTML='<div class="perf-empty">Insira a taxa (ml/h)</div>'; return; }
+  if(!vol||vol<=0)   { out.innerHTML='<div class="perf-empty">Insira o volume total da seringa (ml)</div>'; return; }
+  if(!taxa||taxa<=0) { out.innerHTML='<div class="perf-empty">Insira o ritmo da bomba (ml/h)</div>'; return; }
+  if(peso>150){ out.innerHTML='<div class="perf-empty">Peso fora do intervalo (0,3–150 kg)</div>'; return; }
 
-  var mg = calcMgToDilute(dose, peso, vol, taxa, ui);
-  if(!mg||mg<=0||!isFinite(mg)) { out.innerHTML='<div class="perf-empty">Valores inválidos</div>'; return; }
+  var mg, doseOut, conc;   // mg (ou UI) na seringa; dose em uLabel; concentração em mg/ml
 
-  var conc_mgml = mg/vol;
-
-  // Verify round-trip
-  var verify;
-  if(ui===0) verify = conc_mgml*taxa*1000/(60*peso);
-  if(ui===1) verify = conc_mgml*taxa*1000/peso;
-  if(ui===2) verify = conc_mgml*taxa/peso;
-  if(ui===3) verify = conc_mgml*taxa/peso;
-  var verifyStr = (Math.round(verify*1000)/1000).toString().replace('.',',')+' '+uLabel;
-
-  // Concentration safety check
-  var safety = checkConc(drug.id, conc_mgml);
-
-  // Dose range rows from drug data
-  var drug2 = DRUGS[_perfIdx];
-  var rangeRows = '';
-  if(drug2 && drug2.dose) {
-    drug2.dose.forEach(function(dv){
-      var p = parseDose(dv.val);
-      if(!p) return;
-      var isPerf = dv.val.indexOf('/min')>-1||dv.val.indexOf('/h')>-1
-        ||/perfus|contín|manuten/i.test(dv.ind+' '+(dv.freq||''));
-      if(!isPerf) return;
-      function toUi(val, punit, tui) {
-        var uMin;
-        if(punit==='μg/kg/min'||punit==='mcg/kg/min') uMin=val;
-        else if(punit==='μg/kg/h'||punit==='mcg/kg/h') uMin=val/60;
-        else if(punit==='mg/kg/h') uMin=val*1000/60;
-        else uMin=val;
-        if(tui===0) return uMin;
-        if(tui===1) return uMin*60;
-        if(tui===2) return uMin*60/1000;
-        return uMin;
-      }
-      var dMin = toUi(p.min,p.unit,ui);
-      var dMax = toUi(p.max,p.unit,ui);
-      var mgMin = calcMgToDilute(dMin,peso,vol,taxa,ui);
-      var mgMax = calcMgToDilute(dMax,peso,vol,taxa,ui);
-      var same = Math.abs(mgMax-mgMin)<0.001;
-      var rng = same ? fmtMg(mgMin) : fmtMg(mgMin).replace(/<span>(.*?)<\/span>/,' $1')+' – '+fmtMg(mgMax).replace(/<span>(.*?)<\/span>/,' $1');
-      rangeRows += '<div class="perf-range"><div>'+E(dv.ind)+'</div><div>'+rng+'</div></div>';
-    });
+  if(_perfMode==='A'){
+    var dose = perfVal('perf-dose');
+    if(!dose||dose<=0) { out.innerHTML='<div class="perf-empty">Insira a dose alvo</div>'; return; }
+    mg = perfDoseToBase(dose,ui)*peso*vol/taxa;
+    doseOut = dose;
+  } else {
+    var q = perfVal('perf-qtd');
+    if(!q||q<=0) { out.innerHTML='<div class="perf-empty">Insira a quantidade de fármaco na seringa</div>'; return; }
+    var qu=(document.getElementById('perf-qunit')||{}).value||'mg';
+    mg = (qu==='mcg') ? q/1000 : q;
+    doseOut = perfBaseToDose(mg/vol*taxa/peso, ui);
   }
+  if(!mg||mg<=0||!isFinite(mg)||!isFinite(doseOut)) { out.innerHTML='<div class="perf-empty">Valores inválidos</div>'; return; }
+  conc = mg/vol;
+  var safety = checkConc(drug.id, conc);
+  var fr = perfFichaRanges(drug);
+  var html='';
 
-  out.innerHTML =
-    '<div class="perf-result">'
-    +'<div class="perf-result-label">Diluir em '+vol+' ml</div>'
-    +'<div class="perf-result-mg">'+fmtMg(mg)+'</div>'
-    +'<div class="perf-result-in">Perfundir a <strong>'+taxa+' ml/h</strong></div>'
-    +'<div class="perf-result-pills">'
-    +'<div class="perf-pill"><small>Concentração</small>'+fmtConcMgml(mg,vol)+'</div>'
-    +'<div class="perf-pill"><small>Taxa</small>'+taxa+' ml/h</div>'
-    +'</div>'
-    +(safety.msg?'<div class="perf-safety '+(safety.cls||'ok')+'">'+safety.msg+'</div>':'')
-    +'<div class="perf-verify">Verificação: a '+taxa+' ml/h → <strong>'+verifyStr+'</strong></div>'
-    +(rangeRows ? '<div class="perf-range-h">Gama terapêutica (mesmo volume e taxa)</div>'+rangeRows : '')
-    +'</div>';
+  if(_perfMode==='A'){
+    // Apresentação opcional → ml a retirar + diluente
+    var stock = perfVal('perf-stock'), stockHtml='';
+    if(stock && stock>0){
+      var mlDrug = mg/stock, mlDil = vol-mlDrug;
+      if(mlDil < 0){
+        stockHtml='<div class="perf-safety bad">Com esta apresentação (' + perfFmtNum(stock) + ' ' + amtU + '/ml) são precisos <strong>' + perfFmtMl(mlDrug)
+          + ' ml</strong> de fármaco, mais do que o volume da seringa (' + vol + ' ml). Aumente o volume ou use uma apresentação mais concentrada.</div>';
+      } else {
+        stockHtml='<div class="perf-prep"><div class="perf-prep-row"><span>Retirar da ampola</span><strong>'+perfFmtMl(mlDrug)+' ml</strong></div>'
+          +'<div class="perf-prep-row"><span>Diluente (SF ou SG5%)</span><strong>'+perfFmtMl(mlDil)+' ml</strong></div>'
+          +'<div class="perf-prep-row tot"><span>Volume final</span><strong>'+vol+' ml</strong></div></div>';
+        if(mlDrug<0.1) stockHtml+='<div class="perf-safety warn">Volume a retirar inferior a 0,1 ml: difícil de medir com rigor. Faça uma diluição prévia (ex. 1 ml + 9 ml) e use essa solução como apresentação.</div>';
+      }
+    }
+    var rangeRows='';
+    fr.forEach(function(r){
+      var dMin=perfRangeToUnit(r.p.min,r.p.unit,r.perMin,ui), dMax=perfRangeToUnit(r.p.max,r.p.unit,r.perMin,ui);
+      var mgMin=perfDoseToBase(dMin,ui)*peso*vol/taxa, mgMax=perfDoseToBase(dMax,ui)*peso*vol/taxa;
+      var same=Math.abs(mgMax-mgMin)<0.001;
+      var rng=isUI?(same?perfFmtNum(mgMin)+' UI':perfFmtNum(mgMin)+' – '+perfFmtNum(mgMax)+' UI')
+        :(same?fmtMg(mgMin).replace(/<span>(.*?)<\/span>/,' $1'):fmtMg(mgMin).replace(/<span>(.*?)<\/span>/,' $1')+' – '+fmtMg(mgMax).replace(/<span>(.*?)<\/span>/,' $1'));
+      rangeRows+='<div class="perf-range"><div>'+E(r.ind)+'</div><div>'+rng+'</div></div>';
+    });
+    var verify=perfBaseToDose(conc*taxa/peso,ui);
+    html='<div class="perf-result">'
+      +'<div class="perf-result-label">Colocar na seringa</div>'
+      +'<div class="perf-result-mg">'+(isUI?perfFmtNum(mg)+'<span>UI</span>':fmtMg(mg))+'</div>'
+      +'<div class="perf-result-in">diluídos até <strong>'+vol+' ml</strong> · correr a <strong>'+perfFmtNum(taxa)+' ml/h</strong></div>'
+      +'<div class="perf-result-pills">'
+      +'<div class="perf-pill"><small>Concentração</small>'+fmtConcMgml(mg,vol)+'</div>'
+      +'<div class="perf-pill"><small>Duração da seringa</small>'+perfFmtNum(vol/taxa)+' h</div>'
+      +'</div>'
+      +stockHtml
+      +(safety.msg?'<div class="perf-safety '+(safety.cls||'ok')+'">'+safety.msg+'</div>':'')
+      +'<div class="perf-verify">Verificação: a '+perfFmtNum(taxa)+' ml/h → <strong>'+perfFmtNum(verify)+' '+uLabel+'</strong></div>'
+      +(rangeRows?'<div class="perf-range-h">Quantidade para a gama da ficha (mesmo volume e ritmo)</div>'+rangeRows:'')
+      +'</div>';
+  } else {
+    var all=(isUI?[3,4]:[0,1,2]).map(function(k){
+      var v=perfBaseToDose(mg/vol*taxa/peso,k);
+      return '<div class="perf-pill"><small>'+PERF_UNITS[k].l+'</small>'+perfFmtNum(v)+'</div>';
+    }).join('');
+    var rangeRows2='', anyHi=false, topMax=0;
+    fr.forEach(function(r){
+      var dMin=perfRangeToUnit(r.p.min,r.p.unit,r.perMin,ui), dMax=perfRangeToUnit(r.p.max,r.p.unit,r.perMin,ui);
+      var st, cls;
+      var eps=1e-9; if(dMax>topMax) topMax=dMax;
+      if(doseOut>dMax*(1+eps)+eps){st='ACIMA da gama';cls='hi';}
+      else if(doseOut<dMin*(1-eps)-eps){st='abaixo da gama';cls='lo';}
+      else {st='dentro da gama';cls='ok';}
+      var rr=(Math.abs(dMax-dMin)<1e-9)?perfFmtNum(dMin):perfFmtNum(dMin)+'–'+perfFmtNum(dMax);
+      rangeRows2+='<div class="perf-range"><div>'+E(r.ind)+'<br><small>'+rr+' '+uLabel+'</small></div><div class="perf-st-'+cls+'">'+st+'</div></div>';
+    });
+    anyHi = topMax>0 && doseOut>topMax*(1+1e-9);
+    var amtH=mg/vol*taxa;
+    var amtHs=isUI?perfFmtNum(amtH)+' UI/h':(amtH<1?perfFmtNum(amtH*1000)+' mcg/h':perfFmtNum(amtH)+' mg/h');
+    var qShown=perfFmtNum(perfVal('perf-qtd'))+' '+((document.getElementById('perf-qunit')||{}).value||'mg');
+    html='<div class="perf-result">'
+      +'<div class="perf-result-label">O doente está a receber</div>'
+      +'<div class="perf-result-mg">'+perfFmtNum(doseOut)+'<span>'+uLabel+'</span></div>'
+      +'<div class="perf-result-in">'+qShown+' em <strong>'+vol+' ml</strong> a <strong>'+perfFmtNum(taxa)+' ml/h</strong> · '+perfFmtNum(peso)+' kg</div>'
+      +'<div class="perf-result-pills">'
+      +'<div class="perf-pill"><small>Concentração</small>'+fmtConcMgml(mg,vol)+'</div>'
+      +'<div class="perf-pill"><small>Fármaco por hora</small>'+amtHs+'</div>'
+      +'<div class="perf-pill"><small>Duração da seringa</small>'+perfFmtNum(vol/taxa)+' h</div>'
+      +'</div>'
+      +(anyHi?'<div class="perf-safety bad">Dose acima do limite superior de todas as gamas de perfusão da ficha. Confirme o cálculo, a diluição e o ritmo da bomba.</div>':'')
+      +(safety.msg?'<div class="perf-safety '+(safety.cls||'ok')+'">'+safety.msg+'</div>':'')
+      +'<div class="perf-range-h">Mesma dose noutras unidades</div><div class="perf-result-pills">'+all+'</div>'
+      +(rangeRows2?'<div class="perf-range-h">Comparação com a gama da ficha</div>'+rangeRows2:'')
+      +'</div>';
+  }
+  out.innerHTML=html;
 }
 
 function buildPerfWidget(drug) {
@@ -1696,8 +1827,8 @@ function buildPerfWidget(drug) {
 
   var ui = perfUnitIdx(drug.id);
   var uLabel = PERF_UNITS[ui].l;
+  _perfMode='A';
 
-  // Show concentration limits if available
   var lim = PERF_CONC_LIMITS[drug.id];
   var limInfo = lim
     ? '<div class="perf-info">Limites de concentração: periférico ≤ <strong>'+fmtConcMgml(lim.p,1)+'</strong> · central ≤ <strong>'+fmtConcMgml(lim.c,1)+'</strong>'
@@ -1707,27 +1838,40 @@ function buildPerfWidget(drug) {
   var unitOpts = PERF_UNITS.map(function(u,i){
     return '<option value="'+i+'"'+(i===ui?' selected':'')+'>'+u.l+'</option>';
   }).join('');
+  var qOpts = ui>=3 ? '<option value="UI">UI</option>' : '<option value="mg">mg</option><option value="mcg">mcg</option>';
 
   return '<div class="perf-wrap">'
-    +'<div class="perf-lbl">Preparação de perfusão</div>'
+    +'<div class="perf-lbl">Calculadora de perfusão</div>'
+    +'<div class="perf-tabs">'
+    +'<button type="button" class="perf-tab on" id="perf-tab-A" onclick="perfSetMode(\'A\')">Preparar<small>dose → mg a usar</small></button>'
+    +'<button type="button" class="perf-tab" id="perf-tab-B" onclick="perfSetMode(\'B\')">Verificar<small>seringa → dose</small></button>'
+    +'</div>'
+    +'<div class="perf-info" id="perf-explain">Escolha o peso, a dose desejada, o volume da seringa e o ritmo da bomba. A app diz quanto fármaco colocar na seringa.</div>'
     +limInfo
     +'<div class="perf-grid">'
     +'<div class="perf-field"><label>Peso (kg)</label>'
     +'<input class="perf-inp" id="perf-peso" type="number" inputmode="decimal"'
     +' placeholder="kg" min="0.3" max="150" step="0.1" oninput="perfUpdate()"></div>'
-    +'<div class="perf-field"><label>Dose alvo ('+uLabel+')</label>'
+    +'<div class="perf-field" id="perf-f-A"><label id="perf-dose-lbl">Dose alvo ('+uLabel+')</label>'
     +'<input class="perf-inp" id="perf-dose" type="number" inputmode="decimal"'
     +' placeholder="dose" min="0" step="any" oninput="perfUpdate()"></div>'
-    +'<div class="perf-field"><label>Volume total (ml)</label>'
+    +'<div class="perf-field" id="perf-f-B" style="display:none"><label>Quantidade na seringa</label>'
+    +'<div class="perf-qrow"><input class="perf-inp" id="perf-qtd" type="number" inputmode="decimal"'
+    +' placeholder="ex. 5" min="0" step="any" oninput="perfUpdate()">'
+    +'<select class="perf-sel perf-qsel" id="perf-qunit" data-for="'+(ui>=3)+'" onchange="perfUpdate()">'+qOpts+'</select></div></div>'
+    +'<div class="perf-field"><label>Diluído até (ml)</label>'
     +'<input class="perf-inp" id="perf-vol" type="number" inputmode="decimal"'
-    +' placeholder="24" min="1" step="1" oninput="perfUpdate()"></div>'
-    +'<div class="perf-field"><label>Taxa (ml/h)</label>'
+    +' placeholder="ex. 24" min="1" step="any" oninput="perfUpdate()"></div>'
+    +'<div class="perf-field"><label>Ritmo da bomba (ml/h)</label>'
     +'<input class="perf-inp" id="perf-taxa" type="number" inputmode="decimal"'
-    +' placeholder="1" min="0.1" step="0.1" oninput="perfUpdate()"></div>'
-    +'<div class="perf-field perf-full"><label>Unidade</label>'
+    +' placeholder="ex. 1" min="0.1" step="any" oninput="perfUpdate()"></div>'
+    +'<div class="perf-field perf-full"><label>Unidade da dose</label>'
     +'<select class="perf-sel" id="perf-unit" onchange="perfUpdate()">'+unitOpts+'</select></div>'
+    +'<div class="perf-field perf-full" id="perf-f-stock"><label id="perf-stock-lbl">Apresentação ('+(ui>=3?'UI':'mg')+'/ml) — opcional</label>'
+    +'<input class="perf-inp" id="perf-stock" type="number" inputmode="decimal"'
+    +' placeholder="ex. 10 (para saber quantos ml retirar)" min="0" step="any" oninput="perfUpdate()"></div>'
     +'</div>'
-    +'<div id="perfout"><div class="perf-empty">Preencha os 4 campos</div></div>'
+    +'<div id="perfout"><div class="perf-empty">Preencha os campos</div></div>'
     +'</div>';
 }
 
