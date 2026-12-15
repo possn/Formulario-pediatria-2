@@ -1950,8 +1950,7 @@ var DRUGS_ANTIBIOTICOS = [
     "prep": "EV: reconstituir o pó 500 mg segundo o folheto e diluir em glicose 5% ou SF até 2 mg/ml (ex.: 500 mg em 250 ml); administrar em veia proximal calibrosa durante 60 minutos. Não administrar em bólus. Oral: com ou sem alimentos.",
     "ci": [
       "Hipersensibilidade a macrólidos",
-      "Prolongamento do QT / arritmias ventriculares",
-      "Uso concomitante com substratos de CYP3A4 sensíveis (consultar Apêndice 1 do BNFC)"
+      "Prolongamento do QT / arritmias ventriculares"
     ],
     "alert": [
       "⚠️ Prolongamento do QT, paragem cardíaca descrita com uso parentérico (BNFC) — corrigir K⁺/Mg²⁺ e ECG se outros fármacos que prolongam o QT",
@@ -2007,10 +2006,10 @@ var DRUGS_ANTIBIOTICOS = [
       },
       {
         "ind": "Oftalmia por Chlamydia / Chlamydia genital",
-        "val": "Neonato: 12,5 mg/kg 4×/dia (14 dias); 1–23 meses: 12,5 mg/kg 4×/dia 14 dias; 2–11 anos: 250 mg 2×/dia 14 dias; 12–17 anos: 500 mg 2×/dia 14 dias",
+        "val": "Oftalmia neonatal: 12,5 mg/kg 4×/dia (duração por protocolo); genital: 1–23 meses 12,5 mg/kg 4×/dia 14 dias; 2–11 anos: 250 mg 2×/dia 14 dias; 12–17 anos: 500 mg 2×/dia 14 dias",
         "max": "—",
         "freq": "Oral, 14 dias",
-        "note": "BNFC 2020-21 (genital/DIP/uretrite não gonocócica). Oftalmia neonatal: 12,5 mg/kg 4×/dia."
+        "note": "BNFC 2020-21 (genital/DIP/uretrite não gonocócica; 14 dias)."
       },
       {
         "ind": "Profilaxia secundária (alergia à penicilina)",
