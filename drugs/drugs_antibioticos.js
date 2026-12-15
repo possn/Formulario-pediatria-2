@@ -1,5 +1,5 @@
 // UCIP Pediatria — Antibióticos
-// 35 fármacos
+// 36 fármacos
 // Fontes: ver drugs_sources.js
 
 var DRUGS_ANTIBIOTICOS = [
@@ -1785,5 +1785,102 @@ var DRUGS_ANTIBIOTICOS = [
       "Candida parapsilosis tem MIC naturalmente mais elevada para equinocandinas — monitorizar resposta"
     ],
     "source": "Shann Drug Doses (Anidulafungin: 2–4 mg/kg dia 1, depois 1–2 mg/kg/dia); Pappas PG et al. CID 2016 (IDSA Candida); Benjamin DK et al. Pediatr Infect Dis J 2006"
+  },
+  {
+    "id": "azitromicina",
+    "name": "Azitromicina",
+    "category": "antibiotico",
+    "class": "Macrólido (azalido)",
+    "brands": "Zithromax; suspensão oral 200 mg/5 ml; cápsulas 250 mg; comprimidos 250/500 mg; pó EV 500 mg",
+    "indication": [
+      "Pneumonia atípica (Mycoplasma, Chlamydia, Legionella) — em associação a β-lactâmico se grave",
+      "Tosse convulsa (tratamento e profilaxia de contactos)",
+      "Infecções respiratórias, otite média, infecções pele/partes moles",
+      "Fibrose quística (infecção aguda; terapêutica crónica em colonização por Pseudomonas)",
+      "Gastroenterite por Campylobacter / febre tifóide / diarreia do viajante",
+      "Infecção genital por Chlamydia, uretrite não gonocócica"
+    ],
+    "dose": [
+      {
+        "ind": "EV — pneumonia atípica / Legionella (perfusão)",
+        "val": "10 mg/kg 1×/dia",
+        "max": "500 mg/dose",
+        "freq": "Cada 24 h; Legionella 5 dias; pneumonia atípica: 10 mg/kg dia 1, depois 5 mg/kg/dia dias 2–5. Passar a oral logo que possível",
+        "note": "Nelson 2020 (EV 10 mg/kg, máx. 500 mg, q24h; CAP atípica e Legionella). Mesma dose em Livrinho Intensivos 2015 e López-Herce. Shann 17.ª ed.: EV 15 mg/kg dia 1, depois 5 mg/kg/dia — divergente, usar a dose do protocolo local."
+      },
+      {
+        "ind": "Neonato (EV ou oral)",
+        "val": "10 mg/kg 1×/dia",
+        "max": "—",
+        "freq": "Cada 24 h; Chlamydia/tosse convulsa 5 dias",
+        "note": "Nelson 2020 (tabela neonatal: 10 mg/kg q24h PO/IV, qualquer idade/peso). Associação a estenose hipertrófica do piloro em < 6 semanas."
+      },
+      {
+        "ind": "Oral — infecções respiratórias, otite média, pele/partes moles (6 meses–17 anos)",
+        "val": "10 mg/kg 1×/dia durante 3 dias; ou por peso: 15–25 kg 200 mg; 26–35 kg 300 mg; 36–45 kg 400 mg; ≥ 46 kg 500 mg",
+        "max": "500 mg/dose",
+        "freq": "1×/dia, 3 dias",
+        "note": "BNFC 2020-21 (azitromicina, p. 352). Alternativa Nelson: 10 mg/kg dia 1 e 5 mg/kg dias 2–5 (pneumonia comunitária)."
+      },
+      {
+        "ind": "Tosse convulsa (tratamento)",
+        "val": "≥ 6 meses: 10 mg/kg dia 1, depois 5 mg/kg/dia dias 2–5; < 6 meses: 10 mg/kg/dia 5 dias",
+        "max": "500 mg/dia",
+        "freq": "1×/dia",
+        "note": "Nelson 2020 (pertussis); Livrinho Intensivos 2015 (mesmo esquema; < 1 mês 10 mg/kg/dia 5 dias). Azitromicina preferível ao eritromicina em lactentes jovens (Nelson). Isolamento até completar 5 dias."
+      },
+      {
+        "ind": "Fibrose quística — infecção aguda",
+        "val": "10 mg/kg 1×/dia durante 3 dias, repetir ao fim de 1 semana",
+        "max": "500 mg/dose",
+        "freq": "1×/dia",
+        "note": "BNFC 2020-21 (6 meses–17 anos)."
+      },
+      {
+        "ind": "Fibrose quística — Pseudomonas crónica (terapêutica de manutenção)",
+        "val": "25–40 kg: 250 mg; ≥ 41 kg: 500 mg",
+        "max": "500 mg/dose",
+        "freq": "3×/semana (oral)",
+        "note": "BNFC 2020-21 (6–17 anos; uso fora de licença)."
+      },
+      {
+        "ind": "Profilaxia do caso secundário de infecção invasiva por Streptococcus grupo A (alergia à penicilina)",
+        "val": "6 meses–11 anos: 12 mg/kg 1×/dia; 12–17 anos: 500 mg 1×/dia",
+        "max": "500 mg/dose",
+        "freq": "1×/dia, 5 dias (oral)",
+        "note": "BNFC 2020-21 (uso fora de licença)."
+      },
+      {
+        "ind": "Febre tifóide ligeira/moderada (estirpes multirresistentes)",
+        "val": "10 mg/kg 1×/dia durante 7 dias (oral)",
+        "max": "500 mg/dose",
+        "freq": "1×/dia",
+        "note": "BNFC 2020-21 (6 meses–17 anos; uso fora de licença). Nelson: 10 mg/kg/dia 5–7 dias."
+      },
+      {
+        "ind": "Chlamydia genital / uretrite não gonocócica (12–17 anos)",
+        "val": "1 g em toma única (oral)",
+        "max": "1 g",
+        "freq": "Dose única",
+        "note": "BNFC 2020-21. Nelson < 45 kg: 20 mg/kg (máx. 1 g) dose única."
+      }
+    ],
+    "prep": "EV: pó 500 mg + 4,8 ml de água para injectáveis (= 100 mg/ml). Diluir em SF até concentração ≤ 2 mg/ml (ex.: 500 mg em ≥ 250 ml) e administrar em perfusão de 1 hora. NÃO administrar em bólus nem IM. Oral: suspensão 200 mg/5 ml (40 mg/ml), com ou sem alimentos.",
+    "ci": [
+      "Hipersensibilidade a macrólidos",
+      "Prolongamento do QT conhecido / síndrome de QT longo congénito",
+      "Disfunção hepática grave (considerar evitar — BNFC)"
+    ],
+    "alert": [
+      "⚠️ Prolongamento do QT e arritmias — corrigir K⁺/Mg²⁺/Ca²⁺; ECG se outros fármacos que prolongam o QT (ondansetrom, amiodarona, metadona, fluoroquinolonas)",
+      "⚠️ Estenose hipertrófica do piloro em lactentes < 6 semanas tratados com macrólidos (Nelson)",
+      "Insuficiência renal: sem ajuste de dose (Tabela de ajuste posológico na IR); BNFC: precaução se TFG < 10 ml/min/1,73 m²",
+      "Insuficiência hepática: precaução; alterações hepáticas descritas (BNFC)",
+      "Agrava miastenia gravis (BNFC)",
+      "Interacções dos macrólidos: BNFC 2020-21, Apêndice 1 (ex.: ciclosporina, tacrolimus, digoxina, varfarina)",
+      "Via EV: periférica ou central (López-Herce), concentração máx. 2 mg/ml",
+      "Biodisponibilidade oral ≈ 40% (Shann); passar a oral assim que o doente tolerar"
+    ],
+    "source": "BNFC 2020-21, Azitromicina (p. 352) · Nelson's Pediatric Antimicrobial Therapy 2020 (cap. 5, 6 e 11) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos · Shann Drug Doses 17.ª ed. · Tabela de ajuste posológico na IR (HFF)"
   }
 ];
