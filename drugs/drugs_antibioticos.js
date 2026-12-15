@@ -1,5 +1,5 @@
 // UCIP Pediatria — Antibióticos
-// 36 fármacos
+// 38 fármacos
 // Fontes: ver drugs_sources.js
 
 var DRUGS_ANTIBIOTICOS = [
@@ -1882,5 +1882,159 @@ var DRUGS_ANTIBIOTICOS = [
       "Biodisponibilidade oral ≈ 40% (Shann); passar a oral assim que o doente tolerar"
     ],
     "source": "BNFC 2020-21, Azitromicina (p. 352) · Nelson's Pediatric Antimicrobial Therapy 2020 (cap. 5, 6 e 11) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos · Shann Drug Doses 17.ª ed. · Tabela de ajuste posológico na IR (HFF)"
+  },
+  {
+    "id": "claritromicina",
+    "name": "Claritromicina",
+    "category": "antibiotico",
+    "class": "Macrólido",
+    "brands": "Klaricid; suspensão oral 125 mg/5 ml e 250 mg/5 ml; comprimidos 250/500 mg; pó EV 500 mg",
+    "indication": [
+      "Pneumonia comunitária e hospitalar (atípicos; alergia a penicilina)",
+      "Infecções respiratórias, otite média, sinusite, pele/partes moles",
+      "Exacerbação de bronquiectasias",
+      "Profilaxia de tosse convulsa",
+      "Erradicação de Helicobacter pylori (com omeprazol + amoxicilina ou metronidazol)"
+    ],
+    "dose": [
+      {
+        "ind": "EV — infecções graves (perfusão)",
+        "val": "1 mês–11 anos: 7,5 mg/kg; 12–17 anos: 500 mg",
+        "max": "500 mg/dose",
+        "freq": "Cada 12 h; duração máxima 5 dias, passar a oral logo que possível",
+        "note": "BNFC 2020-21 (p. 354). EV não licenciada < 12 anos."
+      },
+      {
+        "ind": "Oral — pneumonia comunitária / hospitalar (1 mês–17 anos)",
+        "val": "<8 kg: 7,5 mg/kg; 8–11 kg: 62,5 mg; 12–19 kg: 125 mg; 20–29 kg: 187,5 mg; 30–40 kg: 250 mg; 12–17 anos: 250–500 mg",
+        "max": "500 mg/dose (12–17 anos)",
+        "freq": "2×/dia, 5 dias (pneumonia hospitalar: rever ao fim de 5 dias)",
+        "note": "BNFC 2020-21 (p. 353-354), formulações de libertação imediata."
+      },
+      {
+        "ind": "Oral — infecções respiratórias e pele/partes moles ligeiras-moderadas",
+        "val": "<8 kg: 7,5 mg/kg; 8–11 kg: 62,5 mg; 12–19 kg: 125 mg; 20–29 kg: 187,5 mg; 30–40 kg: 250 mg; 12–17 anos: 250 mg, até 500 mg se grave",
+        "max": "500 mg/dose (12–17 anos)",
+        "freq": "2×/dia, geralmente 7–14 dias",
+        "note": "BNFC 2020-21."
+      },
+      {
+        "ind": "Oral — otite média aguda / sinusite / celulite / impetigo",
+        "val": "<8 kg: 7,5 mg/kg; 8–11 kg: 62,5 mg; 12–19 kg: 125 mg; 20–29 kg: 187,5 mg; 30–40 kg: 250 mg; 12–17 anos: 250–500 mg",
+        "max": "500 mg/dose",
+        "freq": "2×/dia: OMA 5–7 dias; sinusite 5 dias; celulite e impetigo 5–7 dias",
+        "note": "BNFC 2020-21."
+      },
+      {
+        "ind": "Oral — exacerbação de bronquiectasias",
+        "val": "<8 kg: 7,5 mg/kg; 8–11 kg: 62,5 mg; 12–19 kg: 125 mg; 20–29 kg: 187,5 mg; 30–40 kg: 250 mg; 12–17 anos: 250–500 mg",
+        "max": "500 mg/dose",
+        "freq": "2×/dia, 7–14 dias",
+        "note": "BNFC 2020-21."
+      },
+      {
+        "ind": "Oral — profilaxia de tosse convulsa",
+        "val": "Neonato e < 8 kg: 7,5 mg/kg; 8–11 kg: 62,5 mg; 12–19 kg: 125 mg; 20–29 kg: 187,5 mg; 30–40 kg: 250 mg; 12–17 anos: 500 mg",
+        "max": "500 mg/dose",
+        "freq": "2×/dia, 7 dias",
+        "note": "BNFC 2020-21 (neonato 7,5 mg/kg 2×/dia 7 dias). Livrinho Intensivos 2015: < 1 mês não recomendada."
+      },
+      {
+        "ind": "Helicobacter pylori (com omeprazol + amoxicilina ou metronidazol)",
+        "val": "1–11 anos: 7,5 mg/kg; 12–17 anos: 500 mg",
+        "max": "500 mg/dose",
+        "freq": "2×/dia (oral)",
+        "note": "BNFC 2020-21."
+      }
+    ],
+    "prep": "EV: reconstituir o pó 500 mg segundo o folheto e diluir em glicose 5% ou SF até 2 mg/ml (ex.: 500 mg em 250 ml); administrar em veia proximal calibrosa durante 60 minutos. Não administrar em bólus. Oral: com ou sem alimentos.",
+    "ci": [
+      "Hipersensibilidade a macrólidos",
+      "Prolongamento do QT / arritmias ventriculares",
+      "Uso concomitante com substratos de CYP3A4 sensíveis (consultar Apêndice 1 do BNFC)"
+    ],
+    "alert": [
+      "⚠️ Prolongamento do QT, paragem cardíaca descrita com uso parentérico (BNFC) — corrigir K⁺/Mg²⁺ e ECG se outros fármacos que prolongam o QT",
+      "⚠️ Inibidor CYP3A4: interacções relevantes (ciclosporina, tacrolimus, midazolam, digoxina, varfarina, estatinas) — BNFC 2020-21, Apêndice 1 (macrólidos)",
+      "TFG < 30 ml/min/1,73 m²: usar metade da dose, máximo 14 dias; evitar formulações de libertação modificada (BNFC)",
+      "Insuficiência hepática: precaução; evitar se insuficiência hepática grave com IR associada",
+      "Veia proximal calibrosa na perfusão EV (flebite); duração EV máxima 5 dias",
+      "Menos efeitos GI que a eritromicina (Nelson)"
+    ],
+    "source": "BNFC 2020-21, Claritromicina (p. 353-355) · Nelson's Pediatric Antimicrobial Therapy 2020 · Livrinho de Intensivos PT 2015"
+  },
+  {
+    "id": "eritromicina",
+    "name": "Eritromicina",
+    "category": "antibiotico",
+    "class": "Macrólido (também procinético)",
+    "brands": "Eritromicina; comprimidos/suspensão oral; pó EV 500 mg/1 g",
+    "indication": [
+      "Infecções em doentes alérgicos à penicilina (respiratórias incl. Legionella, pele, orais, enterite por Campylobacter)",
+      "Tosse convulsa (tratamento e profilaxia)",
+      "Oftalmia por Chlamydia / infecção genital por Chlamydia",
+      "Estase gastrointestinal (procinético, uso fora de licença)",
+      "Profilaxia em asplenia / drepanocitose / febre reumática com alergia a penicilina"
+    ],
+    "dose": [
+      {
+        "ind": "EV — infecções susceptíveis (perfusão)",
+        "val": "Neonato: 10–12,5 mg/kg; criança: 12,5 mg/kg",
+        "max": "1 g/dose",
+        "freq": "Cada 6 h",
+        "note": "BNFC 2020-21 (p. 355-356)."
+      },
+      {
+        "ind": "Oral — infecções susceptíveis / alergia à penicilina",
+        "val": "Neonato: 12,5 mg/kg; 1–23 meses: 125 mg; 2–7 anos: 250 mg; 8–17 anos: 250–500 mg",
+        "max": "—",
+        "freq": "4×/dia; pode aumentar para o dobro se grave (125→250, 250→500, 500→1000 mg); alternativa: dose diária total em 2 tomas",
+        "note": "BNFC 2020-21 (p. 355)."
+      },
+      {
+        "ind": "Tosse convulsa — prevenção e tratamento (oral)",
+        "val": "Neonato: 12,5 mg/kg; 1–23 meses: 125 mg; 2–7 anos: 250 mg; 8–17 anos: 250–500 mg",
+        "max": "—",
+        "freq": "4×/dia (ou em 2 tomas), até ao dobro se grave",
+        "note": "BNFC 2020-21. Nelson: estolato 40 mg/kg/dia ÷ 4 tomas 7–10 dias (alternativa à azitromicina). Evitar em neonatos < 2 semanas (piloro)."
+      },
+      {
+        "ind": "Estase gastrointestinal (procinético; fora de licença)",
+        "val": "Neonato e criança: 3 mg/kg (oral); EV neonato e 1–11 meses: 3 mg/kg",
+        "max": "—",
+        "freq": "4×/dia",
+        "note": "BNFC 2020-21 (p. 356)."
+      },
+      {
+        "ind": "Oftalmia por Chlamydia / Chlamydia genital",
+        "val": "Neonato: 12,5 mg/kg 4×/dia (14 dias); 1–23 meses: 12,5 mg/kg 4×/dia 14 dias; 2–11 anos: 250 mg 2×/dia 14 dias; 12–17 anos: 500 mg 2×/dia 14 dias",
+        "max": "—",
+        "freq": "Oral, 14 dias",
+        "note": "BNFC 2020-21 (genital/DIP/uretrite não gonocócica). Oftalmia neonatal: 12,5 mg/kg 4×/dia."
+      },
+      {
+        "ind": "Profilaxia secundária (alergia à penicilina)",
+        "val": "Asplenia/drepanocitose: 1–23 meses 125 mg, 2–7 anos 250 mg, 8–17 anos 500 mg 2×/dia; febre reumática: 1–23 meses 125 mg 2×/dia, 2–17 anos 250 mg 2×/dia",
+        "max": "—",
+        "freq": "Oral, contínuo",
+        "note": "BNFC 2020-21. Profilaxia não totalmente fiável."
+      }
+    ],
+    "prep": "EV: reconstituir o pó segundo o folheto e diluir em SF ou glicose 5% (neutralizada com bicarbonato de sódio) até 1–5 mg/ml; administrar em 20–60 minutos. Em restrição hídrica pode usar-se até 10 mg/ml por cateter venoso central. Não administrar em bólus.",
+    "ci": [
+      "Hipersensibilidade a macrólidos",
+      "Porfirias agudas",
+      "Neonato < 2 semanas (estenose hipertrófica do piloro) — evitar",
+      "Prolongamento do QT"
+    ],
+    "alert": [
+      "⚠️ Estenose hipertrófica do piloro em lactentes jovens (BNFC: evitar < 2 semanas; Nelson: associação até < 6 semanas)",
+      "⚠️ Bloqueio AV com uso parentérico (BNFC) — monitorizar ECG; associação a QT longo",
+      "⚠️ Inibidor CYP3A4: ↑ níveis de ciclosporina, tacrolimus, midazolam, digoxina, carbamazepina, teofilina — BNFC 2020-21, Apêndice 1 (macrólidos)",
+      "Insuficiência renal grave: reduzir dose (ototoxicidade); surdez possível com doses elevadas",
+      "Intolerância gastrointestinal frequente — dividir a dose diária em 4 tomas",
+      "Flebite com perfusão EV — diluir bem; preferir veia calibrosa"
+    ],
+    "source": "BNFC 2020-21, Eritromicina (p. 355-357) · Nelson's Pediatric Antimicrobial Therapy 2020 (cap. 5, 6)"
   }
 ];
