@@ -26,6 +26,32 @@ Object.entries(names).filter(([,v])=>v.length>1).forEach(([n,v])=>warns.push('no
 const CD=ctx.COMPAT_DRUGS||[];
 CD.forEach(id=>{if(!seen[id])warns.push('COMPAT_DRUGS referencia id inexistente em DRUGS: '+id)});
 Object.keys(ctx.COMPAT||{}).forEach(k=>k.split('|').forEach(id=>{if(!seen[id])warns.push('par compat com id inexistente: '+k)}));
+// ── verificações adicionais ──
+const ids=new Set(D.map(d=>d.id));
+try{load('search_syn.js')}catch(e){errs.push('search_syn.js: '+e.message)}
+Object.keys(ctx.SEARCH_SYN||{}).forEach(id=>{if(!ids.has(id))errs.push('search_syn.js: id inexistente '+id)});
+// scripts referenciados pelo index.html existem; sw.js lista todos os ficheiros de dados
+const scripts=[...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
+scripts.forEach(f=>{if(!fs.existsSync(path.join(root,f)))errs.push('index.html referencia ficheiro em falta: '+f)});
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+scripts.forEach(f=>{if(!sw.includes("'./"+f+"'"))errs.push('sw.js ASSETS não inclui ./'+f+' (a app não funcionaria offline)')});
+// o JavaScript inline do index.html compila
+[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m,i)=>{try{new Function(m[1])}catch(e){errs.push('index.html script inline #'+i+': '+e.message)}});
+// limites de concentração referem fichas existentes
+const lim=html.match(/var PERF_CONC_LIMITS = \{([\s\S]*?)\n\};/);
+if(lim)[...lim[1].matchAll(/^\s*'([a-z0-9_]+)':/gm)].forEach(m=>{if(!ids.has(m[1]))errs.push('PERF_CONC_LIMITS: id inexistente '+m[1])});
+// regras de fontes (regras do projecto)
+D.forEach(d=>{
+  const blob=JSON.stringify(d);
+  if(/Livro de Bolso/i.test(blob))errs.push(d.id+': cita o «Livro de Bolso de Reanimação» (proibido)');
+  if(/BNFC 2023|2023-24|2023–24/i.test((d.source||'')+' '+(d.dose||[]).map(x=>x.note||'').join(' ')))warns.push(d.id+': cita BNFC 2023-24 (só existe a edição 2020-21)');
+  (d.dose||[]).forEach((x,i)=>{
+    const m=/(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)\s*(mg|mcg|g|UI|mUI)\/kg/.exec(x.val||'');
+    if(m&&parseFloat(m[1].replace(',','.'))>parseFloat(m[2].replace(',','.')))errs.push(d.id+': dose['+i+'] intervalo invertido «'+m[0]+'»');
+    if(!x.freq)warns.push(d.id+': dose['+i+'] sem freq');
+  });
+  if(!/(BNF|Shann|Nelson|Formul|López|Lopez|Livrinho|Notas de Bolso|Harriet|AHA|AAP|UCIEP|HFF|Tabela|Manual|PALS|Cochrane|SmPC|RCP|Guideline|et al|\b(19|20)\d\d\b)/i.test(d.source||''))warns.push(d.id+': campo source sem fonte reconhecível');
+});
 console.log(D.length+' fármacos | '+errs.length+' erros | '+warns.length+' avisos');
 errs.forEach(e=>console.log('ERRO  '+e));warns.forEach(w=>console.log('AVISO '+w));
 process.exit(errs.length?1:0);

@@ -1,8 +1,8 @@
-const CACHE = 'ucip-v80';
+const CACHE = 'ucip-v81';
 const ASSETS = [
   './', './index.html', './compat_data.js', './logo.svg', './algorithms.js', './manifest.json',
   './apple-touch-icon.png', './icon-192.png', './icon-512.png',
-  './drugs/drugs_master.js', './drugs/drugs_sources.js',
+  './drugs/drugs_master.js', './drugs/drugs_sources.js', './search_syn.js',
   './drugs/drugs_emergencia.js', './drugs/drugs_sedacao.js',
   './drugs/drugs_vasoactivos.js', './drugs/drugs_cardiovascular.js',
   './drugs/drugs_antibioticos.js', './drugs/drugs_antiepilepticos.js',

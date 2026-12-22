@@ -19,6 +19,7 @@
 <script src="drugs/drugs_vasoactivos.js"></script>
 <script src="drugs/drugs_cardiovascular.js"></script>
 <script src="drugs/drugs_antibioticos.js"></script>
+<script src="search_syn.js"></script>
 <script src="drugs/drugs_antiepilepticos.js"></script>
 <script src="drugs/drugs_respiratorio.js"></script>
 <script src="drugs/drugs_corticoides.js"></script>
@@ -561,6 +562,32 @@ html,body{font-family:var(--sans);font-feature-settings:'tnum' 1,'lnum' 1}
 .perf-st-ok{color:#8fd6a5!important}.perf-st-lo{color:#e8d6ac!important}.perf-st-hi{color:#ff9d92!important}
 .perf-range small{color:#7f9aa2;font-size:11.5px}
 
+/* favoritos / recentes / impressão */
+.dettop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.detact{display:flex;gap:6px}
+.actbtn{border:1px solid #cfd6d4;background:#fff;color:#0f3d52;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.actbtn.on{background:#fbeccb;border-color:#e1c27a;color:#8a5a00}
+.fsec{margin:2px 0 12px}
+.flbl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7a80;margin:0 0 6px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{border:1px solid #d8d8d0;background:#fff;color:#0f3d52;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer}
+#printhdr{display:none}
+@media print{
+  #topbar,#tabbar,#updbar,.backbtn,.detact,.calc-wrap,.perf-wrap,#overlay,.sheet,.fab{display:none!important}
+  html,body,#app,.screen{background:#fff!important;color:#000!important;height:auto!important;overflow:visible!important;position:static!important}
+  .screen:not(.on){display:none!important}
+  #s-det{display:block!important;padding:0!important;overflow:visible!important}
+  .dethd{position:static!important;background:#fff!important;border:0!important;padding:0 0 6px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .detname{font-size:22px!important}
+  .card{break-inside:avoid;border:1px solid #999!important;box-shadow:none!important;background:#fff!important;margin:0 0 8px!important}
+  .card.review{background:#f5f5f5!important}
+  #printhdr{display:block!important;font-size:11px;border-bottom:1px solid #000;padding:0 0 6px;margin:0 0 10px}
+  #printhdr span{color:#333}
+  a{color:#000!important;text-decoration:none!important}
+}
+/* pesquisa: subtexto com o motivo do resultado */
+.srmain{flex:1;min-width:0}
+.srsub{font-size:12px;color:#666;margin-top:2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* estado de revisão e banner de actualização */
 .st-rv-ok{background:#e4f1e8;color:#1e6b3a}
 .st-rv-p{background:#fbeccb;color:#8a5a00}
@@ -921,7 +948,11 @@ var QUICK=['adrenalina','atropina','amiodarona','adenosina','bicarbonato','calci
 function qd(id){var i=DRUGS.findIndex(function(d){return d.id===id});if(i>=0){prevTab='home';showDet(i)}}
 function nMono(n){return '<b>'+n+'</b>'+(n===1?'monografia':'monografias')}
 function buildHome(){
-  var h='<div class="home-intro"><h2>Áreas terapêuticas</h2><p>Escolha uma área, ou pesquise acima em todas as monografias.</p></div><div class="cards">';
+  var fav=lsGet('ucip_fav'),rec=lsGet('ucip_rec').filter(function(id){return fav.indexOf(id)<0}).slice(0,6);
+  var h='<div class="home-intro"><h2>Áreas terapêuticas</h2><p>Escolha uma área, ou pesquise acima em todas as monografias.</p></div>';
+  if(fav.length) h+='<div class="fsec"><div class="flbl">★ Favoritos</div><div class="fchips">'+favChips(fav)+'</div></div>';
+  if(rec.length) h+='<div class="fsec"><div class="flbl">Vistos recentemente</div><div class="fchips">'+favChips(rec)+'</div></div>';
+  h+='<div class="cards">';
   h+='<div class="home-alg" onclick="goTab(\'alg\')"><div class="ag">'+glyph(0,22)+'</div><div><b>Algoritmos</b><span>Reanimação, protocolos e técnicas da UCIEP</span></div><span class="darr">'+IC_RIGHT+'</span></div>';
 
   SECS.forEach(function(s,i){
@@ -1046,6 +1077,26 @@ function calcUpdate(){
   });
   out.innerHTML=h||'<p class="calc-empty">Nenhuma dose em mg/kg encontrada</p>';
 }
+// ─── FAVORITOS / RECENTES (localStorage, por dispositivo) ───
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'[]')||[]}catch(e){return []}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function isFav(id){return lsGet('ucip_fav').indexOf(id)>=0}
+function toggleFav(id){
+  var f=lsGet('ucip_fav'),i=f.indexOf(id);
+  if(i>=0)f.splice(i,1);else f.unshift(id);
+  lsSet('ucip_fav',f);
+  var b=document.getElementById('favbtn');
+  if(b){var on=isFav(id);b.textContent=on?'★ Favorito':'☆ Favorito';b.classList.toggle('on',on);}
+  buildHome();
+}
+function pushRecent(id){
+  var r=lsGet('ucip_rec').filter(function(x){return x!==id});
+  r.unshift(id); lsSet('ucip_rec',r.slice(0,8));
+}
+function favChips(ids){
+  return ids.map(function(id){var i=DRUGS.findIndex(function(d){return d.id===id});
+    return i<0?'':'<button class="fchip" onclick="prevTab=\'home\';showDet('+i+')">'+E(DRUGS[i].name.split(' (')[0])+'</button>'}).join('');
+}
 function revState(d){
   if(d.review&&d.review.length) return {k:'pend',cls:'st-rv-p',t:'Com notas de revisão'};
   if(/BNFC 2020/i.test(d.source||'')) return {k:'ok',cls:'st-rv-ok',t:'Revista · BNFC 2020-21'};
@@ -1060,6 +1111,7 @@ function showDet(idx){
   var st=_cf
     ?'<span class="stag st1">Cita o Formulário de Pediatria, 3.ª ed.</span>'
     :'<span class="stag st2">Fontes independentes do Formulário</span>';
+  pushRecent(d.id);
   var rvs=revState(d);
   st+=' <span class="stag '+rvs.cls+'">'+rvs.t+'</span>';
   var hasPkg=d.dose&&d.dose.some(function(dv){return parseDose(dv.val);});
@@ -1104,13 +1156,26 @@ function showDet(idx){
   if(d.source)src='<div class="card"><div class="ctit">Fontes bibliográficas</div><div class="srctxt">'+E(d.source)+'</div></div>';
   if(d.review&&d.review.length)src='<div class="card review nonum"><div class="ctit">Revisão pendente — informação por confirmar</div><ul class="ilist">'+d.review.map(function(r){return '<li>'+E(r)+'</li>'}).join('')+'</ul></div>'+src;
   document.getElementById('s-det').innerHTML=
-    '<div class="dethd"><button class="backbtn" onclick="goBack()">'+IC_LEFT+'Voltar</button>'
+    '<div class="dethd"><div class="dettop"><button class="backbtn" onclick="goBack()">'+IC_LEFT+'Voltar</button>'
+    +'<span class="detact"><button type="button" id="favbtn" class="actbtn'+(isFav(d.id)?' on':'')+'" onclick="toggleFav(\''+d.id+'\')">'+(isFav(d.id)?'★ Favorito':'☆ Favorito')+'</button>'
+    +'<button type="button" class="actbtn" onclick="printDrug()">Imprimir</button></span></div>'
     +'<div class="detname">'+E(d.name)+'</div>'
     +'<div class="detcls">'+E(d.class)+'</div>'+st+'</div>'
     +'<div class="detbody">'+inds+doses+prep+ci+alerts+src+'</div>';
   document.getElementById('s-det').scrollTo(0,0);
   show('det');
   document.querySelectorAll('.tab').forEach(function(el){el.classList.remove('on');});
+}
+function printDrug(){
+  var el=document.getElementById('s-det'); if(!el) return;
+  var d=_calcDrug;
+  var hdr=document.getElementById('printhdr');
+  if(!hdr){hdr=document.createElement('div');hdr.id='printhdr';document.body.insertBefore(hdr,document.body.firstChild)}
+  var ver='';
+  var av=document.getElementById('appver'); if(av){var m=/versão (v\d+)/.exec(av.textContent); if(m)ver=' · '+m[1]}
+  hdr.innerHTML='<b>UCIP Pediatria — Formulário farmacológico</b> · impresso em '+new Date().toLocaleDateString('pt-PT')+ver
+    +'<br><span>Ficha: '+E(d?d.name:'')+'. Documento de apoio; confirmar sempre com o protocolo local e o prescritor antes de administrar.</span>';
+  window.print();
 }
 function goBack(){
   if(prevTab==='algd'){curTab='alg';document.querySelectorAll('.tab').forEach(function(el){el.classList.remove('on')});document.getElementById('t-alg').classList.add('on');show('algd');return}
@@ -1152,44 +1217,99 @@ function lev(a,b){
   }
   return p[n];
 }
-function doSearch(query){
-  var q=query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  var m=[];
-  DRUGS.forEach(function(d,i){
-    var sc=0,nm=d.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    if(nm.startsWith(q))sc+=20;else if(nm.includes(q))sc+=10;
-    if(d.class.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))sc+=5;
-    if(d.indication)d.indication.forEach(function(x){
-      if(x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))sc+=3
-    });
-    if(d.brands&&d.brands.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))sc+=4;
-    if(sc>0)m.push({d:d,i:i,sc:sc});
+function nrm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+var _SRCH=null;
+function searchIndex(){
+  if(_SRCH) return _SRCH;
+  _SRCH=DRUGS.map(function(d,i){
+    var syn=(typeof SEARCH_SYN!=='undefined'&&SEARCH_SYN[d.id])?SEARCH_SYN[d.id].map(nrm):[];
+    return {d:d,i:i,nm:nrm(d.name),syn:syn,br:nrm(d.brands),cl:nrm(d.class),
+      ind:(d.indication||[]).map(function(x){return {raw:x,n:nrm(x)}})};
   });
-  var approx=false;
+  return _SRCH;
+}
+// pontuação de um termo (já normalizado) numa ficha; devolve {sc, hit}
+function scoreTok(e,t){
+  var sc=0,hit='';
+  if(e.nm.indexOf(t)===0)sc=20;else if(e.nm.indexOf(t)>0)sc=10;
+  e.syn.forEach(function(x){
+    var v=x.indexOf(t)===0?16:(x.indexOf(t)>0?8:0);
+    if(v>sc){sc=v;hit=x}
+  });
+  if(e.br.indexOf(t)>=0&&sc<4){sc=4;hit='nome comercial'}
+  if(e.cl.indexOf(t)>=0&&sc<5){sc=5;hit='classe'}
+  if(sc<3){
+    for(var k=0;k<e.ind.length;k++){ if(e.ind[k].n.indexOf(t)>=0){sc=3;hit=e.ind[k].raw;break} }
+  }
+  return {sc:sc,hit:hit};
+}
+function expandTok(t){
+  var alts=[t];
+  if(typeof SEARCH_TERMS!=='undefined'){
+    var k=t.replace(/\s+/g,'_');
+    if(SEARCH_TERMS[k]) SEARCH_TERMS[k].forEach(function(x){alts.push(nrm(x))});
+  }
+  return alts;
+}
+function doSearch(query){
+  var q=nrm(query).trim();
+  var toks=q.split(/[\s,;]+/).filter(function(t){return t.length>0});
+  var idx=searchIndex(), m=[], approx=false;
+  idx.forEach(function(e){
+    var total=0,hit='',ok=true;
+    toks.forEach(function(t){
+      if(!ok) return;
+      var best={sc:0,hit:''};
+      expandTok(t).forEach(function(a){var r=scoreTok(e,a);if(r.sc>best.sc)best=r});
+      if(best.sc===0){ok=false;return}
+      total+=best.sc; if(!hit&&best.hit)hit=best.hit;
+    });
+    if(ok&&total>0)m.push({d:e.d,i:e.i,sc:total,hit:hit});
+  });
+  // termo composto escrito sem espaços ou com erro: tenta também a frase inteira
+  if(!m.length&&toks.length>1){
+    idx.forEach(function(e){var r=scoreTok(e,q);if(r.sc>0)m.push({d:e.d,i:e.i,sc:r.sc,hit:r.hit})});
+  }
   if(!m.length&&q.length>=4){
-    // pesquisa aproximada (erros de escrita): distância de edição ao início de cada palavra do nome
     var tol=q.length>=8?2:1;
-    DRUGS.forEach(function(d,i){
-      var nm=d.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-      var best=9;
-      nm.split(/[\s\/\-\+]+/).forEach(function(w){
-        for(var L=q.length-1;L<=q.length+1;L++){
-          if(L<3||L>w.length)continue;
-          var e=lev(q,w.slice(0,L)); if(e<best)best=e;
-        }
-        var e2=lev(q,w); if(e2<best)best=e2;
+    idx.forEach(function(e){
+      var best=9,hitn='';
+      [e.nm].concat(e.syn).forEach(function(nm){
+        nm.split(/[\s\/\-\+]+/).forEach(function(w){
+          for(var L=q.length-1;L<=q.length+1;L++){
+            if(L<3||L>w.length)continue;
+            var d1=lev(q,w.slice(0,L)); if(d1<best){best=d1;hitn=(nm===e.nm?'':nm)}
+          }
+          var d2=lev(q,w); if(d2<best){best=d2;hitn=(nm===e.nm?'':nm)}
+        });
       });
-      if(best<=tol)m.push({d:d,i:i,sc:10-best});
+      if(best<=tol)m.push({d:e.d,i:e.i,sc:10-best,hit:hitn});
     });
     approx=m.length>0;
   }
-  m.sort(function(a,b){return b.sc-a.sc});
-  var re=new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+  m.sort(function(a,b){return b.sc-a.sc||a.d.name.localeCompare(b.d.name,'pt')});
+  var hlq=toks.concat(toks.map(function(t){return t})).filter(function(t){return t.length>1});
+  function hl(txt){
+    var out=E(txt);
+    // realce simples sem acentos: compara na versão normalizada
+    var low=nrm(txt),res='',pos=0;
+    var marks=[];
+    hlq.forEach(function(t){var k=low.indexOf(t);if(k>=0)marks.push([k,k+t.length])});
+    if(!marks.length) return out;
+    marks.sort(function(a,b){return a[0]-b[0]});
+    var m0=marks[0];
+    return E(txt.slice(0,m0[0]))+'<span class="hl">'+E(txt.slice(m0[0],m0[1]))+'</span>'+E(txt.slice(m0[1]));
+  }
   var h=m.length?'<div class="srct">'+m.length+(m.length===1?' resultado':' resultados')+(approx?(m.length===1?' aproximado':' aproximados')+' para "'+E(query)+'"':'')+'</div>'
     :'<div class="nores">Sem resultados para "'+E(query)+'"</div>';
   m.forEach(function(x){
+    var sub='';
+    if(x.hit&&nrm(x.d.name).indexOf(q)!==0){
+      var short=x.hit.length>90?x.hit.slice(0,88)+'…':x.hit;
+      sub='<div class="srsub">'+hl(short)+'</div>';
+    }
     h+='<div class="srrow" onclick="showDet('+x.i+')">'
-      +'<div class="srnm">'+E(x.d.name).replace(re,function(v){return'<span class="hl">'+v+'</span>'})+'</div>'
+      +'<div class="srmain"><div class="srnm">'+hl(x.d.name)+'</div>'+sub+'</div>'
       +'<span class="dbadge '+CP(x.d.category)+'">'+E(CL(x.d.category))+'</span>'
       +'</div>';
   });
@@ -1623,7 +1743,6 @@ var PERF_CONC_LIMITS = {
   'cisatracurio':   {p:0.4, c:0.4,        src:_LH+': perfusão 0,1–0,4 mg/ml, via periférica ou central'},
   'amiodarona':     {p:2,   c:6,          src:_LH+': máx. 6 mg/ml; via central se > 2 mg/ml'},
   'nitroprussiato': {p:1,   c:1,          src:_LH+': 200–1000 mcg/ml'},
-  'labetalol_iv':   {p:1,   c:1,          src:_LH+': perfusão máx. 1 mg/ml'},
   'lidocaina_cv':   {p:8,   c:8,          src:_LH+': perfusão máx. 8 mg/ml'},
   'furosemida':     {p:10,  c:10,         src:_LH+': perfusão máx. 10 mg/ml'},
   'digoxina':       {p:0.1, c:0.1,        src:_LH+': máx. 100 mcg/ml'},

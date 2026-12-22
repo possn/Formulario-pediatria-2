@@ -1,0 +1,21 @@
+name: Validar formulário
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validar dados (ids, campos, fontes, sw.js, sintaxe)
+        run: node tools/validate.js
+      - name: Instalar Playwright
+        run: |
+          npm init -y >/dev/null
+          npm i playwright >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Teste de fumo (todas as fichas, pesquisa)
+        run: node tools/smoke.js
