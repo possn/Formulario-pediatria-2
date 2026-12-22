@@ -2035,5 +2035,263 @@ var DRUGS_ANTIBIOTICOS = [
       "Flebite com perfusão EV — diluir bem; preferir veia calibrosa"
     ],
     "source": "BNFC 2020-21, Eritromicina (p. 355-357) · Nelson's Pediatric Antimicrobial Therapy 2020 (cap. 5, 6)"
+  },
+  {
+    "id": "ceftazidima",
+    "name": "Ceftazidima",
+    "category": "antibiotico",
+    "class": "Cefalosporina de 3.ª geração — anti-Pseudomonas",
+    "brands": "Fortum 500 mg, 1 g, 2 g, 3 g",
+    "indication": [
+      "Infecção pulmonar por Pseudomonas na fibrose quística",
+      "Neutropenia febril",
+      "Meningite",
+      "Infecções graves por Gram-negativos e Gram-positivos sensíveis"
+    ],
+    "dose": [
+      {
+        "ind": "Fibrose quística — infecção pulmonar por Pseudomonas",
+        "val": "50 mg/kg",
+        "max": "9 g/dia",
+        "freq": "Cada 8 h (EV ou IM profunda)",
+        "note": "BNFC 2020-21 (p. 343). Nebulização 1 g 2×/dia na infecção crónica por Burkholderia cepacia (via não licenciada)."
+      },
+      {
+        "ind": "Neutropenia febril — EV",
+        "val": "50 mg/kg",
+        "max": "6 g/dia",
+        "freq": "Cada 8 h",
+        "note": "BNFC 2020-21 (p. 343)."
+      },
+      {
+        "ind": "Meningite — RN",
+        "val": "50 mg/kg",
+        "max": "—",
+        "freq": "Até 7 dias: 24 h; 7–20 dias: 12 h; 21–28 dias: 8 h",
+        "note": "BNFC 2020-21 (p. 343)."
+      },
+      {
+        "ind": "Meningite — criança",
+        "val": "50 mg/kg",
+        "max": "6 g/dia",
+        "freq": "Cada 8 h",
+        "note": "BNFC 2020-21 (p. 343)."
+      },
+      {
+        "ind": "Infecções sensíveis — RN",
+        "val": "25 mg/kg",
+        "max": "—",
+        "freq": "Até 7 dias: 24 h; 7–20 dias: 12 h; 21–28 dias: 8 h",
+        "note": "BNFC 2020-21 (p. 343). Infecção grave: 50 mg/kg com os mesmos intervalos."
+      },
+      {
+        "ind": "Infecções sensíveis — criança",
+        "val": "25 mg/kg (infecção grave: 50 mg/kg)",
+        "max": "6 g/dia",
+        "freq": "Cada 8 h",
+        "note": "BNFC 2020-21 (p. 343). Shann: 25 mg/kg 12 h na 1.ª semana, 8 h depois; grave ou FQ 50 mg/kg (máx. 2 g) cada 6 h."
+      }
+    ],
+    "prep": "Injecção directa ou perfusão. Perfusão intermitente: diluir a ≤ 40 mg/ml em glucose 5%, glucose 10% ou NaCl 0,9% e dar em 20–30 min. Doses > 1 g só por via EV (BNFC). Via IM profunda só se EV impossível.",
+    "ci": [
+      "Hipersensibilidade a cefalosporinas"
+    ],
+    "alert": [
+      "⚠️ Reduzir a dose se depuração de creatinina ≤ 50 ml/min (BNFC)",
+      "Pode conter sódio (BNFC)",
+      "Efeitos neurológicos descritos (mioclonias, convulsões, parestesias) (BNFC)",
+      "Colite associada a antibióticos (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (cefalosporinas)"
+    ],
+    "source": "BNFC 2020-21, Ceftazidima (p. 343) · Shann Drug Doses 17.ª ed.",
+    "review": [
+      "Ficha nova (22/12/2026). Contra-indicação de hipersensibilidade a cefalosporinas é a regra geral da classe, não citada literalmente neste excerto do BNFC."
+    ]
+  },
+  {
+    "id": "cefazolina",
+    "name": "Cefazolina",
+    "category": "antibiotico",
+    "class": "Cefalosporina de 1.ª geração",
+    "brands": "Cefazolina 500 mg, 1 g, 2 g (EV/IM)",
+    "indication": [
+      "Infecções por Gram-positivos sensíveis (pele e tecidos moles, ossos e articulações)",
+      "Profilaxia cirúrgica perioperatória (cirurgia cardíaca)"
+    ],
+    "dose": [
+      {
+        "ind": "Infecção ligeira a moderada (Shann)",
+        "val": "10–15 mg/kg",
+        "max": "1 g/dose",
+        "freq": "Cada 8 h EV ou IM",
+        "note": "Shann 17.ª ed."
+      },
+      {
+        "ind": "Infecção grave (Shann)",
+        "val": "50 mg/kg",
+        "max": "2 g/dose",
+        "freq": "Cada 6 h EV ou perfusão contínua",
+        "note": "Shann 17.ª ed."
+      },
+      {
+        "ind": "Profilaxia cirúrgica (Shann)",
+        "val": "50 mg/kg",
+        "max": "2 g",
+        "freq": "EV na indução; antes de cirurgia cardíaca 50 mg/kg",
+        "note": "Shann 17.ª ed."
+      },
+      {
+        "ind": "Profilaxia cirúrgica (Livrinho)",
+        "val": "30 mg/kg",
+        "max": "—",
+        "freq": "30–60 min antes da indução anestésica",
+        "note": "Livrinho de Intensivos PT 2015. Divergência com o Shann (50 mg/kg): usar o protocolo local de profilaxia."
+      },
+      {
+        "ind": "RN — López-Herce",
+        "val": "< 2000 g: 40 mg/kg/dia; ≥ 2000 g e < 7 dias: 40 mg/kg/dia; > 7 dias: 60 mg/kg/dia",
+        "max": "—",
+        "freq": "< 7 dias: cada 12 h; > 7 dias: cada 8 h",
+        "note": "López-Herce, Tabla de fármacos."
+      },
+      {
+        "ind": "> 1 mês — López-Herce",
+        "val": "50–100 mg/kg/dia",
+        "max": "6 g/dia",
+        "freq": "Cada 8 h",
+        "note": "López-Herce, Tabla de fármacos."
+      }
+    ],
+    "prep": "EV: bólus em 2–3 min a concentração máxima de 100 mg/ml, ou perfusão intermitente em 10–60 min a 20 mg/ml. IM: diluir o frasco com água para injectáveis até 225–230 mg/ml (López-Herce).",
+    "ci": [
+      "Hipersensibilidade a cefalosporinas"
+    ],
+    "alert": [
+      "⚠️ Reacções alérgicas (exantema, prurito, febre); colite pseudomembranosa (López-Herce)",
+      "Raros: neutropenia, trombocitopenia, elevação de transaminases, eosinofilia, Coombs directo positivo, aumento de ureia e creatinina (López-Herce)"
+    ],
+    "source": "Shann Drug Doses 17.ª ed. (Cephazolin) · López-Herce, Tabla de fármacos · Livrinho de Intensivos PT 2015",
+    "review": [
+      "Ficha nova (22/12/2026). O BNFC 2020-21 não tem monografia de cefazolina; doses de fontes secundárias."
+    ]
+  },
+  {
+    "id": "teicoplanina",
+    "name": "Teicoplanina",
+    "category": "antibiotico",
+    "class": "Glicopeptídeo",
+    "brands": "Targocid 200 mg, 400 mg",
+    "indication": [
+      "Infecções graves por Gram-positivos (endocardite, pele e tecidos moles, pneumonia, ITU complicada, osso e articulação)",
+      "Alternativa à vancomicina"
+    ],
+    "dose": [
+      {
+        "ind": "Infecções graves por Gram-positivos — RN e 1 mês",
+        "val": "Carga 16 mg/kg ×1; depois 8 mg/kg",
+        "max": "—",
+        "freq": "1×/dia, 24 h após a carga (perfusão)",
+        "note": "BNFC 2020-21 (p. 348)."
+      },
+      {
+        "ind": "Infecções graves por Gram-positivos — 2 meses–11 anos",
+        "val": "10 mg/kg cada 12 h ×3 doses; depois 6–10 mg/kg",
+        "max": "—",
+        "freq": "1×/dia",
+        "note": "BNFC 2020-21 (p. 348)."
+      },
+      {
+        "ind": "Infecções graves por Gram-positivos — 12–17 anos",
+        "val": "6 mg/kg cada 12 h ×3 doses; depois 6 mg/kg",
+        "max": "—",
+        "freq": "1×/dia",
+        "note": "BNFC 2020-21 (p. 348)."
+      },
+      {
+        "ind": "Endocardite estreptocócica/enterocócica (com outro antibacteriano) e osso/articulação — 12–17 anos",
+        "val": "12 mg/kg cada 12 h ×3–5 doses; depois 12 mg/kg",
+        "max": "—",
+        "freq": "1×/dia",
+        "note": "BNFC 2020-21 (p. 348)."
+      }
+    ],
+    "prep": "Perfusão intermitente: diluir a solução reconstituída em NaCl 0,9% ou glucose 5% e dar em 30 min (BNFC). Via IM também descrita no BNFC para 12–17 anos.",
+    "ci": [
+      "Hipersensibilidade à teicoplanina"
+    ],
+    "alert": [
+      "⚠️ Insuficiência renal: dose normal nos dias 1–4; depois dose de manutenção cada 48 h se TFGe 30–80 ml/min/1,73 m² e cada 72 h se < 30 (BNFC)",
+      "Monitorizar a concentração vale de teicoplanina no estado estacionário e durante a manutenção (BNFC)",
+      "Monitorizar hemograma, função hepática e renal; função auditiva em tratamentos prolongados com IR (BNFC)",
+      "Menor nefrotoxicidade que a vancomicina; cuidado se história de sensibilidade à vancomicina (BNFC)",
+      "Doses de 12 mg/kg 2×/dia: vigiar reacções adversas (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (teicoplanina)"
+    ],
+    "source": "BNFC 2020-21, Teicoplanina (p. 348)",
+    "review": [
+      "Ficha nova (22/12/2026). Valores-alvo de concentração vale não constam do BNFC (consultar informação do produto)."
+    ]
+  },
+  {
+    "id": "tobramicina",
+    "name": "Tobramicina",
+    "category": "antibiotico",
+    "class": "Aminoglicosídeo",
+    "brands": "Tobramicina 40 mg/ml, 80 mg/2 ml (EV); Tobi (nebulização)",
+    "indication": [
+      "Septicemia, meningite e outras infecções do SNC, infecção biliar, pielonefrite aguda, pneumonia nosocomial",
+      "Infecção pulmonar por Pseudomonas na fibrose quística",
+      "Sépsis neonatal"
+    ],
+    "dose": [
+      {
+        "ind": "Infecções graves — EV lento, 1 mês–11 anos (esquema multidose)",
+        "val": "2–2,5 mg/kg",
+        "max": "—",
+        "freq": "Cada 8 h, em 3–5 min",
+        "note": "BNFC 2020-21 (p. 334)."
+      },
+      {
+        "ind": "Infecções graves — perfusão EV, esquema 1×/dia (qualquer criança)",
+        "val": "7 mg/kg inicialmente",
+        "max": "—",
+        "freq": "1×/dia; ajustar pela concentração sérica",
+        "note": "BNFC 2020-21 (p. 334)."
+      },
+      {
+        "ind": "Infecção por Pseudomonas na FQ — perfusão EV",
+        "val": "10 mg/kg inicialmente",
+        "max": "660 mg/dose",
+        "freq": "1×/dia, em 30 min; ajustar pela concentração",
+        "note": "BNFC 2020-21 (p. 334). Esquema multidose: 8–10 mg/kg/dia em 3 doses, injecção EV lenta em 3–5 min."
+      },
+      {
+        "ind": "Sépsis neonatal — esquema de intervalo alargado",
+        "val": "4–5 mg/kg",
+        "max": "—",
+        "freq": "< 32 semanas de idade gestacional corrigida: 36 h; ≥ 32 semanas: 24 h",
+        "note": "BNFC 2020-21 (p. 334). EV em 3–5 min ou perfusão."
+      },
+      {
+        "ind": "Sépsis neonatal — esquema multidose",
+        "val": "≤ 7 dias: 2 mg/kg; 7–28 dias: 2–2,5 mg/kg",
+        "max": "—",
+        "freq": "≤ 7 dias: cada 12 h; 7–28 dias: cada 8 h",
+        "note": "BNFC 2020-21 (p. 335)."
+      }
+    ],
+    "prep": "Perfusão EV: diluir em glucose 5% ou NaCl 0,9% e dar em 20–60 min (BNFC). Obesidade: calcular a dose pelo peso ideal para a altura e monitorizar de perto as concentrações séricas.",
+    "ci": [
+      "Via inalatória: condições com fraqueza muscular, doença auditiva ou vestibular (precaução, BNFC)"
+    ],
+    "alert": [
+      "⚠️ Monitorizar concentrações: esquema 1×/dia, vale < 1 mg/L; multidose, pico 1 h após a dose ≤ 10 mg/L (8–12 mg/L na FQ) e vale < 2 mg/L; RN em intervalo alargado, vale < 2 mg/L (BNFC)",
+      "⚠️ Nefrotoxicidade e ototoxicidade (classe aminoglicosídeos): monitorizar função renal e concentrações séricas",
+      "Interacções: BNFC 2020-21, Apêndice 1 (aminoglicosídeos)"
+    ],
+    "source": "BNFC 2020-21, Tobramicina (p. 334–335)",
+    "review": [
+      "Ficha nova (22/12/2026). Via inalatória (FQ) não incluída."
+    ]
   }
 ];

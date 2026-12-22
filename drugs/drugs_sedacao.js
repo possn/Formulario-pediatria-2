@@ -1,5 +1,5 @@
 // UCIP Pediatria — Sedação, Analgesia & BNMND
-// 28 fármacos
+// 31 fármacos
 // Fontes: ver drugs_sources.js
 
 var DRUGS_SEDACAO = [
@@ -1478,5 +1478,276 @@ var DRUGS_SEDACAO = [
       "review": [
           "Ficha nova (22/12/2026). Lista de contra-indicações e interacções do BNFC não extraída (texto ilegível na extracção); conferir antes de uso. Doses de HIC divergem entre fontes."
       ]
+  },
+  {
+    "id": "neostigmina",
+    "name": "Neostigmina",
+    "category": "bnmnd",
+    "class": "Anticolinesterásico — reversão de bloqueio neuromuscular não despolarizante",
+    "brands": "Neostigmina 2,5 mg/ml (ampola); associação neostigmina 2,5 mg + glicopirrónio 0,5 mg/ml",
+    "indication": [
+      "Reversão de bloqueio neuromuscular não despolarizante (rocurónio, vecurónio, atracúrio)",
+      "Miastenia gravis (formas orais e SC/IM)"
+    ],
+    "dose": [
+      {
+        "ind": "Reversão de bloqueio neuromuscular — EV, RN",
+        "val": "50 mcg/kg",
+        "max": "—",
+        "freq": "Em 1 min, depois ou com glicopirrónio/atropina; se necessário, 25 mcg/kg",
+        "note": "BNFC 2020-21 (p. 701)."
+      },
+      {
+        "ind": "Reversão de bloqueio neuromuscular — EV, 1 mês–11 anos",
+        "val": "50 mcg/kg",
+        "max": "2,5 mg/dose",
+        "freq": "Em 1 min, depois ou com glicopirrónio/atropina; se necessário, 25 mcg/kg",
+        "note": "BNFC 2020-21 (p. 701)."
+      },
+      {
+        "ind": "Reversão de bloqueio neuromuscular — EV, 12–17 anos",
+        "val": "50 mcg/kg",
+        "max": "2,5 mg/dose (também na dose repetida)",
+        "freq": "Em 1 min, depois ou com glicopirrónio/atropina; se necessário, 25 mcg/kg",
+        "note": "BNFC 2020-21 (p. 701)."
+      },
+      {
+        "ind": "Associação neostigmina + glicopirrónio (2,5 mg + 0,5 mg/ml) — reversão EV, criança",
+        "val": "0,02 ml/kg",
+        "max": "2 ml por curso",
+        "freq": "Repetir se necessário; em alternativa diluir a 1:10 e dar 0,2 ml/kg",
+        "note": "BNFC 2020-21 (p. 875). RN: consultar a informação do produto."
+      },
+      {
+        "ind": "Miastenia gravis — SC/IM, RN",
+        "val": "150 mcg/kg",
+        "max": "—",
+        "freq": "Cada 6–8 h, 30 min antes das refeições; se necessário até 300 mcg/kg cada 4 h",
+        "note": "BNFC 2020-21 (p. 701). Uso SC/IM em RN não licenciado."
+      },
+      {
+        "ind": "Miastenia gravis — SC/IM, 1 mês–11 anos",
+        "val": "200–500 mcg por dose",
+        "max": "—",
+        "freq": "Repetir a intervalos adequados ao longo do dia",
+        "note": "BNFC 2020-21 (p. 701). 12–17 anos: 1–2,5 mg por dose."
+      },
+      {
+        "ind": "Miastenia gravis — oral",
+        "val": "1 mês–5 anos: 7,5 mg; 6–11 anos: 15 mg; 12–17 anos: 15–30 mg (por dose inicial)",
+        "max": "Dose diária: 15–90 mg (1 mês–11 anos); 75–300 mg (12–17 anos, a maioria tolera até 180 mg)",
+        "freq": "Repetir ao longo do dia",
+        "note": "BNFC 2020-21 (p. 701)."
+      }
+    ],
+    "prep": "EV: administrar sem diluir ou diluído em glucose 5% ou NaCl 0,9% (BNFC). Dar lentamente, em cerca de 1 min, depois ou em conjunto com glicopirrónio ou atropina.",
+    "ci": [
+      "Obstrução intestinal",
+      "Obstrução urinária"
+    ],
+    "alert": [
+      "⚠️ Dar sempre com glicopirrónio ou atropina na reversão do bloqueio: previne bradicardia, hipersalivação e outros efeitos muscarínicos (BNFC)",
+      "⚠️ Início de acção em 1 min e duração de 20–30 min: pode ser preciso repetir (BNFC)",
+      "⚠️ Prolonga o efeito da suxametónio (BNFC)",
+      "Sinais de sobredosagem: broncoconstrição, aumento das secreções brônquicas, lacrimejo, sudorese, defecação involuntária (BNFC)",
+      "Precaução: asma (cautela extrema), arritmias, bradicardia, epilepsia, hipotensão, parkinsonismo, úlcera péptica, EAM recente (BNFC)",
+      "Insuficiência renal: pode ser necessária redução da dose (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (neostigmina)"
+    ],
+    "source": "BNFC 2020-21, Neostigmina (p. 700–701); neostigmina com glicopirrónio (p. 875)",
+    "review": [
+      "Ficha nova (22/12/2026). Dose em IR não quantificada (BNFC)."
+    ]
+  },
+  {
+    "id": "haloperidol",
+    "name": "Haloperidol",
+    "category": "sedacao",
+    "class": "Antipsicótico butirofenona — antagonista dopaminérgico D2",
+    "brands": "Haloperidol 5 mg/ml (ampola); solução oral 2 mg/ml; comprimidos",
+    "indication": [
+      "Delírio e agitação psicomotora (Livrinho de Intensivos)",
+      "Náuseas e vómitos em cuidados paliativos (infusão EV/SC)",
+      "Inquietação e confusão em cuidados paliativos"
+    ],
+    "dose": [
+      {
+        "ind": "Delírio em > 3 anos — IM",
+        "val": "0,025–0,075 mg/kg (adolescentes 2,5–5 mg)",
+        "max": "—",
+        "freq": "Bólus IM",
+        "note": "Livrinho de Intensivos PT 2015 (alternativa: levomepromazina 0,5 mg/kg/dose, máx. 25–50 mg)."
+      },
+      {
+        "ind": "Agitação psicomotora em intoxicação alcoólica — IM",
+        "val": "0,025–0,075 mg/kg",
+        "max": "10 mg",
+        "freq": "Dose única IM",
+        "note": "Livrinho de Intensivos PT 2015."
+      },
+      {
+        "ind": "Agitação — oral (López-Herce)",
+        "val": "10–50 mcg/kg/dia numa toma",
+        "max": "—",
+        "freq": "Dose diária única",
+        "note": "López-Herce, Tabla de fármacos. IM 6–12 anos: 1–3 mg/dose cada 4–8 h, máx. 0,15 mg/kg/dia."
+      },
+      {
+        "ind": "Náuseas e vómitos em cuidados paliativos — infusão EV ou SC, 1 mês–11 anos",
+        "val": "25–85 mcg/kg em 24 h",
+        "max": "—",
+        "freq": "Infusão contínua em 24 h",
+        "note": "BNFC 2020-21 (p. 261). 12–17 anos: 1,5–5 mg em 24 h; oral 12–17 anos 1,5 mg à noite, até 1,5 mg 2×/dia (máx. 5 mg por dose, 2×/dia)."
+      },
+      {
+        "ind": "Inquietação e confusão em cuidados paliativos — oral, 1–17 anos",
+        "val": "10–20 mcg/kg",
+        "max": "—",
+        "freq": "Cada 8–12 h",
+        "note": "BNFC 2020-21 (p. 262). Não licenciado em cuidados paliativos."
+      }
+    ],
+    "prep": "Ampola 5 mg/ml. A via EV em bólus para delírio não consta do BNFC nem do Livrinho (IM): decisão clínica e monitorização de ECG.",
+    "ci": [
+      "Depressão do SNC, estado comatoso",
+      "Síndrome do QT longo congénito, história de torsade de pointes, história de arritmia ventricular",
+      "Prolongamento do intervalo QTc",
+      "EAM recente, insuficiência cardíaca descompensada",
+      "Hipocaliemia não corrigida"
+    ],
+    "alert": [
+      "⚠️ Risco de prolongamento do QT e torsade de pointes: corrigir electrólitos antes de iniciar e fazer ECG antes e durante o tratamento (BNFC)",
+      "⚠️ Interacções com outros fármacos que prolongam o QT: BNFC 2020-21, Apêndice 1 (haloperidol)",
+      "Efeitos extrapiramidais, síndrome neuroléptico maligno, hipotensão (BNFC; López-Herce)",
+      "Insuficiência hepática: reduzir a dose inicial para metade e subir com incrementos menores (BNFC)",
+      "Insuficiência renal grave: dose inicial baixa (BNFC)",
+      "Parentérico: reacções cutâneas graves descritas (BNFC)"
+    ],
+    "source": "BNFC 2020-21, Haloperidol (p. 261–262) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos",
+    "review": [
+      "Ficha nova (22/12/2026). Dose EV para delírio em UCIP não consta do BNFC; a dose de carga EV/IM de López-Herce vem sem unidade legível no texto extraído e não foi usada."
+    ]
+  },
+  {
+    "id": "bupivacaina",
+    "name": "Bupivacaína",
+    "category": "analgesico",
+    "class": "Anestésico local tipo amida — bloqueio de canais de sódio",
+    "brands": "Marcaína / bupivacaína 0,25% (2,5 mg/ml), 0,5% (5 mg/ml), 0,75% (7,5 mg/ml); perfusões 0,1%",
+    "indication": [
+      "Anestesia regional e analgesia (epidural, bloqueio de nervo periférico, intrapleural)",
+      "Analgesia epidural contínua em UCIP"
+    ],
+    "dose": [
+      {
+        "ind": "Dose máxima total (Shann)",
+        "val": "2–3 mg/kg",
+        "max": "0,4–0,6 ml/kg de 0,5%",
+        "freq": "Dose total",
+        "note": "Shann, Drug Doses 17.ª ed."
+      },
+      {
+        "ind": "Epidural — carga e perfusão (Shann)",
+        "val": "2 mg/kg (0,4 ml/kg de 0,5%) à cabeça; depois 0,25 mg/kg/h (0,2 ml/kg/h de 0,125%)",
+        "max": "—",
+        "freq": "Carga intra-operatória; perfusão pós-operatória",
+        "note": "Shann 17.ª ed."
+      },
+      {
+        "ind": "Epidural — López-Herce",
+        "val": "Carga 2–2,5 mg/kg; perfusão < 4 meses 0,2–0,25 mg/kg/h; > 4 meses 0,4–0,5 mg/kg/h",
+        "max": "—",
+        "freq": "Carga + perfusão contínua",
+        "note": "López-Herce, Tabla de fármacos. Usar sem diluir ou diluída em SF sem conservantes."
+      },
+      {
+        "ind": "Bloqueio de nervo periférico (López-Herce)",
+        "val": "5 ml de 0,25% ou 0,5%",
+        "max": "400 mg/dia; não usar concentrações > 0,5%",
+        "freq": "Conforme técnica",
+        "note": "López-Herce, Tabla de fármacos."
+      },
+      {
+        "ind": "Intrapleural / intratecal (Shann)",
+        "val": "Intrapleural 0,5%: 0,5 ml/kg; intratecal 1 mg/kg (0,2 ml/kg de 0,5%)",
+        "max": "Intrapleural: 20 ml por dose",
+        "freq": "Intrapleural cada 8–12 h",
+        "note": "Shann 17.ª ed."
+      }
+    ],
+    "prep": "BNFC: dose individualizada conforme o estado físico da criança e o procedimento; consultar protocolo local. Preparações com conservantes não devem ser usadas em bloqueio caudal, epidural ou espinhal (BNFC). Calcular a dose pelo peso ideal em obesos.",
+    "ci": [
+      "Injecção em tecidos infectados ou inflamados",
+      "Anestesia regional intravenosa (bloqueio de Bier)",
+      "Preparações com conservantes em via caudal, epidural ou espinhal"
+    ],
+    "alert": [
+      "⚠️ Só por pessoal com formação em anestesia e via aérea, com equipamento de reanimação disponível (BNFC)",
+      "⚠️ Toxicidade sistémica (SNC e cardiovascular) por concentração plasmática elevada, sobretudo por injecção intravascular inadvertida; início pode ser tardio: monitorizar ≥ 30 min (BNFC)",
+      "Arritmias, bloqueio cardíaco, depressão miocárdica mais grave e mais resistente ao tratamento (BNFC)",
+      "Precaução em crianças (considerar redução da dose), hipovolemia, choque, miastenia gravis, epilepsia (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (anestésicos locais)"
+    ],
+    "source": "BNFC 2020-21, Bupivacaína (p. 882–883) · Shann Drug Doses 17.ª ed. · López-Herce, Tabla de fármacos",
+    "review": [
+      "Ficha nova (22/12/2026). O BNFC não indica doses numéricas para uso regional."
+    ]
+  },
+  {
+    "id": "ropivacaina",
+    "name": "Ropivacaína",
+    "category": "analgesico",
+    "class": "Anestésico local tipo amida — bloqueio de canais de sódio",
+    "brands": "Naropin 2 mg/ml (0,2%), 5 mg/ml, 7,5 mg/ml, 10 mg/ml",
+    "indication": [
+      "Anestesia regional e analgesia (caudal, epidural, bloqueios periféricos)",
+      "Analgesia epidural contínua pós-operatória"
+    ],
+    "dose": [
+      {
+        "ind": "Dose máxima total (Shann)",
+        "val": "2–3 mg/kg",
+        "max": "Adulto: 200–250 mg",
+        "freq": "Dose total",
+        "note": "Shann 17.ª ed."
+      },
+      {
+        "ind": "Perfusão pós-operatória (Shann)",
+        "val": "0,2–0,4 mg/kg/h (0,1–0,2 ml/kg/h de 0,2%)",
+        "max": "—",
+        "freq": "Perfusão contínua",
+        "note": "Shann 17.ª ed. Intratecal: 1 mg/kg (0,1 ml/kg de 1%)."
+      },
+      {
+        "ind": "Bloqueio caudal / epidural (López-Herce)",
+        "val": "Caudal 2 mg/kg; epidural 1,7 mg/kg",
+        "max": "—",
+        "freq": "Dose única",
+        "note": "López-Herce, Tabla de fármacos."
+      },
+      {
+        "ind": "Epidural contínua (López-Herce)",
+        "val": "Bólus 1 mg/kg; perfusão 0,4 mg/kg/h",
+        "max": "—",
+        "freq": "Perfusão contínua",
+        "note": "López-Herce, Tabla de fármacos. Ajustar em insuficiência hepática."
+      }
+    ],
+    "prep": "BNFC: dose individualizada conforme o estado físico e o procedimento (consultar protocolo local). A concentração de 2 mg/ml não está licenciada < 12 anos, excepto para analgesia por bloqueio epidural caudal e perfusão epidural contínua; 7,5 e 10 mg/ml não estão licenciadas < 12 anos (BNFC).",
+    "ci": [
+      "Injecção em tecidos infectados ou inflamados",
+      "Anestesia regional intravenosa (bloqueio de Bier)"
+    ],
+    "alert": [
+      "⚠️ Só por pessoal com formação em anestesia e via aérea, com equipamento de reanimação disponível (BNFC)",
+      "⚠️ Toxicidade sistémica por injecção intravascular inadvertida ou concentração plasmática elevada; monitorizar ≥ 30 min (BNFC)",
+      "Reacções de hipersensibilidade são menos frequentes com amidas do que com ésteres (BNFC)",
+      "Ajustar dose em insuficiência hepática (López-Herce)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (anestésicos locais)"
+    ],
+    "source": "BNFC 2020-21, Ropivacaína (p. 889) · Shann Drug Doses 17.ª ed. · López-Herce, Tabla de fármacos",
+    "review": [
+      "Ficha nova (22/12/2026). O BNFC não indica doses numéricas para uso regional."
+    ]
   }
 ];

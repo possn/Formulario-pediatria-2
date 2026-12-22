@@ -1578,5 +1578,253 @@ var DRUGS_CARDIOVASCULAR = [
       "review": [
           "Ficha nova (22/12/2026). Lista de contra-indicações tirada do texto de classe dos nitratos do BNFC; conferir a lista específica da nitroglicerina EV."
       ]
+  },
+  {
+    "id": "protamina",
+    "name": "Sulfato de protamina",
+    "category": "hemostase",
+    "class": "Antídoto da heparina",
+    "brands": "Protamina 10 mg/ml (ampolas 50 mg/5 ml, 100 mg/10 ml)",
+    "indication": [
+      "Reversão de heparina não fraccionada (sobredosagem EV, SC ou durante perfusão)",
+      "Reversão parcial de heparina de baixo peso molecular"
+    ],
+    "dose": [
+      {
+        "ind": "Heparina não fraccionada EV — < 30 min desde a sobredosagem",
+        "val": "1 mg por cada 100 unidades de heparina",
+        "max": "50 mg/dose",
+        "freq": "Injecção EV a ≤ 5 mg/min",
+        "note": "BNFC 2020-21 (p. 900)."
+      },
+      {
+        "ind": "Heparina não fraccionada EV — 30–60 min desde a sobredosagem",
+        "val": "500–750 mcg por cada 100 unidades",
+        "max": "50 mg/dose",
+        "freq": "Injecção EV a ≤ 5 mg/min",
+        "note": "BNFC 2020-21 (p. 900)."
+      },
+      {
+        "ind": "Heparina não fraccionada EV — 60–120 min desde a sobredosagem",
+        "val": "375–500 mcg por cada 100 unidades",
+        "max": "50 mg/dose",
+        "freq": "Injecção EV a ≤ 5 mg/min",
+        "note": "BNFC 2020-21 (p. 900)."
+      },
+      {
+        "ind": "Heparina não fraccionada EV — > 120 min desde a sobredosagem",
+        "val": "250–375 mcg por cada 100 unidades",
+        "max": "50 mg/dose",
+        "freq": "Injecção EV a ≤ 5 mg/min",
+        "note": "BNFC 2020-21 (p. 900)."
+      },
+      {
+        "ind": "Heparina não fraccionada SC",
+        "val": "50–100% da dose total em injecção EV (≤ 5 mg/min); o restante em perfusão EV em 8–16 h",
+        "max": "50 mg/dose",
+        "freq": "1 mg neutraliza cerca de 100 unidades",
+        "note": "BNFC 2020-21 (p. 900)."
+      },
+      {
+        "ind": "Heparina de baixo peso molecular SC",
+        "val": "1 mg neutraliza cerca de 100 unidades de HBPM (consultar a informação do produto da HBPM)",
+        "max": "50 mg/dose",
+        "freq": "Injecção EV ≤ 5 mg/min ou perfusão EV contínua",
+        "note": "BNFC 2020-21 (p. 901). O efeito da HBPM pode persistir até 24 h: tem em conta a semivida longa ao decidir a dose."
+      }
+    ],
+    "prep": "Pode ser diluída em NaCl 0,9% (BNFC). Administrar a um ritmo que não exceda 5 mg/min.",
+    "ci": [
+      "Risco aumentado de reacção alérgica: tratamento prévio com protamina ou insulina com protamina, alergia a peixe, homens inférteis ou vasectomizados (BNFC, cautela)"
+    ],
+    "alert": [
+      "⚠️ Excesso de protamina tem efeito anticoagulante (BNFC)",
+      "⚠️ Reacções graves descritas: hipotensão, bradicardia, colapso circulatório, vasoconstrição e hipertensão pulmonar, edema pulmonar não cardiogénico (BNFC)",
+      "Monitorizar aPTT ou outros testes de coagulação (BNFC)"
+    ],
+    "source": "BNFC 2020-21, Sulfato de protamina (p. 900–901)",
+    "review": [
+      "Ficha nova (22/12/2026)."
+    ]
+  },
+  {
+    "id": "alteplase",
+    "name": "Alteplase (rt-PA)",
+    "category": "hemostase",
+    "class": "Fibrinolítico — activador do plasminogénio tecidular",
+    "brands": "Actilyse 2 mg, 10 mg, 20 mg, 50 mg; Actilyse Cathflo 2 mg",
+    "indication": [
+      "Trombose intravascular com comprometimento de órgão ou membro",
+      "Desobstrução de cateter venoso central"
+    ],
+    "dose": [
+      {
+        "ind": "Trombose intravascular — perfusão EV (BNFC)",
+        "val": "100–500 mcg/kg/h durante 3–6 h",
+        "max": "100 mg/dia",
+        "freq": "Avaliar por ecografia antes de um segundo ciclo (RN: consultar protocolo local)",
+        "note": "BNFC 2020-21 (p. 93)."
+      },
+      {
+        "ind": "Trombose arterial — perfusão EV (Livrinho)",
+        "val": "0,1–0,6 mg/kg/h durante 4 h",
+        "max": "—",
+        "freq": "Associar à remoção do cateter e heparina não fraccionada",
+        "note": "Livrinho de Intensivos PT 2015."
+      },
+      {
+        "ind": "Trombose vascular — perfusão contínua (Formulário)",
+        "val": "0,1 mg/kg/h",
+        "max": "0,6 mg/kg/h",
+        "freq": "Iniciar nas doses mais baixas e subir conforme a resposta",
+        "note": "Formulário de Pediatria 3.ª ed."
+      },
+      {
+        "ind": "Trombose — López-Herce",
+        "val": "Inicial 0,1–0,5 mg/kg/h em 6 h; manutenção 0,01–0,03 mg/kg/h durante 6–24 h",
+        "max": "100 mg/dia",
+        "freq": "—",
+        "note": "López-Herce, Tabla de fármacos."
+      },
+      {
+        "ind": "Desobstrução de CVC (Livrinho)",
+        "val": "0,5–2 mg em 1–2 ml de SF",
+        "max": "—",
+        "freq": "Instilar no cateter durante 1–2 h; aspirar o coágulo",
+        "note": "Livrinho de Intensivos PT 2015 (cap. cateteres venosos centrais). Actilyse Cathflo: consultar a informação do produto (BNFC)."
+      }
+    ],
+    "prep": "Perfusão: dissolver em água para injectáveis a 1 mg/ml ou 2 mg/ml; pode diluir-se em NaCl 0,9% até concentração mínima de 200 mcg/ml. Não diluir em glucose (BNFC).",
+    "ci": [
+      "Parto recente (BNFC)",
+      "Hipertensão grave, cirurgia ou hemorragia do SNC, hemorragia activa, úlcera péptica (Formulário de Pediatria)",
+      "Hipersensibilidade a gentamicina (resíduo do fabrico) (BNFC)"
+    ],
+    "alert": [
+      "⚠️ Risco de hemorragia: determinar coagulação antes do início (não dar se fibrinogénio < 1,5 g/L) e reavaliar cada 4–6 h (Formulário)",
+      "⚠️ Se fibrinogénio < 1 g/L suspender a alteplase e iniciar heparina; se hemorragia, suspender alteplase e heparina (Formulário)",
+      "Evitar injecções e colocação de cateteres centrais durante a perfusão; limitar o uso a 6–12 h e ponderar heparina após suspender (Formulário)",
+      "Alteplase é o fibrinolítico preferido em crianças e RN (menos reacções adversas, incluindo alérgicas) (BNFC)",
+      "Eficácia e segurança incertas, sobretudo em RN; usar só quando o órgão ou membro está ameaçado (BNFC; Formulário)",
+      "Protocolo UCIEP de plasmaférese: recomenda alteplase nos lúmens do CVC 1 h antes e 1 h depois de cada sessão (sem dose indicada no protocolo)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (alteplase)"
+    ],
+    "source": "BNFC 2020-21, Alteplase (p. 93–94) · Livrinho de Intensivos PT 2015 · Formulário de Pediatria 3.ª ed. · López-Herce, Tabla de fármacos",
+    "review": [
+      "Ficha nova (22/12/2026). A dose de instilação em CVC no protocolo de plasmaférese não está definida; usada a do Livrinho."
+    ]
+  },
+  {
+    "id": "fibrinogenio",
+    "name": "Fibrinogénio (concentrado)",
+    "category": "hemostase",
+    "class": "Derivado plasmático — factor I da coagulação",
+    "brands": "Concentrado de fibrinogénio humano (1 g em 50 ml)",
+    "indication": [
+      "Hemorragia com hipofibrinogenemia",
+      "Hemorragia pós-operatória ou em ECMO, para manter fibrinogénio > 150 mg/dl",
+      "Hipofibrinogenemia após plasmaférese (protocolo UCIEP)"
+    ],
+    "dose": [
+      {
+        "ind": "Hemorragia — reposição de fibrinogénio (Livrinho)",
+        "val": "70 mg/kg (adulto 1–2 g)",
+        "max": "—",
+        "freq": "Dose única conforme resposta",
+        "note": "Livrinho de Intensivos PT 2015 (administração de hemoderivados)."
+      },
+      {
+        "ind": "Hemorragia pós-operatória ou ECMO — manter fibrinogénio > 150 mg/dl",
+        "val": "20–40 mg/kg EV",
+        "max": "70 mg/kg; 1–2 g na dose inicial; ritmo máx. 5 ml/min",
+        "freq": "Repetir conforme doseamento",
+        "note": "Livrinho de Intensivos PT 2015."
+      },
+      {
+        "ind": "Após plasmaférese terapêutica (protocolo UCIEP Spectra Optia)",
+        "val": "20–30 mg/kg após a TPE se fibrinogénio pré-TPE < 1,5",
+        "max": "Ritmo máx. 5 ml/min",
+        "freq": "Se < 1,0 ou hemorragia: antes e depois da TPE",
+        "note": "Protocolo PTXXX UCIEP v01 (rev. 2026). As unidades dos limiares no protocolo estão escritas «mg/dL» (provável g/L): confirmar."
+      }
+    ],
+    "prep": "Concentrado a 1 g/50 ml (Livrinho). Ritmo máximo de administração 5 ml/min.",
+    "ci": [
+      "Não descritas nas fontes disponíveis: ver informação do produto"
+    ],
+    "alert": [
+      "⚠️ Doseamento de fibrinogénio antes e após a administração para ajustar a dose (Livrinho)",
+      "O PFC (10–15 ml/kg) fornece fibrinogénio mas pode não compensar a remoção em plasmaférese de elevado volume (protocolo UCIEP)",
+      "Outros hemoderivados e alvos: Livrinho de Intensivos PT 2015 (hemoderivados)"
+    ],
+    "source": "Livrinho de Intensivos PT 2015 (hemoderivados; hemorragia) · Protocolo UCIEP Plasmaférese Spectra Optia (PTXXX v01, rev. 2026)",
+    "review": [
+      "Ficha nova (22/12/2026). O BNFC 2020-21 não tem monografia de fibrinogénio. Contra-indicações e efeitos adversos não constam das fontes disponíveis."
+    ]
+  },
+  {
+    "id": "aas",
+    "name": "Ácido acetilsalicílico (AAS)",
+    "category": "cardiovascular",
+    "class": "Antiagregante plaquetário / anti-inflamatório — inibidor da COX",
+    "brands": "Aspirina; AAS 100 mg",
+    "indication": [
+      "Antiagregação e prevenção de trombose após cirurgia cardíaca",
+      "Doença de Kawasaki",
+      "Analgesia e antipirético (16–17 anos)"
+    ],
+    "dose": [
+      {
+        "ind": "Antiagregante — oral, RN",
+        "val": "1–5 mg/kg",
+        "max": "—",
+        "freq": "1×/dia",
+        "note": "BNFC 2020-21 (p. 98)."
+      },
+      {
+        "ind": "Antiagregante — oral, 1 mês–11 anos",
+        "val": "1–5 mg/kg",
+        "max": "75 mg/dose",
+        "freq": "1×/dia",
+        "note": "BNFC 2020-21 (p. 98). 12–17 anos: 75 mg 1×/dia."
+      },
+      {
+        "ind": "Doença de Kawasaki — oral, RN",
+        "val": "8 mg/kg 4×/dia durante 2 semanas ou até apirexia; depois 5 mg/kg 1×/dia durante 6–8 semanas",
+        "max": "—",
+        "freq": "—",
+        "note": "BNFC 2020-21 (p. 98). Se sem lesões coronárias às 8 semanas, parar ou pedir parecer."
+      },
+      {
+        "ind": "Doença de Kawasaki — oral, 1 mês–11 anos",
+        "val": "7,5–12,5 mg/kg 4×/dia durante 2 semanas ou até apirexia; depois 2–5 mg/kg 1×/dia durante 6–8 semanas",
+        "max": "—",
+        "freq": "—",
+        "note": "BNFC 2020-21 (p. 98). Se sem lesões coronárias às 8 semanas, parar ou pedir parecer."
+      },
+      {
+        "ind": "Dor ligeira a moderada ou febre — oral, 16–17 anos",
+        "val": "300–600 mg",
+        "max": "2,4 g/dia sem aconselhamento médico",
+        "freq": "Cada 4–6 h se necessário",
+        "note": "BNFC 2020-21 (p. 98). Não licenciado em < 16 anos."
+      }
+    ],
+    "prep": "Via oral.",
+    "ci": [
+      "< 16 anos (síndrome de Reye), excepto indicação específica como doença de Kawasaki",
+      "Úlcera péptica activa, distúrbios hemorrágicos, hemofilia",
+      "Insuficiência cardíaca grave (dose analgésica)"
+    ],
+    "alert": [
+      "⚠️ Síndrome de Reye: evitar na febre ou infecção viral em crianças (BNFC)",
+      "Precaução: asma, desidratação, deficiência de G6PD, tireotoxicose, hipertensão não controlada, anemia (BNFC)",
+      "Hemorragia e dispepsia são efeitos comuns; reacções cutâneas graves raras (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (aspirina)"
+    ],
+    "source": "BNFC 2020-21, Ácido acetilsalicílico (p. 98)",
+    "review": [
+      "Ficha nova (22/12/2026)."
+    ]
   }
 ];

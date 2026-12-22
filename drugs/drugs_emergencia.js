@@ -551,5 +551,48 @@ var DRUGS_EMERGENCIA = [
     "source": "PALS AHA 2020; DeWitt CR et al. Crit Care Clin 2005",
     "review": ["Fonte citada é ERC 2021 / PALS 2020. Existem versões de 2025 (ERC 2025 e AHA/AAP 2025 — ver ecrã Fontes): confirmar se a dose e o intervalo se mantêm antes de usar em reanimação.", "O BNFC 2020-21 não dá dose pediátrica de cloreto de cálcio para PCR. A dose segue AHA/PALS."]
 
+  },
+  {
+    "id": "dantroleno",
+    "name": "Dantroleno",
+    "category": "emergencia",
+    "class": "Relaxante muscular de acção directa — hipertermia maligna",
+    "brands": "Dantrium IV — frasco de 20 mg (medicamento estrangeiro)",
+    "indication": [
+      "Hipertermia maligna",
+      "Síndrome neuroléptico maligno (López-Herce)"
+    ],
+    "dose": [
+      {
+        "ind": "Hipertermia maligna — EV rápida (BNFC)",
+        "val": "2–3 mg/kg; depois 1 mg/kg",
+        "max": "10 mg/kg por curso",
+        "freq": "Repetir 1 mg/kg se necessário",
+        "note": "BNFC 2020-21 (p. 880)."
+      },
+      {
+        "ind": "Hipertermia maligna / síndrome neuroléptico maligno — EV (López-Herce)",
+        "val": "2,5 mg/kg em bólus até melhoria clínica (1–4 doses)",
+        "max": "Dose cumulativa 10 mg/kg",
+        "freq": "Manutenção 1 mg/kg cada 6 h, pelo menos 24 h após controlo dos sintomas",
+        "note": "López-Herce, Tabla de fármacos."
+      }
+    ],
+    "prep": "Reconstituir cada frasco de 20 mg com 60 ml de água para injectáveis e administrar em bólus rápido, por via periférica ou central (López-Herce). Evitar extravasão: risco de necrose tecidular (BNFC).",
+    "ci": [
+            "Uso oral (espasticidade): espasmo muscular agudo; evitar quando a espasticidade é útil (BNFC)"
+    ],
+    "alert": [
+      "⚠️ Só por pessoal com experiência no uso de dantroleno em hipertermia maligna (BNFC)",
+      "⚠️ Evitar extravasão: risco de necrose tecidular (BNFC)",
+      "Efeitos descritos por via EV: tromboflebite, dor local, edema pulmonar, convulsões, hemorragia gastrointestinal, insuficiência cardíaca (BNFC)",
+      "Hepatotoxicidade no uso oral prolongado (BNFC)",
+      "Não licenciado em crianças (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (dantroleno)"
+    ],
+    "source": "BNFC 2020-21, Dantroleno (p. 880) · López-Herce, Tabla de fármacos · Formulário de Pediatria 3.ª ed.",
+    "review": [
+      "Ficha nova (22/12/2026). Uso oral em espasticidade crónica (BNFC) omitido por não ser indicação de UCIP."
+    ]
   }
 ];

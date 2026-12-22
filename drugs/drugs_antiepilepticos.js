@@ -819,5 +819,113 @@ var DRUGS_ANTIEPILEPTICOS = [
       "Substância psicotrópica — prescrição especial"
     ],
     "source": "BNFC 2020-21, Clobazam (p. 234); Sankar R Epilepsia 2012; Ng YT et al. Neurology 2011 (LGS)"
+  },
+  {
+    "id": "carbamazepina",
+    "name": "Carbamazepina",
+    "category": "antiepileptico",
+    "class": "Antiepiléptico — bloqueador de canais de sódio (apenas via oral)",
+    "brands": "Tegretol 200 mg, 400 mg; Tegretol Retard; suspensão oral",
+    "indication": [
+      "Crises focais e tónico-clónicas generalizadas",
+      "Nevralgia do trigémeo",
+      "Profilaxia de perturbação bipolar"
+    ],
+    "dose": [
+      {
+        "ind": "Crises focais e tónico-clónicas generalizadas — oral, 1 mês–11 anos",
+        "val": "Inicial 5 mg/kg 1×/dia à noite (ou 2,5 mg/kg 2×/dia); subir 2,5–5 mg/kg cada 3–7 dias",
+        "max": "20 mg/kg/dia",
+        "freq": "Manutenção 5 mg/kg 2–3×/dia",
+        "note": "BNFC 2020-21 (p. 209–211). Formulações de libertação imediata."
+      },
+      {
+        "ind": "Crises focais e tónico-clónicas generalizadas — oral, 12–17 anos",
+        "val": "Inicial 100–200 mg 1–2×/dia; depois 200–400 mg 2–3×/dia",
+        "max": "1,8 g/dia",
+        "freq": "Aumentar devagar",
+        "note": "BNFC 2020-21 (p. 209–211)."
+      }
+    ],
+    "prep": "Só via oral. A suspensão oral foi usada por via rectal, devendo ser retida ≥ 2 h (pode ter efeito laxante) (BNFC). Manter a mesma marca nos doentes com epilepsia (BNFC).",
+    "ci": [
+      "Contra-indicações: ver BNFC 2020-21 (Carbamazepina)"
+    ],
+    "alert": [
+      "⚠️ Pesquisar HLA-B*1502 em doentes de origem chinesa Han ou tailandesa (evitar excepto sem alternativa; risco de síndrome de Stevens-Johnson) (BNFC)",
+      "⚠️ Níveis plasmáticos óptimos 4–12 mg/L, colhidos após 1–2 semanas (BNFC)",
+      "Sinais de alerta: febre, exantema, úlceras orais, equimoses, hemorragia (BNFC)",
+      "Redução gradual ao suspender (BNFC)",
+      "Interacções (indução enzimática, muitas): BNFC 2020-21, Apêndice 1 (carbamazepina)"
+    ],
+    "source": "BNFC 2020-21, Carbamazepina (p. 209–211)",
+    "review": [
+      "Ficha nova (22/12/2026). Contra-indicações não transcritas: confirmar no BNFC antes de usar."
+    ]
+  },
+  {
+    "id": "lamotrigina",
+    "name": "Lamotrigina",
+    "category": "antiepileptico",
+    "class": "Antiepiléptico — bloqueador de canais de sódio (via oral)",
+    "brands": "Lamictal 25 mg, 50 mg, 100 mg, 200 mg; comprimidos dispersíveis",
+    "indication": [
+      "Crises focais e tónico-clónicas generalizadas",
+      "Síndrome de Lennox-Gastaut",
+      "Ausências típicas (monoterapia)"
+    ],
+    "dose": [
+      {
+        "ind": "Adjuvante COM valproato — oral, 2–11 anos, < 13 kg",
+        "val": "Inicial 2 mg em dias alternados 14 dias; depois 300 mcg/kg/dia 14 dias; subir até 300 mcg/kg cada 7–14 dias",
+        "max": "200 mg/dia",
+        "freq": "Manutenção 1–5 mg/kg/dia em 1–2 tomas",
+        "note": "BNFC 2020-21 (p. 216–217)."
+      },
+      {
+        "ind": "Adjuvante COM valproato — oral, 2–11 anos, ≥ 13 kg",
+        "val": "Inicial 150 mcg/kg/dia 14 dias; depois 300 mcg/kg/dia 14 dias; subir até 300 mcg/kg cada 7–14 dias",
+        "max": "200 mg/dia",
+        "freq": "Manutenção 1–5 mg/kg/dia em 1–2 tomas",
+        "note": "BNFC 2020-21 (p. 216–217). 12–17 anos: 25 mg em dias alternados 14 dias, 25 mg/dia 14 dias, subir até 50 mg cada 7–14 dias; manutenção 100–200 mg/dia."
+      },
+      {
+        "ind": "Adjuvante com indutores enzimáticos, SEM valproato — oral, 2–11 anos",
+        "val": "Inicial 300 mcg/kg 2×/dia 14 dias; depois 600 mcg/kg 2×/dia 14 dias; subir até 1,2 mg/kg cada 7–14 dias",
+        "max": "400 mg/dia",
+        "freq": "Manutenção 5–15 mg/kg/dia em 1–2 tomas",
+        "note": "BNFC 2020-21 (p. 217). 12–17 anos: 50 mg/dia 14 dias; 50 mg 2×/dia 14 dias; subir até 100 mg cada 7–14 dias; manutenção 200–400 mg/dia em 2 tomas, até 700 mg/dia."
+      },
+      {
+        "ind": "Adjuvante SEM indutores e SEM valproato, ou monoterapia — oral, 2–11 anos",
+        "val": "Inicial 300 mcg/kg/dia em 1–2 tomas 14 dias; depois 600 mcg/kg/dia 14 dias; subir até 600 mcg/kg cada 7–14 dias",
+        "max": "200 mg/dia (adjuvante)",
+        "freq": "Manutenção 1–10 mg/kg/dia em 1–2 tomas",
+        "note": "BNFC 2020-21 (p. 217). Ausências típicas em monoterapia 2–11 anos: manutenção 1–10 mg/kg/dia, até 15 mg/kg/dia."
+      },
+      {
+        "ind": "Monoterapia crises focais/tónico-clónicas/Lennox-Gastaut — oral, 12–17 anos",
+        "val": "25 mg/dia 14 dias; 50 mg/dia 14 dias; subir até 100 mg cada 7–14 dias",
+        "max": "500 mg/dia",
+        "freq": "Manutenção 100–200 mg/dia em 1–2 tomas",
+        "note": "BNFC 2020-21 (p. 216)."
+      }
+    ],
+    "prep": "Só via oral. Repetir a titulação se reiniciar após intervalo > 5 dias (BNFC). Manter a mesma marca nos doentes com epilepsia (BNFC).",
+    "ci": [
+      "Contra-indicações: ver BNFC 2020-21 (Lamotrigina)"
+    ],
+    "alert": [
+      "⚠️ Reacções cutâneas graves (Stevens-Johnson, necrólise epidérmica tóxica), sobretudo nas primeiras 8 semanas; risco aumentado com valproato, dose inicial acima da recomendada e subida rápida; considerar suspender se exantema (BNFC)",
+      "⚠️ Síndrome de hipersensibilidade antiepiléptica (BNFC)",
+      "Insuficiência hepática: reduzir cerca de 50% (moderada) e 75% (grave) (BNFC)",
+      "Evitar suspensão brusca: reduzir ao longo de ≥ 2 semanas, excepto reacção cutânea grave (BNFC)",
+      "Pode exacerbar crises mioclónicas (BNFC)",
+      "Interacções com valproato e indutores: BNFC 2020-21, Apêndice 1 (antiepilépticos)"
+    ],
+    "source": "BNFC 2020-21, Lamotrigina (p. 216–217)",
+    "review": [
+      "Ficha nova (22/12/2026). Regimes de monoterapia 2–11 anos para crises focais não incluídos (BNFC só lista ausências)."
+    ]
   }
 ];

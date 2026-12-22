@@ -1,6 +1,11 @@
 // Sinónimos para a pesquisa: nomes em inglês/brasileiros, comerciais e abreviaturas.
 // SEARCH_SYN: id da ficha -> termos alternativos. SEARCH_TERMS: termo clínico -> expressões equivalentes.
 var SEARCH_SYN = {
+  neostigmina:['neostigmine','prostigmin','reversao bloqueio'], protamina:['protamine','reversao heparina'], dantroleno:['dantrolene','hipertermia maligna'],
+  haloperidol:['haldol','delirio','delirium','agitacao'], ceftazidima:['ceftazidime','fortum'], cefazolina:['cefazolin','cephazolin','profilaxia cirurgica'],
+  teicoplanina:['teicoplanin','targocid'], tobramicina:['tobramycin'], carbamazepina:['carbamazepine','tegretol'], lamotrigina:['lamotrigine','lamictal'],
+  aas:['aspirina','acido acetilsalicilico','acetylsalicylic','aspirin','kawasaki'], bupivacaina:['bupivacaine','marcaina','epidural'], ropivacaina:['ropivacaine','naropin','epidural'],
+  alteplase:['alteplasa','actilyse','rtpa','rt-pa','trombolise'], fibrinogenio:['fibrinogen','fibrinogenio concentrado','hipofibrinogenemia'],
   adrenalina:['epinefrina','epinephrine','adrenaline','epipen'], atropina:['atropine'],
   bicarbonato:['bicarbonato de sodio','sodium bicarbonate','nahco3'],
   calcio_gluconato:['gluconato de calcio','calcium gluconate'], calcio_cloreto_emerg:['cacl2','cloreto de calcio','calcium chloride'],
