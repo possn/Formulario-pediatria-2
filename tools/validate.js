@@ -36,7 +36,7 @@ try{load('interactions.js')}catch(e){errs.push('interactions.js: '+e.message)}
   it.b.forEach(b=>{if(!ids.has(b))errs.push('interactions.js: id inexistente '+b+' (em '+it.a+')')})});
 D.forEach(d=>{if(d.validated&&(!d.validated.by||!/^\d{4}-\d{2}-\d{2}$/.test(d.validated.date||'')))errs.push(d.id+': validated precisa de by e date AAAA-MM-DD')});
 try{load('emergency_data.js')}catch(e){errs.push('emergency_data.js: '+e.message)}
-(ctx.EMERG||[]).forEach(e=>{if(!e.ref){if(!e.src)errs.push('emergency_data.js: linha sem ref e sem src: '+e.t);return}
+(ctx.EMERG||[]).forEach(e=>{if(e.link&&!ids.has(e.link))errs.push('emergency_data.js: link inexistente '+e.link);if(!e.ref){if(!e.src)errs.push('emergency_data.js: linha sem ref e sem src: '+e.t);return}
   const d=D.find(x=>x.id===e.ref);if(!d){errs.push('emergency_data.js: id inexistente '+e.ref);return}
   if(!(d.dose||[]).some(x=>String(x.val||'').indexOf(e.m)>=0||String(x.ind||'').indexOf(e.m)>=0))errs.push('emergency_data.js: excerto «'+e.m+'» não encontrado nas doses da ficha '+e.ref)});
 try{load('search_syn.js')}catch(e){errs.push('search_syn.js: '+e.message)}
