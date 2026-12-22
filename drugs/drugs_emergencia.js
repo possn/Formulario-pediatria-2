@@ -136,9 +136,9 @@ var DRUGS_EMERGENCIA = [
       {
         "ind": "Bradicardia — reanimação",
         "val": "0,02 mg/kg EV/IO",
-        "max": "0,6 mg",
-        "freq": "Depois 0,01 mg/kg cada 4–6 h",
-        "note": "Shann, Drug Doses (entrada Atropine). Para PCR/bradicardia pediátrica seguir o algoritmo vigente (ERC/AHA) — ver revisão."
+        "max": "0,5 mg por dose única (dose mínima 0,1 mg)",
+        "freq": "Pode ser repetida uma vez",
+        "note": "AHA PALS 2025, algoritmo de bradicardia pediátrica com pulso (uso: tónus vagal aumentado ou bloqueio AV primário). O Shann refere máx. 0,6 mg e 0,01 mg/kg cada 4–6 h; divergência — o serviço segue a AHA."
       }
     ],
     "prep": "EV emergência: administrar não diluída (0,5 mg/ml ou 1 mg/ml) em bólus rápido 10–30 seg. Para perfusão: diluir em SF ou SG5% a 0,1–0,5 mg/ml. IO: mesma dose que EV. ET (endotraqueal — última opção): 2–3× dose EV diluída em 5 ml SF. Oral: solução extemporânea 0,1 mg/ml.",
@@ -429,8 +429,8 @@ var DRUGS_EMERGENCIA = [
         "ind": "FV / TV sem pulso refractária à desfibrilhação (RCP)",
         "val": "5 mg/kg EV/IO em bólus, em ≥ 3 min (RN e criança)",
         "max": "300 mg/dose",
-        "freq": "Dose única; repetições conforme algoritmo de SAV vigente",
-        "note": "BNFC 2020-21, Amiodarone hydrochloride (p. 83)."
+        "freq": "AHA PALS 2025: pode repetir até 3 doses (máx. 150 mg nas doses subsequentes)",
+        "note": "BNFC 2020-21, Amiodarone hydrochloride (p. 83); AHA PALS 2025, algoritmo de PCR pediátrica."
       },
       {
         "ind": "Arritmias supraventriculares e ventriculares com pulso (hospital/especialista)",
@@ -470,6 +470,13 @@ var DRUGS_EMERGENCIA = [
       "Profilaxia arritmias peri-intubação (dose baixa — uso controverso)"
     ],
     "dose": [
+      {
+        "ind": "FV / TV sem pulso — alternativa à amiodarona (PCR)",
+        "val": "1 mg/kg EV/IO",
+        "max": "—",
+        "freq": "—",
+        "note": "AHA PALS 2025, algoritmo de PCR pediátrica."
+      },
       {
         "ind": "Arritmias ventriculares / TV sem pulso / FV — bólus EV/IO",
         "val": "0,5–1 mg/kg",

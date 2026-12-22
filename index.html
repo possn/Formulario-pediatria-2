@@ -1149,6 +1149,7 @@ function emgUpdate(){
   var h='';
   EMERG.forEach(function(e){
     var lo=e.perkg[0]*wt,hi=e.perkg[1]*wt,cap=false;
+    if(e.min!==undefined){if(lo<e.min)lo=e.min;if(hi<e.min)hi=e.min}
     if(e.max!==undefined){if(lo>e.max){lo=e.max;cap=true}if(hi>e.max){hi=e.max;cap=true}}
     var dose=Math.abs(hi-lo)<1e-9?emgFmt(lo,e.u):emgFmt(lo,e.u)+' – '+emgFmt(hi,e.u);
     var perkg=e.perkg[0]===e.perkg[1]?emgFmt(e.perkg[0],e.u+'/kg'):emgFmt(e.perkg[0],'').trim()+'–'+emgFmt(e.perkg[1],e.u+'/kg');
@@ -1158,7 +1159,7 @@ function emgUpdate(){
     var i=e.ref?DRUGS.findIndex(function(d){return d.id===e.ref}):-1;
     h+='<div class="emg-row"><div class="emg-t">'+(i>=0?'<a onclick="prevTab=\'emg\';showDet('+i+')">'+E(e.t)+'</a>':E(e.t))+'</div>'
       +'<div class="emg-d">'+dose+(vol?'':'')+'</div>'+vol
-      +'<div class="emg-m">'+perkg+(cap?' · <b>limitado ao máximo de '+emgFmt(e.max,e.u)+'</b>':(e.max!==undefined?' · máx. '+emgFmt(e.max,e.u):''))+'</div>'
+      +'<div class="emg-m">'+perkg+(cap?' · <b>limitado ao máximo de '+emgFmt(e.max,e.u)+'</b>':(e.max!==undefined?' · máx. '+emgFmt(e.max,e.u):'')+(e.min!==undefined?' · mín. '+emgFmt(e.min,e.u):''))+'</div>'
       +(e.n?'<div class="emg-n">'+E(e.n)+'</div>':'')
       +(e.src?'<div class="emg-s">Fonte: '+E(e.src)+'</div>':'')+'</div>';
   });
