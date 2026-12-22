@@ -569,10 +569,19 @@ html,body{font-family:var(--sans);font-feature-settings:'tnum' 1,'lnum' 1}
 .detact{display:flex;gap:6px}
 .actbtn{border:1px solid #cfd6d4;background:#fff;color:#0f3d52;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
 .actbtn.on{background:#fbeccb;border-color:#e1c27a;color:#8a5a00}
-.fsec{margin:2px 0 12px}
-.flbl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7a80;margin:0 0 6px}
-.fchips{display:flex;flex-wrap:wrap;gap:6px}
-.fchip{border:1px solid #d8d8d0;background:#fff;color:#0f3d52;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer}
+.fsec{margin:16px var(--gut) 0;padding:12px 14px 14px;background:#fff;border:1px solid #e2e5de;border-radius:20px}
+.fsec.rec{background:transparent;border:none;padding:0 2px;margin-top:14px}
+.flbl{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6b7a80;margin:0 0 10px}
+.flbl .fstar{color:#c58a1a;font-size:14px;line-height:1}
+.flbl em{font-style:normal;font-weight:600;letter-spacing:0;background:#f0eee6;color:#6b7a80;border-radius:999px;padding:1px 7px;font-size:11px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}
+.fchips.scroll::-webkit-scrollbar{display:none}
+.fchip{--c:var(--cc,#17707d);display:inline-flex;align-items:center;gap:7px;flex:none;white-space:nowrap;border:1px solid #e2e5de;border:1px solid color-mix(in srgb,var(--c) 22%,#fff);background:#fff;background:color-mix(in srgb,var(--c) 7%,#fff);color:#0f3d52;border-radius:999px;padding:8px 14px 8px 11px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.fchip:active{transform:scale(.97)}
+@media(hover:hover){.fchip:hover{box-shadow:0 2px 8px rgba(15,61,82,.12)}}
+.fchip .fdot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.rec .fchip{background:#fff;border-color:#e2e5de;font-weight:500;font-size:13.5px;padding:7px 13px 7px 10px}
 #printhdr{display:none}
 @media print{
   #topbar,#tabbar,#updbar,.backbtn,.detact,.calc-wrap,.perf-wrap,#overlay,.sheet,.fab{display:none!important}
@@ -955,8 +964,8 @@ function nMono(n){return '<b>'+n+'</b>'+(n===1?'monografia':'monografias')}
 function buildHome(){
   var fav=lsGet('ucip_fav'),rec=lsGet('ucip_rec').filter(function(id){return fav.indexOf(id)<0}).slice(0,6);
   var h='<div class="home-intro"><h2>Áreas terapêuticas</h2><p>Escolha uma área, ou pesquise acima em todas as monografias.</p></div>';
-  if(fav.length) h+='<div class="fsec"><div class="flbl">★ Favoritos</div><div class="fchips">'+favChips(fav)+'</div></div>';
-  if(rec.length) h+='<div class="fsec"><div class="flbl">Vistos recentemente</div><div class="fchips">'+favChips(rec)+'</div></div>';
+  if(fav.length) h+='<div class="fsec"><div class="flbl"><span class="fstar">★</span>Favoritos<em>'+fav.length+'</em></div><div class="fchips">'+favChips(fav)+'</div></div>';
+  if(rec.length) h+='<div class="fsec rec"><div class="flbl">Vistos recentemente</div><div class="fchips scroll">'+favChips(rec)+'</div></div>';
   h+='<div class="cards">';
   h+='<div class="home-alg" onclick="goTab(\'alg\')"><div class="ag">'+glyph(0,22)+'</div><div><b>Algoritmos</b><span>Reanimação, protocolos e técnicas da UCIEP</span></div><span class="darr">'+IC_RIGHT+'</span></div>';
 
@@ -1100,7 +1109,7 @@ function pushRecent(id){
 }
 function favChips(ids){
   return ids.map(function(id){var i=DRUGS.findIndex(function(d){return d.id===id});
-    return i<0?'':'<button class="fchip" onclick="prevTab=\'home\';showDet('+i+')">'+E(DRUGS[i].name.split(' (')[0])+'</button>'}).join('');
+    return i<0?'':'<button class="fchip '+CP(DRUGS[i].category)+'" onclick="prevTab=\'home\';showDet('+i+')"><i class="fdot"></i>'+E(DRUGS[i].name.split(' (')[0])+'</button>'}).join('');
 }
 function revState(d){
   if(d.review&&d.review.length) return {k:'pend',cls:'st-rv-p',t:'Com notas de revisão'};
