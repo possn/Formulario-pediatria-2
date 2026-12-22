@@ -1246,6 +1246,7 @@ function emgUpdate(){
   out.innerHTML=h;
 }
 var EMG_PRINT_CSS='@page{size:A4;margin:9mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+ +'.pt{display:flex;justify-content:space-between;gap:10px;border:2.5px solid #000;background:#eee;padding:5px 10px;margin:0 0 5px;font-size:15px;font-weight:700;text-transform:uppercase}.pt span{font-size:10px;font-weight:400}.pt b{font-size:19px;font-weight:800}'
  +'.h{border-bottom:1px solid #000;padding:0 0 3px;margin:0 0 4px;font-size:11px}.h span{color:#333;font-size:9px}'
  +'.emg-tbl{columns:2;column-gap:0;border:1px solid #666}.emg-r{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 6px;border-top:1px solid #bbb;break-inside:avoid}'
  +'.emg-t{flex:1;min-width:0;font-size:11px;font-weight:700;line-height:1.15}.emg-t a{color:#000;text-decoration:none}.emg-t small{display:block;font-weight:400;font-size:8.5px;color:#444}.emg-t small b{color:#000}'
@@ -1256,11 +1257,12 @@ var EMG_PRINT_CSS='@page{size:A4;margin:9mm}*{box-sizing:border-box}html,body{ma
 function emgPrintDoc(){
   var wt=(document.getElementById('emgw')||{}).value||'—';
   var pn=((document.getElementById('emgpn')||{}).value||'').trim(),pb=((document.getElementById('emgpb')||{}).value||'').trim(),ag=((document.getElementById('emgag')||{}).value||'').trim();
-  var hd='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b>'+(pn||pb?' · Doente: <b>'+E(pn||'—')+'</b> · Cama: <b>'+E(pb||'—')+'</b>':'')+(ag?' · Idade: <b>'+E(ag)+' anos</b>':'')+' · v102 · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
+  var big=(pn||pb||ag)?'<div class="pt"><span>DOENTE <b>'+E(pn||'—')+'</b></span><span>CAMA <b>'+E(pb||'—')+'</b></span>'+(ag?'<span>IDADE <b>'+E(ag)+' anos</b></span>':'')+'<span>PESO <b>'+E(wt)+' kg</b></span></div>':'';
+  var hd='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b> · v103 · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
   var body=(document.getElementById('emgout')||{}).innerHTML||'';
   body=body.replace('<details','<details open');
-  return '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Emergência por peso</title><style>'+EMG_PRINT_CSS+'</style></head><body><div class="h">'+hd+'</div>'+body+'<script>(function(){var H=1030,b=document.body,x=b.scrollHeight,z=Math.min(1.7,Math.max(.5,H/x));b.style.zoom=z;var y=b.scrollHeight*z;if(y>H+4)b.style.zoom=z*H/y})()<\/script></body></html>';
+  return '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Emergência por peso</title><style>'+EMG_PRINT_CSS+'</style></head><body>'+big+'<div class="h">'+hd+'</div>'+body+'<script>(function(){var H=940,b=document.body,x=b.scrollHeight,z=Math.min(1.7,Math.max(.5,H/x));b.style.zoom=z;var y=b.scrollHeight*z;if(y>H+4)b.style.zoom=z*H/y})()<\/script></body></html>';
 }
 function printEmg(){
   var html=emgPrintDoc().replace('</body>','<script>window.addEventListener("load",function(){setTimeout(function(){window.focus();window.print()},250)})<\/script></body>');
