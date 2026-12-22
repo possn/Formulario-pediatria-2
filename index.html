@@ -757,16 +757,26 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
 /* folha de emergência */
 .emg-hd{padding:14px var(--gut) 10px}.emg-hd h2{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--navy);margin:10px 0 4px}.emg-hd p{font-size:13px;color:var(--muted);line-height:1.4;max-width:60ch}
 .emg-w{display:flex;align-items:center;gap:10px;margin-top:12px}.emg-w .calc-inp{max-width:200px}
-.emg-body{padding:0 var(--gut) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.emg-body{padding:0 var(--gut) 30px}
 .emg-body .calc-empty{grid-column:1/-1}
-.emg-row{background:#fff;border:1px solid #e2e5de;border-radius:16px;padding:12px 14px}
-.emg-t{font-size:13.5px;font-weight:600;color:#0f3d52}.emg-t a{color:inherit;border-bottom:1px dotted #8a96a3;cursor:pointer}
-.emg-d{font-family:var(--serif);font-size:28px;font-weight:600;color:#0f2f3a;margin:4px 0 0;line-height:1.15}
-.emg-vol{font-size:15px;font-weight:600;color:#a8420a;margin-top:2px}.emg-vol small{font-weight:400;color:#6b6b63;font-size:12px}
-.emg-m{font-size:12.5px;color:#6b6b63;margin-top:4px}.emg-m b{color:#a61e2a}
-.emg-n{font-size:12.5px;color:#4a4a44;margin-top:6px;line-height:1.4}.emg-s{font-size:11px;color:#8a8a80;margin-top:4px}
+.emg-tbl{background:#fff;border:1px solid #e2e5de;border-radius:14px;overflow:hidden}
+.emg-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 12px;padding:7px 12px;border-top:1px solid #eceee8}
+.emg-r:first-child{border-top:0}
+.emg-r:nth-child(even){background:#fafaf6}
+.emg-t{font-size:13px;font-weight:600;color:#0f3d52;line-height:1.2}.emg-t a{color:inherit;border-bottom:1px dotted #8a96a3;cursor:pointer}
+.emg-t small{display:block;font-weight:400;font-size:11px;color:#6b6b63;margin-top:1px}.emg-t small b{color:#a61e2a}
+.emg-d{font-family:var(--serif);font-size:18px;font-weight:700;color:#0f2f3a;text-align:right;white-space:nowrap}
+.emg-vol{font-size:13px;font-weight:600;color:#a8420a;text-align:right;white-space:nowrap;min-width:84px;line-height:1.2}.emg-vol small{display:block;font-weight:400;color:#6b6b63;font-size:10.5px}
+.emg-vol.none{min-width:0}
+.emg-notes{margin-top:10px;font-size:12px;color:#4a4a44}.emg-notes summary{cursor:pointer;font-weight:600;color:#0f3d52}
+.emg-notes ul{margin:6px 0 0;padding-left:18px}.emg-notes li{margin:3px 0;line-height:1.35}.emg-notes em{color:#8a8a80;font-style:normal}
+@media(max-width:700px){.emg-r{grid-template-columns:minmax(0,1fr) auto;padding:5px 10px;gap:0 8px}.emg-t{grid-row:1/3;font-size:12.5px}.emg-d{font-size:16px;grid-column:2;grid-row:1}.emg-vol{grid-column:2;grid-row:2;min-width:0;font-size:12px}.emg-vol small{display:inline;margin-left:3px}.emg-vol.none{display:none}.emg-hd h2{font-size:20px;margin:6px 0 2px}.emg-hd p{display:none}.emg-w{margin-top:8px}.emg-body{padding-bottom:90px}}
+@media(min-width:900px){.emg-tbl{columns:2;column-gap:0}.emg-r{break-inside:avoid}.emg-r:nth-child(even){background:#fff}}
 .home-emg{background:#7a1f1f!important}.home-emg .ag{color:#ffd9d4!important}
-@media print{.emg-hd .actbtn,.emg-w .calc-unit{display:none!important}#s-emg{display:block!important;padding:0!important}.emg-body{display:block}.emg-row{break-inside:avoid;margin-bottom:6px;border:1px solid #999}.emg-d{font-size:20px}.emg-hd .backbtn{display:none!important}}
+@media print{@page{size:A4;margin:9mm}body.pr-emg #printhdr{font-size:9px;margin:0 0 4px;padding:0 0 3px}#s-emg{display:block!important;padding:0!important}
+.emg-hd .actbtn,.emg-w .calc-unit,.emg-hd .backbtn,.emg-hd p{display:none!important}.emg-hd{padding:0 0 4px}.emg-hd h2{font-size:15px;margin:0}.emg-w .calc-inp{border:0;font-weight:700;font-size:14px;max-width:80px;padding:0}.emg-w{margin:0}
+.emg-body{padding:0}.emg-tbl{columns:2;column-gap:0;border:1px solid #777;border-radius:0}.emg-r{padding:3px 6px;border-top:1px solid #bbb;break-inside:avoid}.emg-r:nth-child(even){background:#fff}.emg-t{font-size:12.5px}.emg-t small{font-size:10px}.emg-d{font-size:15px}.emg-vol{font-size:12px;min-width:80px}.emg-vol small{font-size:9.5px}.emg-r{padding:5px 7px!important}.emg-w .calc-inp{background:#fff!important;color:#000!important;box-shadow:none!important}
+.emg-notes{font-size:9.5px;margin-top:6px}.emg-notes summary{display:none}.emg-notes ul{columns:2;margin:0;padding-left:12px}}
 </style>
 </head>
 <body>
@@ -1142,27 +1152,32 @@ function openEmg(){
   prevTab=curTab;curTab='emg';show('emg');
 }
 function emgFmt(v,u){var s=v>=100?Math.round(v):v>=10?Math.round(v*10)/10:v>=1?Math.round(v*100)/100:Math.round(v*1000)/1000;return String(s).replace('.',',')+' '+u}
+function emgCalc(e,wt,pk){
+  var P=pk||e.perkg,lo=P[0]*wt,hi=P[1]*wt,cap=false;
+  if(e.min!==undefined){if(lo<e.min)lo=e.min;if(hi<e.min)hi=e.min}
+  if(e.max!==undefined){if(lo>e.max){lo=e.max;cap=true}if(hi>e.max){hi=e.max;cap=true}}
+  var dose=Math.abs(hi-lo)<1e-9?emgFmt(lo,e.u):emgFmt(lo,'').trim()+'–'+emgFmt(hi,e.u);
+  var perkg=P[0]===P[1]?emgFmt(P[0],e.u+'/kg'):emgFmt(P[0],'').trim()+'–'+emgFmt(P[1],e.u+'/kg');
+  var vol='';
+  if(e.conc&&e.u!=='ml'){vol='<div class="emg-vol">'+e.conc.map(function(c){var a=lo/c,b=hi/c;return (Math.abs(b-a)<1e-9?emgFmt(a,'ml'):emgFmt(a,'ml').replace(' ml','')+' – '+emgFmt(b,'ml'))+' <small>'+(e.conc.length>1?String(c).replace('.',',')+' '+e.u+'/ml':e.ctxt)+'</small>'}).join(' · ')+'</div>'}
+  return {dose:dose,perkg:perkg,vol:vol,cap:cap,lo:lo,hi:hi};
+}
 function emgUpdate(){
   var out=document.getElementById('emgout');if(!out)return;
   var wt=parseFloat((document.getElementById('emgw').value||'').replace(',','.'));
   if(!wt||wt<=0||wt>150){out.innerHTML='<p class="calc-empty">Insira um peso entre 0,3 e 150 kg</p>';return}
   var h='';
+  var nt='';
   EMERG.forEach(function(e){
-    var lo=e.perkg[0]*wt,hi=e.perkg[1]*wt,cap=false;
-    if(e.min!==undefined){if(lo<e.min)lo=e.min;if(hi<e.min)hi=e.min}
-    if(e.max!==undefined){if(lo>e.max){lo=e.max;cap=true}if(hi>e.max){hi=e.max;cap=true}}
-    var dose=Math.abs(hi-lo)<1e-9?emgFmt(lo,e.u):emgFmt(lo,e.u)+' – '+emgFmt(hi,e.u);
-    var perkg=e.perkg[0]===e.perkg[1]?emgFmt(e.perkg[0],e.u+'/kg'):emgFmt(e.perkg[0],'').trim()+'–'+emgFmt(e.perkg[1],e.u+'/kg');
-    var vol='';
-    if(e.conc&&e.u!=='ml'){vol='<div class="emg-vol">'+e.conc.map(function(c){var a=lo/c,b=hi/c;return (Math.abs(b-a)<1e-9?emgFmt(a,'ml'):emgFmt(a,'ml').replace(' ml','')+' – '+emgFmt(b,'ml'))+' <small>('+(e.conc.length>1?String(c).replace('.',',')+' '+e.u+'/ml':e.ctxt)+')</small>'}).join(' · ')+'</div>'}
-    else if(e.conc){}
+    var c=emgCalc(e,wt);
     var i=e.ref?DRUGS.findIndex(function(d){return d.id===e.ref}):-1;
-    h+='<div class="emg-row"><div class="emg-t">'+(i>=0?'<a onclick="prevTab=\'emg\';showDet('+i+')">'+E(e.t)+'</a>':E(e.t))+'</div>'
-      +'<div class="emg-d">'+dose+(vol?'':'')+'</div>'+vol
-      +'<div class="emg-m">'+perkg+(cap?' · <b>limitado ao máximo de '+emgFmt(e.max,e.u)+'</b>':(e.max!==undefined?' · máx. '+emgFmt(e.max,e.u):'')+(e.min!==undefined?' · mín. '+emgFmt(e.min,e.u):''))+'</div>'
-      +(e.n?'<div class="emg-n">'+E(e.n)+'</div>':'')
-      +(e.src?'<div class="emg-s">Fonte: '+E(e.src)+'</div>':'')+'</div>';
+    var sm=c.perkg+(c.cap?' · <b>limitado a '+emgFmt(e.max,e.u)+'</b>':(e.max!==undefined?' · máx. '+emgFmt(e.max,e.u):'')+(e.min!==undefined?' · mín. '+emgFmt(e.min,e.u):''));
+    h+='<div class="emg-r"><div class="emg-t">'+(i>=0?'<a onclick="prevTab=\'emg\';showDet('+i+')">'+E(e.t)+'</a>':E(e.t))+'<small>'+sm+'</small></div>'
+      +'<div class="emg-d">'+c.dose+'</div>'
+      +(c.vol?c.vol:'<div class="emg-vol none"></div>')+'</div>';
+    if(e.n||e.src)nt+='<li><b>'+E(e.t.split(' — ')[0])+(e.t.indexOf(' — ')>0?' ('+E(e.t.split(' — ')[1])+')':'')+':</b> '+E(e.n||'')+(e.src?' <em>Fonte: '+E(e.src)+'</em>':'')+'</li>';
   });
+  h='<div class="emg-tbl">'+h+'</div><details class="emg-notes" id="emgnotes"><summary>Notas e fontes</summary><ul>'+nt+'</ul></details>';
   out.innerHTML=h;
 }
 function printEmg(){
@@ -1171,7 +1186,11 @@ function printEmg(){
   var wt=(document.getElementById('emgw')||{}).value||'—';
   hdr.innerHTML='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b> · impresso em '+new Date().toLocaleDateString('pt-PT')
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
+  var dn=document.getElementById('emgnotes');if(dn)dn.open=true;
+  document.body.classList.add('pr-emg');
+  window.onafterprint=function(){document.body.classList.remove('pr-emg')};
   window.print();
+  setTimeout(function(){document.body.classList.remove('pr-emg')},1500);
 }
 // ── VALIDAÇÃO CLÍNICA POR FICHA (quem/quando) ───────────────────────
 // Dado fixo: campo opcional d.validated={by,date:'AAAA-MM-DD'} na ficha. Marca local: localStorage 'ucip_val' (por dispositivo).
