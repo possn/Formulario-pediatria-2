@@ -1256,20 +1256,24 @@ var EMG_PRINT_CSS='@page{size:A4;margin:9mm}*{box-sizing:border-box}html,body{ma
 function emgPrintDoc(){
   var wt=(document.getElementById('emgw')||{}).value||'—';
   var pn=((document.getElementById('emgpn')||{}).value||'').trim(),pb=((document.getElementById('emgpb')||{}).value||'').trim(),ag=((document.getElementById('emgag')||{}).value||'').trim();
-  var hd='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b>'+(pn||pb?' · Doente: <b>'+E(pn||'—')+'</b> · Cama: <b>'+E(pb||'—')+'</b>':'')+(ag?' · Idade: <b>'+E(ag)+' anos</b>':'')+' · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
+  var hd='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b>'+(pn||pb?' · Doente: <b>'+E(pn||'—')+'</b> · Cama: <b>'+E(pb||'—')+'</b>':'')+(ag?' · Idade: <b>'+E(ag)+' anos</b>':'')+' · v102 · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
   var body=(document.getElementById('emgout')||{}).innerHTML||'';
   body=body.replace('<details','<details open');
   return '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Emergência por peso</title><style>'+EMG_PRINT_CSS+'</style></head><body><div class="h">'+hd+'</div>'+body+'<script>(function(){var H=1030,b=document.body,x=b.scrollHeight,z=Math.min(1.7,Math.max(.5,H/x));b.style.zoom=z;var y=b.scrollHeight*z;if(y>H+4)b.style.zoom=z*H/y})()<\/script></body></html>';
 }
 function printEmg(){
+  var html=emgPrintDoc().replace('</body>','<script>window.addEventListener("load",function(){setTimeout(function(){window.focus();window.print()},250)})<\/script></body>');
+  var w=null;
+  try{w=window.open('','emgprint','width=820,height=1100')}catch(e){}
+  if(w&&w.document){w.document.open();w.document.write(html);w.document.close();return}
+  // fallback: iframe (se o browser bloquear popups)
   var old=document.getElementById('emgprintfr');if(old)old.remove();
   var fr=document.createElement('iframe');fr.id='emgprintfr';fr.setAttribute('aria-hidden','true');
   fr.style.cssText='position:fixed;left:-10000px;top:0;width:718px;height:1060px;border:0;opacity:0;pointer-events:none';
   document.body.appendChild(fr);
   var d=fr.contentWindow.document;d.open();d.write(emgPrintDoc());d.close();
-  var go=function(){try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){window.print()}setTimeout(function(){if(fr.parentNode)fr.remove()},120000)};
-  if(d.readyState==='complete')setTimeout(go,150);else fr.onload=function(){setTimeout(go,150)};
+  setTimeout(function(){try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){window.print()}setTimeout(function(){if(fr.parentNode)fr.remove()},120000)},300);
 }
 // ── VALIDAÇÃO CLÍNICA POR FICHA (quem/quando) ───────────────────────
 // Dado fixo: campo opcional d.validated={by,date:'AAAA-MM-DD'} na ficha. Marca local: localStorage 'ucip_val' (por dispositivo).
