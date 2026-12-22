@@ -561,6 +561,21 @@ html,body{font-family:var(--sans);font-feature-settings:'tnum' 1,'lnum' 1}
 .perf-st-ok{color:#8fd6a5!important}.perf-st-lo{color:#e8d6ac!important}.perf-st-hi{color:#ff9d92!important}
 .perf-range small{color:#7f9aa2;font-size:11.5px}
 
+/* estado de revisão e banner de actualização */
+.st-rv-ok{background:#e4f1e8;color:#1e6b3a}
+.st-rv-p{background:#fbeccb;color:#8a5a00}
+.st-rv-n{background:#e8e8e2;color:#555}
+.rv-box{border:1px solid #d8d8d0;border-radius:10px;background:#fff;padding:12px 14px;margin:6px 0 14px}
+.rv-sum .stag{display:inline-block;margin:0 6px 6px 0}
+.rv-box details{margin:6px 0}
+.rv-box summary{cursor:pointer;font-weight:600;padding:6px 0}
+.rv-list{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
+.rv-link{border:1px solid #d8d8d0;border-radius:14px;padding:4px 10px;font-size:13px;background:#faf9f5;cursor:pointer}
+.rv-note{font-size:12px;color:#666;margin-top:8px;line-height:1.4}
+#updbar{position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;background:#0f3d52;color:#fff;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);font-size:14px}
+#updbar span{flex:1}
+#updbar button{background:#d97757;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px}
+#updbar .upd-x{background:transparent;font-size:20px;padding:0 6px}
 /* restantes ecrãs */
 #s-cp,#s-src{padding-top:22px}
 .ptit,.src-title{font-size:30px;font-weight:500;letter-spacing:-.012em;color:var(--navy)}
@@ -843,8 +858,33 @@ window.addEventListener('load', function() {
   buildSrc();
   buildAlg();
   loadKey();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
+  initSW();
 });
+
+// Versão da app (nome da cache do service worker) e aviso de nova versão
+function initSW(){
+  if(!('serviceWorker' in navigator)) return;
+  var hadCtl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){ if(hadCtl) showUpdBanner(); });
+  navigator.serviceWorker.register('./sw.js').then(function(reg){
+    function chk(){try{reg.update()}catch(e){}}
+    chk();
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});
+    setInterval(chk,30*60*1000);
+  }).catch(function(){});
+  if(window.caches&&caches.keys) caches.keys().then(function(ks){
+    var k=ks.filter(function(x){return /^ucip-v/.test(x)}).sort().pop();
+    var el=document.getElementById('appver');
+    if(k&&el) el.textContent+=' · versão '+k.replace('ucip-','');
+  }).catch(function(){});
+}
+function showUpdBanner(){
+  if(document.getElementById('updbar')) return;
+  var b=document.createElement('div');
+  b.id='updbar';
+  b.innerHTML='<span>Nova versão da app disponível.</span><button type="button" onclick="location.reload()">Actualizar</button><button type="button" class="upd-x" aria-label="Fechar" onclick="this.parentNode.remove()">&times;</button>';
+  document.body.appendChild(b);
+}
 
 function E(s){
   return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : '';
@@ -1006,6 +1046,11 @@ function calcUpdate(){
   });
   out.innerHTML=h||'<p class="calc-empty">Nenhuma dose em mg/kg encontrada</p>';
 }
+function revState(d){
+  if(d.review&&d.review.length) return {k:'pend',cls:'st-rv-p',t:'Com notas de revisão'};
+  if(/BNFC 2020/i.test(d.source||'')) return {k:'ok',cls:'st-rv-ok',t:'Revista · BNFC 2020-21'};
+  return {k:'nobnfc',cls:'st-rv-n',t:'Sem revisão BNFC 2020-21'};
+}
 function showDet(idx){
   prevTab=curTab;
   var d=DRUGS[idx];
@@ -1015,6 +1060,8 @@ function showDet(idx){
   var st=_cf
     ?'<span class="stag st1">Cita o Formulário de Pediatria, 3.ª ed.</span>'
     :'<span class="stag st2">Fontes independentes do Formulário</span>';
+  var rvs=revState(d);
+  st+=' <span class="stag '+rvs.cls+'">'+rvs.t+'</span>';
   var hasPkg=d.dose&&d.dose.some(function(dv){return parseDose(dv.val);});
   var calcW='';
   if(hasPkg){
@@ -1336,8 +1383,18 @@ function buildSrc(){
   SOURCES.guidelines.forEach(function(s){h+=srcCard(s)});
   h+='<div class="src-section">Ensaios clínicos relevantes</div>';
   SOURCES.trials.forEach(function(s){h+=srcCard(s)});
+  var cnt={pend:[],ok:[],nobnfc:[]};
+  DRUGS.forEach(function(d,i){cnt[revState(d).k].push({n:d.name,i:i})});
+  function rvList(arr){return arr.sort(function(a,b){return a.n.localeCompare(b.n,'pt')}).map(function(x){return '<a class="rv-link" onclick="showDet('+x.i+')">'+E(x.n)+'</a>'}).join('')}
+  h+='<div class="src-section">Estado de revisão das monografias</div>';
+  h+='<div class="rv-box"><div class="rv-sum"><span class="stag st-rv-ok">'+cnt.ok.length+' revistas · BNFC 2020-21</span> '
+    +'<span class="stag st-rv-p">'+cnt.pend.length+' com notas de revisão</span> '
+    +'<span class="stag st-rv-n">'+cnt.nobnfc.length+' sem revisão BNFC 2020-21</span></div>'
+    +'<details><summary>Com notas de revisão ('+cnt.pend.length+')</summary><div class="rv-list">'+rvList(cnt.pend)+'</div></details>'
+    +'<details><summary>Sem revisão BNFC 2020-21 ('+cnt.nobnfc.length+')</summary><div class="rv-list">'+rvList(cnt.nobnfc)+'</div></details>'
+    +'<div class="rv-note">«Revista» significa que a ficha cita o BNFC 2020-21 e foi conferida com ele. As «notas de revisão» (cartão âmbar na ficha) registam o que foi corrigido em relação à versão anterior e o que ainda falta confirmar. Fármacos fora do BNFC (ex.: neonatologia, oncologia) usam outras fontes indicadas na ficha.</div></div>';
   h+='<div class="disclaimer-box"><strong>Aviso legal</strong>'+E(SOURCES.disclaimer)+'</div>';
-  h+='<div class="app-version">'+E(SOURCES.version)+' · '+E(SOURCES.app)+'</div>';
+  h+='<div class="app-version" id="appver">'+E(SOURCES.version)+' · '+E(SOURCES.app)+'</div>';
   document.getElementById('s-src').innerHTML=h;
 }
 
@@ -1546,46 +1603,34 @@ var PERF_UNITS = [
   {l:'mUI/kg/min'},
 ];
 
-// Maximum safe concentrations (mg/ml) per drug and access type
-// Source: NHS Medusa 2024, Leeds PICU Chart 2024, Trissel's 2023, SmPCs
+// Concentrações máximas — SÓ valores confirmados nos manuais do utilizador
+// (López-Herce, «Nueva tabla de fármacos», Publimed 2013). Fármacos sem limite
+// confirmado nas fontes não geram aviso (um limite não verificado é pior do que nenhum).
+// Campos: p = máx. via periférica; c = máx. via central; cOnly = fonte indica via central;
+// u = unidade da concentração ('mg' por defeito, 'UI' para UI/ml); src = fonte.
+var _LH = 'López-Herce 2013';
 var PERF_CONC_LIMITS = {
-  'dopamina':       {p:3.2,   c:6.4,   src:'NHS Medusa 2024'},
-  'dobutamina':     {p:5.0,   c:10.0,  src:'NHS Medusa 2024'},
-  'noradrenalina':  {p:0.016, c:0.2,   src:'NHS Medusa 2024; Leeds PICU 2024'},
-  'adrenalina':     {p:0.1,   c:0.5,   src:'Leeds PICU 2024'},
-  'vasopressina':   {p:0.1,   c:1.0,   src:'NHS Medusa 2024'},
-  'levosimendan':   {p:0.025, c:0.1,   src:'SmPC Simdax'},
-  'milrinona':      {p:0.2,   c:0.2,   src:'NHS Medusa 2024'},
-  'fenilefrina':    {p:0.2,   c:1.0,   src:'NHS Medusa 2024'},
-  'terlipressina':  {p:0.04,  c:0.1,   src:'NHS Medusa 2024'},
-  'midazolam':      {p:1.0,   c:5.0,   src:'NHS Medusa 2024; Leeds PICU 2024'},
-  'morfina':        {p:2.0,   c:10.0,  src:'NHS Medusa 2024'},
-  'fentanil':       {p:0.05,  c:0.25,  src:'NHS Medusa 2024'},
-  'sufentanil':     {p:0.005, c:0.05,  src:'NHS Medusa 2024'},
-  'remifentanil':   {p:0.025, c:0.25,  src:'NHS Medusa 2024'},
-  'ketamina':       {p:10.0,  c:50.0,  src:'NHS Medusa 2024'},
-  'propofol':       {p:10.0,  c:10.0,  src:'Pronto a usar'},
-  'dexmedetomidina':{p:0.004, c:0.008, src:'NHS Medusa 2024'},
-  'clonidina':      {p:0.045, c:0.09,  src:'NHS Medusa 2024'},
-  'lorazepam':      {p:1.0,   c:2.0,   src:"Trissel's 2023"},
-  'cisatracurio':   {p:2.0,   c:2.0,   src:'NHS Medusa 2024'},
-  'metadona_desmame':{p:1.0,  c:5.0,   src:'NHS Medusa 2024'},
-  'amiodarona':  {p:2.0,   c:18.0,  src:'NHS Medusa 2024'},
-  'nicardipina':    {p:0.1,   c:0.5,   src:'NHS Medusa 2024'},
-  'nitroprussiato': {p:0.2,   c:0.4,   src:'NHS Medusa 2024'},
-  'labetalol_iv':   {p:1.0,   c:5.0,   src:'NHS Medusa 2024'},
-  'lidocaina_cv':   {p:2.4,   c:10.0,  src:'NHS Medusa 2024'},
-  'furosemida':     {p:0.4,   c:1.0,   src:'NHS Medusa 2024'},
-  'digoxina':       {p:0.05,  c:0.1,   src:'NHS Medusa 2024'},
-  'vancomicina':    {p:5.0,   c:10.0,  src:'NHS Medusa 2024'},
-  'aciclovir':      {p:7.0,   c:7.0,   src:'NHS Medusa 2024 — CRÍTICO'},
-  'gentamicina':    {p:10.0,  c:25.0,  src:'NHS Medusa 2024'},
-  'amicacina':      {p:10.0,  c:25.0,  src:'NHS Medusa 2024'},
-  'insulina':       {p:1.0,   c:1.0,   src:'NHS Medusa 2024'},
-  'magnesio':       {p:200.0, c:500.0, src:'NHS Medusa 2024'},
-  'potassio':       {p:0.04,  c:0.2,   src:'NHS Medusa 2024'},
-  'octreotido':     {p:0.05,  c:0.5,   src:'NHS Medusa 2024'},
-  'prostaglandina_e1':{p:0.02,c:0.02,  src:'BNF for Children 2023-24'},
+  'dopamina':       {cOnly:true, c:6,     src:_LH+': via central, máx. 6 mg/ml'},
+  'dobutamina':     {cOnly:true, c:5,     src:_LH+': via central, máx. 5 mg/ml'},
+  'noradrenalina':  {cOnly:true, c:0.016, src:_LH+': via central; diluir em G5% a 4–16 mcg/ml'},
+  'adrenalina':     {cOnly:true, c:0.1,   src:_LH+': via central, máx. 0,1 mg/ml'},
+  'vasopressina':   {cOnly:true, c:1,  u:'UI', src:_LH+': preferencialmente via central; 0,1–1 U/ml'},
+  'levosimendan':   {p:0.1, c:0.1,        src:_LH+': 50–100 mcg/ml, via central ou periférica'},
+  'midazolam':      {p:5,   c:5,          src:_LH+': 1–5 mg/ml'},
+  'fentanil':       {p:0.05,c:0.05,       src:_LH+': máx. 50 mcg/ml'},
+  'ketamina':       {p:10,  c:10,         src:_LH+': perfusão 5–10 mg/ml'},
+  'dexmedetomidina':{p:0.004,c:0.004,     src:_LH+': diluir até 4 mcg/ml'},
+  'cisatracurio':   {p:0.4, c:0.4,        src:_LH+': perfusão 0,1–0,4 mg/ml, via periférica ou central'},
+  'amiodarona':     {p:2,   c:6,          src:_LH+': máx. 6 mg/ml; via central se > 2 mg/ml'},
+  'nitroprussiato': {p:1,   c:1,          src:_LH+': 200–1000 mcg/ml'},
+  'labetalol_iv':   {p:1,   c:1,          src:_LH+': perfusão máx. 1 mg/ml'},
+  'lidocaina_cv':   {p:8,   c:8,          src:_LH+': perfusão máx. 8 mg/ml'},
+  'furosemida':     {p:10,  c:10,         src:_LH+': perfusão máx. 10 mg/ml'},
+  'digoxina':       {p:0.1, c:0.1,        src:_LH+': máx. 100 mcg/ml'},
+  'vancomicina':    {p:5,   c:null,       src:_LH+': máx. 5 mg/ml por via periférica (limite central não consta)'},
+  'aciclovir':      {p:7,   c:10,         src:_LH+': ≤ 7 mg/ml; até 10 mg/ml por via central em restrição hídrica'},
+  'amicacina':      {p:10,  c:10,         src:_LH+': máx. 10 mg/ml'},
+  'prostaglandina_e1':{cOnly:true, c:0.02, src:_LH+': máx. 20 mcg/ml; preferencialmente via central'},
 };
 
 var PERF_UNIT_DEFAULT = {
@@ -1627,8 +1672,9 @@ function fmtMg(mg) {
   return (Math.round(mcg*10)/10).toString().replace('.',',')+'<span>mcg</span>';
 }
 
-function fmtConcMgml(mg, vol) {
+function fmtConcMgml(mg, vol, unit) {
   var c = mg/vol;
+  if(unit==='UI') return (c>=10?Math.round(c):Math.round(c*100)/100).toString().replace('.',',')+' UI/ml';
   if(c >= 10)   return Math.round(c)+' mg/ml';
   if(c >= 1)    return (Math.round(c*100)/100).toString().replace('.',',')+' mg/ml';
   var mcg = c*1000;
@@ -1643,24 +1689,26 @@ function fmtConcMgml(mg, vol) {
 function checkConc(drugId, conc_mgml) {
   var lim = PERF_CONC_LIMITS[drugId];
   if(!lim) return {ok:true, periph_ok:true, central_ok:true, msg:'', cls:''};
-  var p_ok = conc_mgml <= lim.p;
-  var c_ok = conc_mgml <= lim.c;
-  if(p_ok) {
-    return {ok:true, periph_ok:true, central_ok:true,
-      msg:'Concentração dentro do limite — via periférica ou central<br><small>'+lim.src+'</small>',
-      cls:'ok'};
-  } else if(c_ok) {
-    return {ok:true, periph_ok:false, central_ok:true,
-      msg:'VIA CENTRAL OBRIGATÓRIA — concentração excede o limite periférico<br>'
-        +'<small>Máx periférico: '+fmtConcMgml(lim.p,1)+' &nbsp;|&nbsp; Máx central: '+fmtConcMgml(lim.c,1)+'<br>'+lim.src+'</small>',
-      cls:'warn'};
-  } else {
+  var u = lim.u || 'mg';
+  var cur = fmtConcMgml(conc_mgml,1,u);
+  if(lim.cOnly){
+    if(conc_mgml <= lim.c) return {ok:true, periph_ok:false, central_ok:true,
+      msg:'Concentração dentro do máximo ('+fmtConcMgml(lim.c,1,u)+'). A fonte indica via central.<br><small>'+lim.src+'</small>', cls:'warn'};
     return {ok:false, periph_ok:false, central_ok:false,
-      msg:'CONCENTRAÇÃO EXCEDE O LIMITE MÁXIMO CENTRAL<br>'
-        +'<small>Máx central: '+fmtConcMgml(lim.c,1)+' &nbsp;|&nbsp; Esta: '+fmtConcMgml(conc_mgml,1)
-        +'<br>Reduzir dose ou aumentar volume de diluição<br>'+lim.src+'</small>',
-      cls:'bad'};
+      msg:'CONCENTRAÇÃO EXCEDE O MÁXIMO DA FONTE<br><small>Máx: '+fmtConcMgml(lim.c,1,u)+' &nbsp;|&nbsp; Esta: '+cur
+        +'<br>Reduzir dose ou aumentar volume de diluição<br>'+lim.src+'</small>', cls:'bad'};
   }
+  if(conc_mgml <= lim.p) return {ok:true, periph_ok:true, central_ok:true,
+    msg:'Concentração dentro do limite<br><small>'+lim.src+'</small>', cls:'ok'};
+  if(lim.c==null) return {ok:true, periph_ok:false, central_ok:true,
+    msg:'ACIMA DO LIMITE PERIFÉRICO ('+fmtConcMgml(lim.p,1,u)+') — apenas via central; o limite central não consta nas fontes<br><small>'+lim.src+'</small>', cls:'warn'};
+  if(conc_mgml <= lim.c) return {ok:true, periph_ok:false, central_ok:true,
+    msg:'VIA CENTRAL OBRIGATÓRIA — concentração excede o limite periférico<br>'
+      +'<small>Máx periférico: '+fmtConcMgml(lim.p,1,u)+' &nbsp;|&nbsp; Máx central: '+fmtConcMgml(lim.c,1,u)+'<br>'+lim.src+'</small>', cls:'warn'};
+  return {ok:false, periph_ok:false, central_ok:false,
+    msg:'CONCENTRAÇÃO EXCEDE O LIMITE MÁXIMO<br>'
+      +'<small>Máx: '+fmtConcMgml(lim.c,1,u)+' &nbsp;|&nbsp; Esta: '+cur
+      +'<br>Reduzir dose ou aumentar volume de diluição<br>'+lim.src+'</small>', cls:'bad'};
 }
 
 // ── Conversões base: tudo em mg (ou UI) por kg por hora ──────────────────────
@@ -1805,7 +1853,7 @@ function perfUpdate() {
       +'<div class="perf-result-mg">'+(isUI?perfFmtNum(mg)+'<span>UI</span>':fmtMg(mg))+'</div>'
       +'<div class="perf-result-in">diluídos até <strong>'+vol+' ml</strong> · correr a <strong>'+perfFmtNum(taxa)+' ml/h</strong></div>'
       +'<div class="perf-result-pills">'
-      +'<div class="perf-pill"><small>Concentração</small>'+fmtConcMgml(mg,vol)+'</div>'
+      +'<div class="perf-pill"><small>Concentração</small>'+fmtConcMgml(mg,vol,isUI?'UI':'mg')+'</div>'
       +'<div class="perf-pill"><small>Duração da seringa</small>'+perfFmtNum(vol/taxa)+' h</div>'
       +'</div>'
       +stockHtml
@@ -1838,7 +1886,7 @@ function perfUpdate() {
       +'<div class="perf-result-mg">'+perfFmtNum(doseOut)+'<span>'+uLabel+'</span></div>'
       +'<div class="perf-result-in">'+qShown+' em <strong>'+vol+' ml</strong> a <strong>'+perfFmtNum(taxa)+' ml/h</strong> · '+perfFmtNum(peso)+' kg</div>'
       +'<div class="perf-result-pills">'
-      +'<div class="perf-pill"><small>Concentração</small>'+fmtConcMgml(mg,vol)+'</div>'
+      +'<div class="perf-pill"><small>Concentração</small>'+fmtConcMgml(mg,vol,isUI?'UI':'mg')+'</div>'
       +'<div class="perf-pill"><small>Fármaco por hora</small>'+amtHs+'</div>'
       +'<div class="perf-pill"><small>Duração da seringa</small>'+perfFmtNum(vol/taxa)+' h</div>'
       +'</div>'
@@ -1865,7 +1913,9 @@ function buildPerfWidget(drug) {
 
   var lim = PERF_CONC_LIMITS[drug.id];
   var limInfo = lim
-    ? '<div class="perf-info">Limites de concentração: periférico ≤ <strong>'+fmtConcMgml(lim.p,1)+'</strong> · central ≤ <strong>'+fmtConcMgml(lim.c,1)+'</strong>'
+    ? '<div class="perf-info">'+(lim.cOnly
+        ? 'Máximo: <strong>'+fmtConcMgml(lim.c,1,lim.u)+'</strong> (via central)'
+        : 'Limites de concentração: periférico ≤ <strong>'+fmtConcMgml(lim.p,1,lim.u)+'</strong>'+(lim.c==null?'':' · central ≤ <strong>'+fmtConcMgml(lim.c,1,lim.u)+'</strong>'))
       +' <span>('+lim.src+')</span></div>'
     : '';
 
