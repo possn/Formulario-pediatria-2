@@ -28,6 +28,12 @@ CD.forEach(id=>{if(!seen[id])warns.push('COMPAT_DRUGS referencia id inexistente 
 Object.keys(ctx.COMPAT||{}).forEach(k=>k.split('|').forEach(id=>{if(!seen[id])warns.push('par compat com id inexistente: '+k)}));
 // ── verificações adicionais ──
 const ids=new Set(D.map(d=>d.id));
+try{load('renal_data.js')}catch(e){errs.push('renal_data.js: '+e.message)}
+Object.entries(ctx.RENAL_DATA||{}).forEach(([id,r])=>{if(!ids.has(id))errs.push('renal_data.js: id inexistente '+id);if(!r.a||!r.t||!r.u)errs.push('renal_data.js: campos em falta em '+id)});
+try{load('interactions.js')}catch(e){errs.push('interactions.js: '+e.message)}
+(ctx.INTERACTIONS||[]).forEach(it=>{const d=D.find(x=>x.id===it.a);if(!d){errs.push('interactions.js: id inexistente '+it.a);return}
+  if(!ctx.interLine(d,it.m))errs.push('interactions.js: excerto não encontrado na ficha '+it.a+': «'+it.m+'»');
+  it.b.forEach(b=>{if(!ids.has(b))errs.push('interactions.js: id inexistente '+b+' (em '+it.a+')')})});
 try{load('search_syn.js')}catch(e){errs.push('search_syn.js: '+e.message)}
 Object.keys(ctx.SEARCH_SYN||{}).forEach(id=>{if(!ids.has(id))errs.push('search_syn.js: id inexistente '+id)});
 // scripts referenciados pelo index.html existem; sw.js lista todos os ficheiros de dados
