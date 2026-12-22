@@ -23,6 +23,7 @@
 <script src="renal_data.js"></script>
 <script src="interactions.js"></script>
 <script src="emergency_data.js"></script>
+<script src="perfusion_data.js"></script>
 <script src="drugs/drugs_antiepilepticos.js"></script>
 <script src="drugs/drugs_respiratorio.js"></script>
 <script src="drugs/drugs_corticoides.js"></script>
@@ -818,7 +819,7 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
 .emg-notes ul{margin:6px 0 0;padding-left:18px}.emg-notes li{margin:3px 0;line-height:1.35}.emg-notes em{color:#8a8a80;font-style:normal}
 @media(max-width:700px){.emg-r{grid-template-columns:minmax(0,1fr) auto;padding:5px 10px;gap:0 8px}.emg-t{grid-row:1/3;font-size:12.5px}.emg-d{font-size:16px;grid-column:2;grid-row:1}.emg-vol{grid-column:2;grid-row:2;min-width:0;font-size:12px}.emg-vol small{display:inline;margin-left:3px}.emg-vol.none{display:none}.emg-hd h2{font-size:20px;margin:6px 0 2px}.emg-hd p{display:none}.emg-w{margin-top:8px}.emg-body{padding-bottom:90px}}
 @media(min-width:900px){.emg-tbl{columns:2;column-gap:0}.emg-r{break-inside:avoid}.emg-r:nth-child(even){background:#fff}}
-.home-emg{background:#7a1f1f!important}.home-emg .ag{color:#ffd9d4!important}
+.home-emg{background:#7a1f1f!important}.home-prf{background:#1f4a5c!important}.home-emg .ag{color:#ffd9d4!important}
 @media print{@page{size:A4;margin:9mm}body.pr-emg #printhdr{font-size:9px;margin:0 0 4px;padding:0 0 3px}#s-emg{display:block!important;padding:0!important}
 .emg-hd .actbtn,.emg-w .calc-unit,.emg-hd .backbtn,.emg-hd p,.emg-pt{display:none!important}.emg-hd{padding:0 0 4px}.emg-hd h2{font-size:15px;margin:0}.emg-w .calc-inp{border:0;font-weight:700;font-size:14px;max-width:80px;padding:0}.emg-w{margin:0}
 .emg-body{padding:0}.emg-tbl{columns:2;column-gap:0;border:1px solid #777;border-radius:0}.emg-r{padding:3px 6px;border-top:1px solid #bbb;break-inside:avoid}.emg-r:nth-child(even){background:#fff}.emg-t{font-size:12.5px}.emg-t small{font-size:10px}.emg-d{font-size:15px}.emg-vol{font-size:12px;min-width:80px}.emg-vol small{font-size:9.5px}.emg-r{padding:5px 7px!important}.emg-w .calc-inp{background:#fff!important;color:#000!important;box-shadow:none!important}
@@ -910,6 +911,7 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
     <div id="s-src" class="screen"></div>
     <div id="s-alg" class="screen"></div>
     <div id="s-emg" class="screen"></div>
+    <div id="s-prf" class="screen"></div>
     <div id="s-algd" class="screen"></div>
   </main>
 
@@ -997,7 +999,7 @@ window.addEventListener('load', function() {
 });
 
 // Versão da app (nome da cache do service worker) e aviso de nova versão
-var APP_VER='v107'; // tem de coincidir com CACHE em sw.js (validado em tools/validate.js)
+var APP_VER='v108'; // tem de coincidir com CACHE em sw.js (validado em tools/validate.js)
 function initSW(){
   if(!('serviceWorker' in navigator)) return;
   var hadCtl=!!navigator.serviceWorker.controller;
@@ -1036,7 +1038,7 @@ function alertRow(x){
   return '<div class="arow '+cls+'"><span class="alab">'+lab+'</span>'+E(stripEmo(x))+'</div>';
 }
 function show(id){
-  if(id!=='emg')emgClearPt();
+  if(id!=='emg'&&id!=='prf')emgClearPt();
   document.getElementById('topbar').classList.toggle('compact',id!=='home');
   document.querySelectorAll('.screen').forEach(function(p){p.classList.remove('on')});
   document.getElementById('s-'+id).classList.add('on');
@@ -1065,7 +1067,7 @@ function buildHome(){
   if(rec.length) h+='<div class="fsec rec"><div class="flbl">Vistos recentemente</div><div class="fchips scroll">'+favChips(rec)+'</div></div>';
   h+='<div class="cards">';
   h+='<div class="home-alg home-emg" onclick="openEmg()"><div class="ag">'+glyph(0,22)+'</div><div><b>Emergência por peso</b><span>Doses e volumes de reanimação para o peso do doente</span></div><span class="darr">'+IC_RIGHT+'</span></div>';
-  h+='<div class="home-alg" onclick="goTab(\'alg\')"><div class="ag">'+glyph(0,22)+'</div><div><b>Algoritmos</b><span>Reanimação, protocolos e técnicas da UCIEP</span></div><span class="darr">'+IC_RIGHT+'</span></div>';
+  h+='<div class="home-alg home-emg home-prf" onclick="openPrf()"><div class="ag">'+glyph(0,22)+'</div><div><b>Perfusões por peso</b><span>Diluição e ml/h das perfusões habituais para o peso do doente</span></div><span class="darr">'+IC_RIGHT+'</span></div>';  h+='<div class="home-alg" onclick="goTab(\'alg\')"><div class="ag">'+glyph(0,22)+'</div><div><b>Algoritmos</b><span>Reanimação, protocolos e técnicas da UCIEP</span></div><span class="darr">'+IC_RIGHT+'</span></div>';
 
   SECS.forEach(function(s,i){
     var drugs=secDrugs(s);
@@ -1103,7 +1105,7 @@ function showCat(i){
   document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
   document.getElementById('t-home').classList.add('on');
 }
-function emgClearPt(){['emgpn','emgpb'].forEach(function(i){var e=document.getElementById(i);if(e)e.value=''})}
+function emgClearPt(){['emgpn','emgpb','prfpn','prfpb'].forEach(function(i){var e=document.getElementById(i);if(e)e.value=''})}
 function goHome(){ _catIdx=-1; goTab('home'); }
 function drow(d){
   var i=DRUGS.indexOf(d);
@@ -1255,18 +1257,56 @@ var EMG_PRINT_CSS='@page{size:A4;margin:9mm}*{box-sizing:border-box}html,body{ma
  +'.emg-g{background:#444;color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;break-inside:avoid;break-after:avoid;margin:0}.emg-ad{font-size:9px;border:1px solid #999;padding:2px 6px;margin:0 0 4px}'
  +'.emg-et{margin-top:6px;border:1px solid #666;break-inside:avoid}.emg-et table{width:100%;border-collapse:collapse;font-size:9.5px}.emg-et th{background:#e6e6e6;text-align:left;padding:1px 5px;font-size:8.5px}.emg-et td{padding:1px 5px;border-top:1px solid #ccc}.emg-et tr.on td{background:#ddd;font-weight:700}.emg-ef{font-size:9px;padding:2px 6px}.emg-ef em{font-style:normal;color:#555}'
  +'.emg-notes{margin-top:6px;font-size:8.5px}.emg-notes summary{display:none}.emg-notes ul{columns:2;margin:0;padding-left:12px}.emg-notes li{margin:1px 0;break-inside:avoid}.emg-notes em{font-style:normal;color:#555}';
-function emgPrintDoc(){
-  var wt=(document.getElementById('emgw')||{}).value||'—';
-  var pn=((document.getElementById('emgpn')||{}).value||'').trim(),pb=((document.getElementById('emgpb')||{}).value||'').trim(),ag=((document.getElementById('emgag')||{}).value||'').trim();
+function emgPrintDoc(c){
+  c=c||{o:'emgout',w:'emgw',pn:'emgpn',pb:'emgpb',ag:'emgag',t:'Emergência por peso'};
+  var g=function(i){return i?((document.getElementById(i)||{}).value||'').trim():''};
+  var wt=g(c.w)||'—',pn=g(c.pn),pb=g(c.pb),ag=g(c.ag);
   var big=(pn||pb||ag)?'<div class="pt"><span>DOENTE <b>'+E(pn||'—')+'</b></span><span>CAMA <b>'+E(pb||'—')+'</b></span>'+(ag?'<span>IDADE <b>'+E(ag)+' anos</b></span>':'')+'<span>PESO <b>'+E(wt)+' kg</b></span></div>':'';
-  var hd='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b> · v104 · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
+  var hd='<b>UCIP Pediatria — '+E(c.t)+' ('+E(wt)+' kg)</b> · '+APP_VER+' · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
-  var body=(document.getElementById('emgout')||{}).innerHTML||'';
+  var body=(document.getElementById(c.o)||{}).innerHTML||'';
   body=body.replace('<details','<details open');
   return '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Emergência por peso</title><style>'+EMG_PRINT_CSS+'</style></head><body>'+big+'<div class="h">'+hd+'</div>'+body+'<script>(function(){var H=940,b=document.body,x=b.scrollHeight,z=Math.min(1.7,Math.max(.5,H/x));b.style.zoom=z;var y=b.scrollHeight*z;if(y>H+4)b.style.zoom=z*H/y})()<\/script></body></html>';
 }
-function printEmg(){
-  var html=emgPrintDoc().replace('</body>','<script>window.addEventListener("load",function(){setTimeout(function(){window.focus();window.print()},250)})<\/script></body>');
+// ── PERFUSÕES POR PESO ───────────────────────────────────────────
+function openPrf(){
+  var h='<div class="emg-hd"><button class="backbtn" onclick="goHome()">'+IC_LEFT+'Áreas terapêuticas</button>'
+   +'<h2>Perfusões por peso</h2><p>Diluição e ritmo (ml/h) das perfusões habituais, a partir das regras e gamas escritas nas fichas. Documento de apoio: confirmar sempre a prescrição.</p>'
+   +'<div class="emg-pt"><input class="calc-inp" id="prfpn" type="text" placeholder="Nome do doente (só impressão)" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" data-lpignore="true"><input class="calc-inp" id="prfpb" type="text" placeholder="Cama" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></div>'
+   +'<div class="emg-w"><input class="calc-inp" id="prfw" type="number" inputmode="decimal" placeholder="Peso (kg)" min="0.3" max="150" step="0.1" oninput="prfUpdate()"><span class="calc-unit">kg</span>'
+   +'<button type="button" class="actbtn" onclick="printEmg(PRF_PRINT)">Imprimir</button></div></div><div id="prfout" class="emg-body"><p class="calc-empty">Insira o peso para calcular</p></div>';
+  var el=document.getElementById('s-prf');el.innerHTML=h;el.scrollTo(0,0);
+  prevTab=curTab;curTab='prf';show('prf');
+}
+var PRF_PRINT={o:'prfout',w:'prfw',pn:'prfpn',pb:'prfpb',ag:null,t:'Perfusões por peso'};
+function prfCalc(p,wt){
+  var conc=p.conc||p.mgkg*wt*1000/50;                       // mcg/ml
+  var f=p.unit==='mcg/kg/min'?wt*60:p.unit==='mcg/kg/h'?wt:wt*1000; // mcg/h por unidade de dose
+  var lo=p.lo*f/conc,hi=p.hi*f/conc;
+  var per=conc/f;                                            // dose correspondente a 1 ml/h
+  var mg=p.conc?p.conc*50/1000:p.mgkg*wt;
+  return {conc:conc,lo:lo,hi:hi,per:per,mg:mg,warn:!!(p.cmax&&conc>p.cmax+1e-9)};
+}
+function prfUpdate(){
+  var out=document.getElementById('prfout');if(!out)return;
+  var wt=parseFloat((document.getElementById('prfw').value||'').replace(',','.'));
+  if(!wt||wt<=0||wt>150){out.innerHTML='<p class="calc-empty">Insira um peso entre 0,3 e 150 kg</p>';return}
+  var rows='',nt='';
+  PERFS.forEach(function(p){
+    var c=prfCalc(p,wt),i=DRUGS.findIndex(function(d){return d.id===p.ref});
+    var dil=p.conc?('<b>'+emgFmt(c.mg,'mg')+'</b> em 50 ml'):('<b>'+emgFmt(c.mg,'mg')+'</b> em 50 ml ('+String(p.mgkg).replace('.',',')+' mg/kg)');
+    var sm=dil+' · '+emgFmt(c.conc,'mcg/ml')+' · 1 ml/h = '+emgFmt(c.per,p.unit.replace('mcg','mcg'))
+      +(c.warn?' · <b>⚠ acima da concentração máxima da ficha ('+E(p.cm)+')</b>':'');
+    rows+='<div class="emg-r"><div class="emg-t">'+(i>=0?'<a onclick="prevTab=\'prf\';showDet('+i+')">'+E(p.t)+'</a>':E(p.t))+'<small>'+sm+'</small></div>'
+      +'<div class="emg-d">'+emgFmt(c.lo,'').trim()+'–'+emgFmt(c.hi,'ml/h')+'</div>'
+      +'<div class="emg-vol">'+String(p.lo).replace('.',',')+'–'+String(p.hi).replace('.',',')+' <small>'+p.unit+'</small></div></div>';
+    nt+='<li><b>'+E(p.t)+':</b> diluir em '+E(p.vehicle)+'.'+(p.n?' '+E(p.n):'')+' <em>Fonte: ficha de '+E(p.t)+'.</em></li>';
+  });
+  out.innerHTML='<div class="emg-ad">Perfusões em 50 ml. ml/h = dose × peso ÷ concentração. Regra por peso das fichas; para doentes grandes verificar a concentração final e usar a diluição do serviço se for superior ao máximo da ficha.</div>'
+    +'<div class="emg-tbl">'+rows+'</div><details class="emg-notes" id="prfnotes"><summary>Notas e fontes</summary><ul>'+nt+'</ul></details>';
+}
+function printEmg(c){
+  var html=emgPrintDoc(c).replace('</body>','<script>window.addEventListener("load",function(){setTimeout(function(){window.focus();window.print()},250)})<\/script></body>');
   var w=null;
   try{w=window.open('','emgprint','width=820,height=1100')}catch(e){}
   if(w&&w.document){w.document.open();w.document.write(html);w.document.close();return}
@@ -1275,7 +1315,7 @@ function printEmg(){
   var fr=document.createElement('iframe');fr.id='emgprintfr';fr.setAttribute('aria-hidden','true');
   fr.style.cssText='position:fixed;left:-10000px;top:0;width:718px;height:1060px;border:0;opacity:0;pointer-events:none';
   document.body.appendChild(fr);
-  var d=fr.contentWindow.document;d.open();d.write(emgPrintDoc());d.close();
+  var d=fr.contentWindow.document;d.open();d.write(emgPrintDoc(c));d.close();
   setTimeout(function(){try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){window.print()}setTimeout(function(){if(fr.parentNode)fr.remove()},120000)},300);
 }
 // ── VALIDAÇÃO CLÍNICA POR FICHA (quem/quando) ───────────────────────

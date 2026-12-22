@@ -35,6 +35,17 @@ const srv=http.createServer((q,r)=>{
     if(pages!==1)fail('folha de emergência a '+wt+' kg imprime '+pages+' páginas (esperado 1)');
     await q.close();
   }
+  // folha de perfusões por peso: 1 página A4 e sem NaN
+  await pg.evaluate(()=>openPrf());
+  for(const wt of ['3.5','10','25','85']){
+    await pg.fill('#prfw',wt);
+    const txt=await pg.evaluate(()=>document.getElementById('prfout').innerText);if(/NaN|undefined|Infinity/.test(txt))fail('perfusões a '+wt+' kg com NaN/undefined');
+    const html=await pg.evaluate(()=>emgPrintDoc(PRF_PRINT));
+    const q=await b.newPage({viewport:{width:718,height:1060}});await q.setContent(html);await q.emulateMedia({media:'print'});await q.waitForTimeout(200);
+    const pdf=await q.pdf({format:'A4',printBackground:true});const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;
+    if(pages!==1)fail('folha de perfusões a '+wt+' kg imprime '+pages+' páginas (esperado 1)');
+    await q.close();
+  }
   if(errs.length)fail('erros JS: '+errs.slice(0,3).join(' | '));
   await b.close();srv.close();
   console.log(bad?bad+' falha(s)':'smoke OK: '+n+' fichas');process.exit(bad?1:0);

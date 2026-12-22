@@ -36,6 +36,11 @@ try{load('interactions.js')}catch(e){errs.push('interactions.js: '+e.message)}
   it.b.forEach(b=>{if(!ids.has(b))errs.push('interactions.js: id inexistente '+b+' (em '+it.a+')')})});
 D.forEach(d=>{if(d.validated&&(!d.validated.by||!/^\d{4}-\d{2}-\d{2}$/.test(d.validated.date||'')))errs.push(d.id+': validated precisa de by e date AAAA-MM-DD')});
 (ctx.INTER_CLASSES||[]).forEach(c=>{let re;try{re=new RegExp(c.re,'i')}catch(e){errs.push('INTER_CLASSES '+c.id+': regex inválida');return}const m=D.filter(d=>!(c.skip||[]).includes(d.id)&&[].concat(d.alert||[],d.ci||[]).some(l=>re.test(String(l).normalize('NFC'))));if(m.length<2)errs.push('INTER_CLASSES '+c.id+': menos de 2 fármacos com o risco nas fichas');console.log('classe '+c.id+': '+m.length+' fármacos ('+m.map(d=>d.id).join(', ')+')')});
+try{load('perfusion_data.js')}catch(e){errs.push('perfusion_data.js: '+e.message)}
+(ctx.PERFS||[]).forEach(p=>{const d=D.find(x=>x.id===p.ref);if(!d){errs.push('perfusion_data.js: id inexistente '+p.ref);return}
+  if(String(d.prep||'').indexOf(p.mp)<0)errs.push('perfusion_data.js: excerto de diluição «'+p.mp+'» não encontrado no prep de '+p.ref);
+  if(!(d.dose||[]).some(x=>String(x.val||'').indexOf(p.md)>=0||String(x.ind||'').indexOf(p.md)>=0))errs.push('perfusion_data.js: excerto de dose «'+p.md+'» não encontrado em '+p.ref);
+  if(!(p.mgkg||p.conc))errs.push('perfusion_data.js: '+p.ref+' sem mgkg nem conc')});
 try{load('emergency_data.js')}catch(e){errs.push('emergency_data.js: '+e.message)}
 (ctx.EMERG||[]).forEach(e=>{if(e.link&&!ids.has(e.link))errs.push('emergency_data.js: link inexistente '+e.link);if(!e.ref){if(!e.src)errs.push('emergency_data.js: linha sem ref e sem src: '+e.t);return}
   const d=D.find(x=>x.id===e.ref);if(!d){errs.push('emergency_data.js: id inexistente '+e.ref);return}
