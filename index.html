@@ -754,6 +754,19 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
 .calc-wrap .chk-sel option{color:#0f3d52;background:#fff}
 .calc-wrap .chk-sel:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(176,138,74,.28)}
 #chkout{margin-top:4px}
+.fl-seg{display:flex;gap:0;margin-top:10px;background:#e6e8e1;border-radius:12px;padding:3px;max-width:380px}.fl-seg button{all:unset;flex:1;text-align:center;font-size:13px;font-weight:600;color:#4a4a44;padding:7px 6px;border-radius:9px;cursor:pointer}.fl-seg button.on{background:#0f3d52;color:#fff}
+.flf{max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
+.flf-n{background:#fff;border:1px solid #d9ddd5;border-left:6px solid #0f6b78;border-radius:14px;padding:11px 13px;transition:box-shadow .3s}
+.flf-n.fl-crit{border-left-color:#b3402f}.flf-n.fl-q{border-left-color:#c58a1d}.flf-n.fl-end{border-left-color:#2e7d4f}
+.flf-n.fl-hl{box-shadow:0 0 0 3px #c58a1d}
+.flf-h{display:flex;gap:10px;align-items:flex-start}.flf-num{flex:none;width:24px;height:24px;border-radius:50%;background:#0f3d52;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.flf-n.fl-q .flf-num{background:#c58a1d}.flf-n.fl-crit .flf-num{background:#b3402f}
+.flf-n ul{margin:7px 0 0;padding-left:18px;font-size:13.5px;line-height:1.4}
+.flf-br{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.flf-b{all:unset;box-sizing:border-box;cursor:pointer;background:#fbf3e0;border:1px solid #e6cf9a;border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.flf-b b{font-size:13px;color:#6b4a0a}.flf-b span{font-size:12px;color:#4a4a44}
+.flf-nx{margin-top:8px;font-size:12.5px;color:#0f6b78;font-weight:600;cursor:pointer}
+.flf-ar{align-self:center;color:#8fa0a5;font-size:11px;line-height:1;padding:3px 0}
+.flf-n+.flf-n{margin-top:8px}
 /* fluxogramas interactivos */
 .fl-w{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.fl-w .calc-inp{max-width:130px}.fl-w .actbtn[disabled]{opacity:.4}
 .fl{max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
@@ -1778,8 +1791,25 @@ function showAlg(id){
 
 
 // ─── FLUXOGRAMAS INTERACTIVOS ─────────────────────────────
-var _fl=null,_flw='';
+var _fl=null,_flw='',_flm='step';
 function flStart(a){_fl={a:a,path:[{id:a.flow.start,c:''}]};flRender()}
+function flMode(m){_flm=m;flRender()}
+function flJump(id){var e=document.getElementById('fn-'+id);if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.classList.add('fl-hl');setTimeout(function(){e.classList.remove('fl-hl')},1400)}}
+function flOrder(a){var N=a.flow.nodes,ord=[],seen={};(function w(id){if(seen[id]||!N[id])return;seen[id]=1;ord.push(id);var n=N[id];if(n.next)w(n.next);(n.opts||[]).forEach(function(o){if(!o.go)w(o.to)})})(a.flow.start);return ord}
+function flFullHtml(a){
+  var N=a.flow.nodes,ord=flOrder(a),num={};ord.forEach(function(id,i){num[id]=i+1});
+  var h='<div class="flf">';
+  ord.forEach(function(id,i){
+    var n=N[id];
+    h+='<div class="flf-n fl-'+n.k+'" id="fn-'+id+'"><div class="flf-h"><span class="flf-num">'+num[id]+'</span><div class="fl-t">'+aFmt(n.t)+'</div></div>'
+      +(n.sub?'<div class="fl-sub">'+E(n.sub)+'</div>':'')+aList(n.items)+flDoseHtml(n);
+    if(n.opts){h+='<div class="flf-br">'+n.opts.map(function(o){return '<button type="button" class="flf-b" onclick="'+(o.go?'showAlg(\''+o.to+'\')':'flJump(\''+o.to+'\')')+'"><b>'+E(o.l)+'</b><span>'+(o.go?'→ algoritmo de paragem':'→ '+num[o.to]+' · '+E(N[o.to].t.replace(/\{\{[a-z0-9_]+\|([^}]+)\}\}/g,'$1')))+'</span></button>'}).join('')+'</div>'}
+    else if(n.next){h+='<div class="flf-nx" onclick="flJump(\''+n.next+'\')">↓ segue para '+num[n.next]+' · '+E(N[n.next].t.replace(/\{\{[a-z0-9_]+\|([^}]+)\}\}/g,'$1'))+'</div>'}
+    h+='</div>';
+    if(i<ord.length-1&&!n.opts&&!n.end&&n.k!=='end'&&ord[i+1]===n.next)h+='<div class="flf-ar">▼</div>';
+  });
+  return h+'</div>';
+}
 function flNode(id){return _fl.a.flow.nodes[id]}
 function flDoseHtml(n){
   if(!n.dose)return '';
@@ -1792,7 +1822,7 @@ function flDoseHtml(n){
       +'<span class="m">'+c.perkg+(c.cap?' · <i>limitado a '+emgFmt(e.max,e.u)+'</i>':(e.max!==undefined?' · máx. '+emgFmt(e.max,e.u):'')+(e.min!==undefined?' · mín. '+emgFmt(e.min,e.u):''))+'</span></div>';
   }).join('')+'</div>';
 }
-function flWt(v){_flw=v;var n=flNode(_fl.path[_fl.path.length-1].id),el=document.getElementById('fl-dz');if(el)el.innerHTML=flDoseHtml(n)}
+function flWt(v){_flw=v;if(_flm==='full'){var f=document.querySelector('.flf');if(f){var y=window.scrollY;f.outerHTML=flFullHtml(_fl.a)}return}var n=flNode(_fl.path[_fl.path.length-1].id),el=document.getElementById('fl-dz');if(el)el.innerHTML=flDoseHtml(n)}
 function flPick(i){var last=_fl.path[_fl.path.length-1],n=flNode(last.id),o=n.opts[i];
   if(o.go){showAlg(o.to);return}
   last.c=o.l;_fl.path.push({id:o.to,c:''});flRender(true)}
@@ -1805,7 +1835,9 @@ function flRender(keep){
   var h='<div class="alg-dh"><button class="backbtn" onclick="goTab(\'alg\')">'+IC_LEFT+'Algoritmos</button>'
     +'<h2>'+E(a.title)+'</h2><div class="alg-ds">'+E(a.sub)+'</div>'
     +'<div class="fl-w"><input class="calc-inp" id="flw" type="number" inputmode="decimal" placeholder="Peso (kg)" min="0.3" max="150" step="0.1" value="'+E(_flw)+'" oninput="flWt(this.value)"><span class="calc-unit">kg</span>'
-    +'<button type="button" class="actbtn" onclick="flBack()"'+(P.length>1?'':' disabled')+'>← Voltar</button><button type="button" class="actbtn" onclick="flReset()">Recomeçar</button></div></div><div class="alg-body"><div class="fl">';
+    +(_flm==='step'?'<button type="button" class="actbtn" onclick="flBack()"'+(P.length>1?'':' disabled')+'>← Voltar</button><button type="button" class="actbtn" onclick="flReset()">Recomeçar</button>':'')+'</div>'
+    +'<div class="fl-seg"><button type="button" class="'+(_flm==='step'?'on':'')+'" onclick="flMode(\'step\')">Passo a passo</button><button type="button" class="'+(_flm==='full'?'on':'')+'" onclick="flMode(\'full\')">Algoritmo completo</button></div></div><div class="alg-body">'+(_flm==='full'?flFullHtml(a):'<div class="fl">');
+  if(_flm==='step'){
   P.slice(0,-1).forEach(function(p,i){
     var pn=flNode(p.id);
     h+='<button type="button" class="fl-past fl-'+pn.k+'" onclick="flGoto('+i+')"><span class="t">'+aFmt(pn.t)+'</span></button>'
@@ -1817,12 +1849,13 @@ function flRender(keep){
   if(n.opts){h+='<div class="fl-opts">'+n.opts.map(function(o,i){return '<button type="button" class="fl-opt" onclick="flPick('+i+')">'+E(o.l)+(o.go?' →':'')+'</button>'}).join('')+'</div>'}
   else if(n.next){h+='<div class="fl-opts"><button type="button" class="fl-opt fl-go" onclick="flNext()">Seguinte ↓</button></div>'}
   else{h+='<div class="fl-opts"><button type="button" class="fl-opt" onclick="flReset()">Recomeçar</button></div>'}
-  h+='</div></div>';
+  h+='</div>';}
+  h+='</div>';
   if(a.side){h+='<div class="alg-side">'+a.side.map(function(s2){return '<div class="alg-sec"><h4>'+aFmt(s2.t)+'</h4>'+aList(s2.items)+'</div>'}).join('')+'</div>'}
   h+='<div class="alg-src">Fonte: '+E(a.src)+'</div>'
     +'<div class="alg-warn">Apoio à decisão. Confirmar sempre a dose e a diluição antes de administrar; em caso de discordância, prevalece o protocolo local em vigor.</div></div>';
   var el=document.getElementById('s-algd');el.innerHTML=h;
-  if(keep){var c=document.getElementById('fl-cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}else el.scrollTo(0,0);
+  if(keep&&_flm==='step'){var c=document.getElementById('fl-cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}else el.scrollTo(0,0);
   prevTab=curTab;curTab='alg';show('algd');
   document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
   document.getElementById('t-alg').classList.add('on');
