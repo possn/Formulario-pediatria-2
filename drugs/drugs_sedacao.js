@@ -1,5 +1,5 @@
 // UCIP Pediatria — Sedação, Analgesia & BNMND
-// 26 fármacos
+// 27 fármacos
 // Fontes: ver drugs_sources.js
 
 var DRUGS_SEDACAO = [
@@ -596,6 +596,67 @@ var DRUGS_SEDACAO = [
       "Seguro em asmáticos (ao contrário dos AINEs)"
     ],
     "source": "BNFC 2020-21, Paracetamol (p. 288)"
+  },
+  {
+    "id": "cetorolac",
+    "name": "Cetorolac",
+    "category": "analgesico",
+    "class": "AINE — inibidor não-selectivo COX-1/COX-2 (uso parentérico de curta duração)",
+    "brands": "Toradol; ampolas 30 mg/1 ml (também 10 mg/ml)",
+    "indication": [
+      "Dor pós-operatória moderada a grave — apenas tratamento de curta duração (máx. 2 dias)",
+      "Analgesia multimodal poupadora de opióides (Livrinho de Intensivos 2015)"
+    ],
+    "dose": [
+      {
+        "ind": "EV — 6 meses–15 anos (dor pós-operatória)",
+        "val": "Inicial 0,5–1 mg/kg; depois 0,5 mg/kg",
+        "max": "15 mg/dose; 60 mg/dia",
+        "freq": "Cada 6 h, se necessário, durante no máximo 2 dias",
+        "note": "BNFC 2020-21 (p. 876-877). Não licenciado < 16 anos."
+      },
+      {
+        "ind": "EV ou IM — 16–17 anos, < 50 kg",
+        "val": "Inicial 10 mg; depois 10–30 mg",
+        "max": "60 mg/dia",
+        "freq": "Cada 4–6 h se necessário (pode ser cada 2 h no pós-operatório imediato); máx. 2 dias",
+        "note": "BNFC 2020-21."
+      },
+      {
+        "ind": "EV ou IM — 16–17 anos, ≥ 50 kg",
+        "val": "Inicial 10 mg; depois 10–30 mg",
+        "max": "90 mg/dia",
+        "freq": "Cada 4–6 h se necessário; máx. 2 dias",
+        "note": "BNFC 2020-21."
+      },
+      {
+        "ind": "Referências do serviço (> 1 mês)",
+        "val": "0,5 mg/kg/dose",
+        "max": "15 mg/dose; 60 mg/dia",
+        "freq": "Cada 6–8 h",
+        "note": "Livrinho de Intensivos 2015 (> 1 mês; contra-indicado se hemorragia activa; > 16 anos máx. 30 mg/dose). López-Herce: 0,4–1 mg/kg EV cada 6 h (máx. 15 mg/dose EV, 90 mg/dia). Shann 17.ª ed.: 0,2 mg/kg 6/6 h, ou 0,6 mg/kg 6/6 h (máx. 120 mg/dia) até 5 dias — a dose mais baixa é a que se alinha com o BNFC."
+      }
+    ],
+    "prep": "EV: ampola 30 mg/ml (ou 10 mg/ml). Injecção directa lenta (BNFC: ≥ 15 segundos; Livrinho de Intensivos: em 5 min), diluindo se necessário até 1 mg/ml em SF ou G5% (Livrinho de Intensivos). López-Herce: concentração máxima 30 mg/ml.",
+    "ci": [
+      "Hemorragia gastrointestinal activa ou antecedentes; úlcera gastrointestinal activa ou antecedentes",
+      "Perfuração GI associada a AINE prévio",
+      "Perturbações da coagulação, diátese hemorrágica, suspeita ou confirmação de hemorragia cerebrovascular",
+      "Pós-operatório de alto risco de hemorragia ou hemóstase incompleta",
+      "Desidratação / hipovolemia; insuficiência cardíaca grave",
+      "Hipersensibilidade a AAS ou outro AINE (incl. asma, angioedema, urticária ou rinite desencadeados)",
+      "Insuficiência hepática (falência hepática)"
+    ],
+    "alert": [
+      "⚠️ Duração máxima 2 dias (BNFC) — nefrotoxicidade e hemorragia aumentam com o tempo",
+      "⚠️ Insuficiência renal: evitar se possível ou usar com precaução; evitar se creatinina > 160 µmol/l; máx. 60 mg/dia (BNFC) — monitorizar função renal",
+      "⚠️ Corrigir hipovolemia e desidratação antes de administrar",
+      "⚠️ Inibição plaquetária e risco hemorrágico — cuidado em associação com anticoagulantes ou antiagregantes",
+      "Neonatos: meia-vida prolongada e acumulação provável (BNFC, farmacocinética em AINE); não licenciado em < 16 anos",
+      "Asma: pode exacerbar broncospasmo em doentes sensíveis a AINE",
+      "Interacções: BNFC 2020-21, Apêndice 1 (AINE)"
+    ],
+    "source": "BNFC 2020-21, Cetorolac trometamol (p. 876-877) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos · Shann Drug Doses 17.ª ed."
   },
   {
     "id": "ibuprofeno",
