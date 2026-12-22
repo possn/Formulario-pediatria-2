@@ -10,6 +10,7 @@ var SEARCH_SYN = {
   fentanil:['fentanyl','fentanilo'], ketamina:['ketamine','cetamina'], propofol:['diprivan','propofol'],
   dexmedetomidina:['dexmedetomidine','precedex'], rocuronio:['rocuronium','esmeron'], vecuronio:['vecuronium'],
   sugammadex:['bridion'], paracetamol:['acetaminophen','tylenol','ben-u-ron','benuron'], paracetamol_ev:['acetaminophen','perfalgan','paracetamol intravenoso'],
+  metamizol:['dipirona','dipyrone','metamizole','nolotil','novalgina','algocalmin'],
   cetorolac:['ketorolac','toradol','ketorolaco'], ibuprofeno:['ibuprofen','brufen','nurofen'], naloxona:['naloxone','narcan'],
   cisatracurio:['cisatracurium','nimbex'], succinilcolina:['suxametonio','suxamethonium','succinylcholine'],
   dopamina:['dopamine'], dobutamina:['dobutamine'], noradrenalina:['norepinefrina','norepinephrine','noradrenaline','levophed'],

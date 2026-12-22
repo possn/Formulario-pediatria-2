@@ -1,5 +1,5 @@
 // UCIP Pediatria — Sedação, Analgesia & BNMND
-// 27 fármacos
+// 28 fármacos
 // Fontes: ver drugs_sources.js
 
 var DRUGS_SEDACAO = [
@@ -657,6 +657,65 @@ var DRUGS_SEDACAO = [
       "Interacções: BNFC 2020-21, Apêndice 1 (AINE)"
     ],
     "source": "BNFC 2020-21, Cetorolac trometamol (p. 876-877) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos · Shann Drug Doses 17.ª ed."
+  },
+  {
+      "id": "metamizol",
+      "name": "Metamizol (Dipirona)",
+      "category": "analgesico",
+      "class": "Analgésico não opióide / antipirético — pirazolona (dipirona magnésica)",
+      "brands": "Nolotil; ampola 2 g/5 ml (400 mg/ml); supositórios 500 mg (infantil) e 1 g (adulto); cápsulas 575 mg; gotas 500 mg/ml (1 ml = 20 gotas; 1 gota = 25 mg)",
+      "indication": [
+          "Dor aguda moderada a grave e febre refractária a outros antipiréticos",
+          "Analgesia multimodal poupadora de opióides (Livrinho de Intensivos 2015)"
+      ],
+      "dose": [
+          {
+              "ind": "EV lento — referência do serviço (Livrinho de Intensivos 2015)",
+              "val": "10–15 mg/kg/dose",
+              "max": "Adolescente/adulto: 4 g/dia",
+              "freq": "Cada 6 h (6–8 h na tabela de analgesia do Livrinho)",
+              "note": "Livrinho de Intensivos 2015: volume por faixa etária — 1–3 anos (9–15 kg) 0,2–0,5 ml; 4–6 anos (16–23 kg) 0,3–0,8 ml; 7–9 anos (24–30 kg) 0,4–1 ml; 10–12 anos (31–45 kg) 0,5–1,5 ml; 13–14 anos (46–53 kg) 0,8–1,8 ml; ≥ 15 anos/adultos 1–2 ml (máx. 10 ml/dia) — volumes de ampola 400 mg/ml."
+          },
+          {
+              "ind": "EV ou IM — López-Herce (Nueva tabla de fármacos)",
+              "val": "20–40 mg/kg/dose",
+              "max": "2 g/dose",
+              "freq": "Cada 6 h",
+              "note": "López-Herce. DIVERGE do Livrinho (10–15 mg/kg): a dose do Livrinho é 2 a 3 vezes inferior; usar a do protocolo do serviço e confirmar antes de usar o limite superior."
+          },
+          {
+              "ind": "Oral — gotas (López-Herce)",
+              "val": "4 meses–4 anos: 2–6 gotas; 5–14 anos: 10–15 gotas",
+              "max": "4 doses/dia",
+              "freq": "Até 4 vezes/dia",
+              "note": "Solução 500 mg/ml: 1 ml = 20 gotas; 1 gota = 25 mg (López-Herce). Tomar com um pouco de água."
+          },
+          {
+              "ind": "Rectal — supositório infantil 500 mg (López-Herce)",
+              "val": "Existem supositórios infantis de 500 mg e de adulto de 1 g",
+              "max": "—",
+              "freq": "—",
+              "note": "López-Herce lista as apresentações rectais mas, no extracto consultado, não indica a dose rectal por idade/peso — não consta aqui dose rectal."
+          }
+      ],
+      "prep": "EV: ampola 2 g/5 ml (400 mg/ml). Diluir em G5% ou SF até ≤ 20 mg/ml (Livrinho de Intensivos) e administrar lentamente, em 15 min (Livrinho). López-Herce: IV lento ou perfusão, diluído em SF ou G5%, a administrar em 30 min. Não administrar em bólus rápido (hipotensão).",
+      "ci": [
+          "Antecedente de anafilaxia ou agranulocitose com metamizol (efeitos adversos descritos em López-Herce)"
+      ],
+      "alert": [
+          "⚠️ Agranulocitose — efeito adverso grave descrito (López-Herce): suspender se febre inesperada, mucosite ou infecção sem causa; hemograma se uso prolongado",
+          "⚠️ Hipotensão com administração rápida — administrar em 15–30 min e vigiar TA, sobretudo em choque/hipovolemia",
+          "⚠️ Anafilaxia e reacções cutâneas — efeitos adversos descritos (López-Herce)",
+          "⚠️ As duas fontes divergem na dose EV (10–15 vs 20–40 mg/kg); ver notas de dose",
+          "Não consta do BNFC 2020-21, Nelson 2020 nem Shann 17.ª ed.; fontes: Livrinho de Intensivos 2015 e López-Herce",
+          "Ajuste renal: a tabela de ajuste na IR do HFF indica «sem informação»"
+      ],
+      "source": "Livrinho de Intensivos PT 2015 (Sedoanalgesia) · López-Herce, Nueva tabla de fármacos",
+      "review": [
+          "Sem BNFC 2020-21, Nelson 2020 nem Shann 17.ª ed. — contra-indicações e restrições por idade (p. ex. lactentes pequenos) não constam das fontes disponíveis; confirmar no RCM do Nolotil antes de uso em lactentes",
+          "Divergência de dose EV entre Livrinho (10–15 mg/kg) e López-Herce (20–40 mg/kg): por confirmar com o protocolo do serviço",
+          "Dose rectal por idade/peso não verificada nas fontes disponíveis"
+      ]
   },
   {
     "id": "ibuprofeno",
