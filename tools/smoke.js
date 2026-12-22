@@ -25,6 +25,16 @@ const srv=http.createServer((q,r)=>{
   const res=await pg.evaluate(()=>{
     const out=[];DRUGS.forEach((d,i)=>{try{showDet(i);const t=document.getElementById('s-det').innerText;if(/NaN|undefined|Infinity/.test(t))out.push(d.id+': texto com NaN/undefined')}catch(e){out.push(d.id+': '+e.message)}});return out});
   res.forEach(fail);
+  // impressão da folha de emergência: 1 página A4 para vários pesos
+  for(const [wt,ag] of [['3.5','0'],['10','1'],['15','4'],['85','15']]){
+    await pg.evaluate(()=>openEmg());await pg.fill('#emgw',wt);await pg.fill('#emgag',ag);await pg.fill('#emgpn','Nome Longo De Teste Para Impressao');await pg.fill('#emgpb','12');
+    await pg.evaluate(()=>emgUpdate());
+    const html=await pg.evaluate(()=>emgPrintDoc());
+    const q=await b.newPage({viewport:{width:718,height:1060}});await q.setContent(html);await q.emulateMedia({media:'print'});await q.waitForTimeout(200);
+    const pdf=await q.pdf({format:'A4',printBackground:true});const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;
+    if(pages!==1)fail('folha de emergência a '+wt+' kg imprime '+pages+' páginas (esperado 1)');
+    await q.close();
+  }
   if(errs.length)fail('erros JS: '+errs.slice(0,3).join(' | '));
   await b.close();srv.close();
   console.log(bad?bad+' falha(s)':'smoke OK: '+n+' fichas');process.exit(bad?1:0);

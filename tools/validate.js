@@ -59,6 +59,7 @@ const EK=new Set((ctx.EMERG||[]).map(e=>e.k).filter(Boolean));
 const scripts=[...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
 scripts.forEach(f=>{if(!fs.existsSync(path.join(root,f)))errs.push('index.html referencia ficheiro em falta: '+f)});
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+{const m=/var APP_VER='(v\d+)'/.exec(fs.readFileSync(path.join(root,'index.html'),'utf8'));const c=/const CACHE = 'ucip-(v\d+)'/.exec(sw);if(!m||!c||m[1]!==c[1])errs.push('APP_VER ('+(m&&m[1])+') != CACHE em sw.js ('+(c&&c[1])+')')}
 scripts.forEach(f=>{if(!sw.includes("'./"+f+"'"))errs.push('sw.js ASSETS não inclui ./'+f+' (a app não funcionaria offline)')});
 // o JavaScript inline do index.html compila
 [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m,i)=>{try{new Function(m[1])}catch(e){errs.push('index.html script inline #'+i+': '+e.message)}});
