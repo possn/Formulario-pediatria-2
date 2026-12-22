@@ -780,7 +780,7 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
     <div class="shtit">Definições</div>
     <div class="shsub">Chave API para a consulta assistida. Suporta Anthropic Claude e xAI Grok.</div>
     <label class="shlbl">Chave API</label>
-    <input type="password" class="shinp" id="skey" placeholder="sk-ant-... ou xai-...">
+    <input type="text" class="shinp" id="skey" name="api_secret_token" placeholder="sk-ant-... ou xai-..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other" style="-webkit-text-security:disc;text-security:disc">
     <div class="shhint">Guardada apenas neste dispositivo. Enviada somente ao fornecedor escolhido (Anthropic ou xAI).<br>
       Claude: console.anthropic.com &middot; Grok: console.x.ai</div>
     <div class="shst" id="shst"></div>
@@ -835,6 +835,8 @@ var curTab='home', prevTab='home', selD=[], aiH=[], aKey='';
 
 // ─── INIT ─────────────────────────────────────────────────
 window.addEventListener('load', function() {
+  // O Chrome pode auto-preencher a pesquisa com o email guardado: limpa-o se aparecer
+  [100,600,1500].forEach(function(t){setTimeout(function(){var q=document.getElementById('sinp');if(q&&/@/.test(q.value)){q.value='';var c=document.getElementById('sclr');if(c)c.style.display='none';}},t)});
   document.getElementById('cnt').textContent = 'Formulário farmacológico · ' + DRUGS.length + ' monografias';
   buildHome();
   buildIdx();
