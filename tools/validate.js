@@ -41,6 +41,20 @@ try{load('emergency_data.js')}catch(e){errs.push('emergency_data.js: '+e.message
   if(!(d.dose||[]).some(x=>String(x.val||'').indexOf(e.m)>=0||String(x.ind||'').indexOf(e.m)>=0))errs.push('emergency_data.js: excerto «'+e.m+'» não encontrado nas doses da ficha '+e.ref)});
 try{load('search_syn.js')}catch(e){errs.push('search_syn.js: '+e.message)}
 Object.keys(ctx.SEARCH_SYN||{}).forEach(id=>{if(!ids.has(id))errs.push('search_syn.js: id inexistente '+id)});
+
+// ── fluxogramas interactivos (algorithms.js) ──
+try{load('algorithms.js')}catch(e){errs.push('algorithms.js: '+e.message)}
+const EK=new Set((ctx.EMERG||[]).map(e=>e.k).filter(Boolean));
+(ctx.ALGS||[]).filter(a=>a.flow).forEach(a=>{
+  const N=a.flow.nodes;if(!N[a.flow.start])errs.push('fluxo '+a.id+': nó inicial inexistente');
+  const reach=new Set();(function walk(id){if(reach.has(id)||!N[id])return;reach.add(id);const n=N[id];
+    (n.opts||[]).forEach(o=>{if(o.go){if(!(ctx.ALGS||[]).some(x=>x.id===o.to))errs.push('fluxo '+a.id+': go para algoritmo inexistente '+o.to)}else{if(!N[o.to])errs.push('fluxo '+a.id+': '+id+' aponta para nó inexistente '+o.to);else walk(o.to)}});
+    if(n.next){if(!N[n.next])errs.push('fluxo '+a.id+': '+id+' next inexistente '+n.next);else walk(n.next)}})(a.flow.start);
+  Object.keys(N).forEach(id=>{if(!reach.has(id))errs.push('fluxo '+a.id+': nó inalcançável '+id);const n=N[id];
+    if(!n.opts&&!n.next&&n.k!=='end'&&!n.end)errs.push('fluxo '+a.id+': nó sem saída '+id);
+    (n.dose||[]).forEach(d=>{if(!EK.has(d.k))errs.push('fluxo '+a.id+': dose com chave inexistente '+d.k+' em '+id)});
+    JSON.stringify(n.items||[]).replace(/\{\{([a-z0-9_]+)\|/g,(m,i)=>{if(!ids.has(i))errs.push('fluxo '+a.id+': ligação a ficha inexistente '+i+' em '+id);return ''})});
+});
 // scripts referenciados pelo index.html existem; sw.js lista todos os ficheiros de dados
 const scripts=[...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1]);
 scripts.forEach(f=>{if(!fs.existsSync(path.join(root,f)))errs.push('index.html referencia ficheiro em falta: '+f)});

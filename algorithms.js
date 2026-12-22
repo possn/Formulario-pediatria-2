@@ -2,8 +2,8 @@
 // Algoritmos clínicos. Sintaxe nos textos: **negrito**, {{id_ficha|texto}} = ligação à monografia.
 // tom: act (acção) · q (decisão) · crit (crítico/paragem) · info (nota)
 var ALG_GROUPS=[
- {id:'aha',t:'Reanimação pediátrica — AHA/AAP 2025',
-  sub:'Tradução dos algoritmos oficiais, 2025 American Heart Association e American Academy of Pediatrics.'},
+ {id:'aha',t:'Reanimação pediátrica — fluxogramas interactivos',
+  sub:'Fluxogramas originais do serviço; doses e energias segundo o AHA PALS 2025. Introduza o peso para ver as doses.'},
  {id:'hff',t:'Protocolos UCIEP — Serviço de Pediatria do HFF',
   sub:'Algoritmos do Departamento da Criança e do Jovem, Hospital Prof. Doutor Fernando Fonseca.'}
 ];
@@ -11,142 +11,144 @@ var ALG_GROUPS=[
 var ALGS=[
 {id:'pcr',grp:'aha',ico:0,tone:'crit',
  title:'Paragem cardiorrespiratória',
- sub:'Algoritmo de paragem cardíaca pediátrica',
- src:'AHA/AAP 2025 — Pediatric Cardiac Arrest Algorithm (versão 250123). Tradução livre.',
- stages:[
-  {lab:'1',tone:'crit',title:'Iniciar RCP',items:[
-    'Iniciar ventilação com máscara-balão e administrar oxigénio',
-    'Ligar monitor/desfibrilhador']},
-  {lab:'?',tone:'q',title:'Ritmo desfibrilhável?',branches:[
-    {lab:'Sim — FV / TV sem pulso (2)',tone:'crit',items:[
-      '**3 · Choque** o mais cedo possível',
-      '**4 · RCP 2 min**; acesso IV/IO',
-      'Ritmo desfibrilhável? Se sim: **5 · Choque**',
-      '**6 · RCP 2 min**: {{adrenalina|adrenalina}} cada 3–5 min; considerar via aérea avançada e capnografia',
-      'Ritmo desfibrilhável? Se sim: **7 · Choque**',
-      '**8 · RCP 2 min**: {{amiodarona|amiodarona}} ou {{lidocaina_pcr|lidocaína}}; tratar causas reversíveis',
-      'Repetir a partir de 5']},
-    {lab:'Não — Assistolia / AESP (9)',tone:'act',items:[
-      '**{{adrenalina|Adrenalina}} o mais cedo possível**',
-      '**10 · RCP 2 min**: acesso IV/IO; adrenalina cada 3–5 min; considerar via aérea avançada e capnografia',
-      'Ritmo desfibrilhável? Se sim: ir para 5',
-      'Se não: **11 · RCP 2 min** — tratar causas reversíveis',
-      'Ritmo desfibrilhável? Se sim: ir para 5; se não: voltar a 10']}
-  ]},
-  {lab:'12',tone:'info',title:'Reavaliação',items:[
-    'Sem sinais de retorno da circulação espontânea (RCE): ir para 10',
-    'Com RCE: **cuidados pós-paragem cardíaca**']}
- ],
+ sub:'Fluxograma interactivo: RCP, choques e fármacos',
+ src:'Fluxograma original do serviço (estrutura e texto próprios). Valores de dose e energia: AHA PALS 2025 (JN-2699, 12/2025), confirmados na folha de emergência.',
+ flow:{start:'p0',nodes:{
+  p0:{k:'crit',t:'Reconhecer a paragem e iniciar RCP',items:[
+    'Sem resposta e sem respiração normal: **chamar ajuda** e activar a equipa de reanimação',
+    'Compressões e ventilação com máscara-balão e oxigénio (C-A-B)',
+    'Ligar o monitor/desfibrilhador e colocar as pás',
+    'Manter **RCP de qualidade** (ver caixa abaixo)'],next:'p1'},
+  p1:{k:'q',t:'Analisar o ritmo',opts:[
+    {l:'FV / TV sem pulso (desfibrilhável)',to:'s1'},
+    {l:'Assistolia / AESP (não desfibrilhável)',to:'n1'}]},
+  s1:{k:'crit',t:'Choque nº 1',dose:[{k:'desf',pk:[2,2],lab:'Energia 1.º choque'}],items:[
+    'Dar o choque e **retomar logo a RCP** durante 2 min',
+    'Obter acesso IV/IO enquanto comprime'],next:'q1'},
+  q1:{k:'q',t:'Após 2 min de RCP: reanalisar o ritmo',opts:[
+    {l:'Continua desfibrilhável',to:'s2'},{l:'Não desfibrilhável',to:'n2'},{l:'Sinais de circulação espontânea (RCE)',to:'rce'}]},
+  s2:{k:'crit',t:'Choque nº 2 + adrenalina',dose:[{k:'desf',pk:[4,4],lab:'Energia 2.º choque'},{k:'adrenalina'}],items:[
+    'Dar o choque e retomar a RCP durante 2 min',
+    '{{adrenalina|Adrenalina}} IV/IO, **repetir cada 3–5 min**',
+    'Considerar via aérea avançada e capnografia'],next:'q2'},
+  q2:{k:'q',t:'Após 2 min de RCP: reanalisar o ritmo',opts:[
+    {l:'Continua desfibrilhável',to:'s3'},{l:'Não desfibrilhável',to:'n2'},{l:'Sinais de circulação espontânea (RCE)',to:'rce'}]},
+  s3:{k:'crit',t:'Choque nº 3 + antiarrítmico',dose:[{k:'desf',pk:[4,4],lab:'Energia (≥ 4 J/kg, máx. 10 J/kg)'},{k:'amiodarona'},{k:'lidocaina',lab:'Lidocaína (alternativa)'}],items:[
+    'Dar o choque (≥ 4 J/kg; máximo 10 J/kg ou dose de adulto) e retomar a RCP',
+    '{{amiodarona|Amiodarona}} em bólus **ou** {{lidocaina_pcr|lidocaína}}',
+    'Procurar e tratar as causas reversíveis (caixa abaixo)'],next:'q3'},
+  q3:{k:'q',t:'Após 2 min de RCP: reanalisar o ritmo',opts:[
+    {l:'Continua desfibrilhável',to:'s4'},{l:'Não desfibrilhável',to:'n2'},{l:'Sinais de circulação espontânea (RCE)',to:'rce'}]},
+  s4:{k:'crit',t:'Choques seguintes: repetir o ciclo',dose:[{k:'desf',pk:[4,4],lab:'Energia (≥ 4 J/kg, máx. 10 J/kg)'},{k:'amiodarona',lab:'Amiodarona (doses seguintes máx. 150 mg)'},{k:'adrenalina'}],items:[
+    'Choque, RCP 2 min, adrenalina cada 3–5 min',
+    'Amiodarona pode repetir-se até 3 doses no total (nas doses seguintes, máx. 150 mg)',
+    'Manter a procura de causas reversíveis'],next:'q3'},
+  sx:{k:'crit',t:'Ritmo passou a desfibrilhável: choque',dose:[{k:'desf',pk:[4,4],lab:'Energia (2 J/kg se for o 1.º choque; 4 J/kg se já houve choques)'}],items:[
+    'Dar o choque e retomar a RCP 2 min',
+    'Manter adrenalina cada 3–5 min; se for o 3.º choque ou seguinte, juntar antiarrítmico'],next:'q2'},
+  n1:{k:'act',t:'Ritmo não desfibrilhável: adrenalina já',dose:[{k:'adrenalina'}],items:[
+    '{{adrenalina|Adrenalina}} IV/IO **o mais cedo possível**',
+    'Obter acesso IV/IO; RCP contínua durante 2 min',
+    'Considerar via aérea avançada e capnografia'],next:'nq'},
+  n2:{k:'act',t:'Continuar RCP 2 min (ritmo não desfibrilhável)',dose:[{k:'adrenalina'}],items:[
+    'Adrenalina repetida **cada 3–5 min**',
+    '**Tratar as causas reversíveis** (caixa abaixo)'],next:'nq'},
+  nq:{k:'q',t:'Após 2 min de RCP: reanalisar o ritmo',opts:[
+    {l:'Passou a desfibrilhável',to:'sx'},{l:'Continua não desfibrilhável',to:'n2'},{l:'Sinais de circulação espontânea (RCE)',to:'rce'}]},
+  rce:{k:'end',t:'Circulação espontânea (RCE): cuidados pós-paragem',items:[
+    'Garantir via aérea e ventilação; confirmar o tubo com capnografia',
+    'Ajustar a FiO₂ para SpO₂ **94–99%**; evitar hiper e hipoventilação',
+    'Evitar hipotensão: fluidos e/ou vasoativos conforme necessário',
+    'Tratar convulsões e **hipoglicemia**; gasimetria, ionograma e cálcio',
+    'Se mantiver coma: controlo da temperatura e tratamento activo da febre',
+    'Procurar e tratar a causa da paragem']}
+ }},
  side:[
-  {t:'RCP de alta qualidade',items:[
-    'Comprimir com força (≥ 1/3 da profundidade do tórax)',
-    'Comprimir depressa: 100–120/min',
-    'Permitir a expansão torácica completa',
-    'Minimizar as interrupções das compressões',
-    'Trocar o reanimador cada 2 min, mais cedo se fadiga',
-    'Sem via aérea avançada, rácio compressão-ventilação: **15:2** com 2 reanimadores (pré-puberdade); **30:2** com 2 reanimadores (pós-início da puberdade); **30:2** com 1 reanimador (qualquer idade)',
+  {t:'RCP de qualidade',items:[
+    'Comprimir com força (≥ 1/3 do diâmetro antero-posterior do tórax) a 100–120/min',
+    'Deixar o tórax expandir por completo; interromper o mínimo possível',
+    'Trocar quem comprime cada 2 min (ou antes, se cansaço)',
+    'Sem via aérea avançada: **15:2** com 2 reanimadores (pré-puberdade); **30:2** com 1 reanimador ou pós-puberdade',
     'Com via aérea avançada: compressões contínuas e 1 ventilação cada 2–3 s',
-    'Monitorizar EtCO₂ e, se disponível, a pressão arterial diastólica invasiva']},
-  {t:'Energia de desfibrilhação',items:[
-    '1.º choque **2 J/kg**','2.º choque **4 J/kg**',
-    'Choques seguintes **≥ 4 J/kg**, máximo 10 J/kg ou dose de adulto']},
-  {t:'Fármacos',items:[
-    '{{adrenalina|Adrenalina}} IV/IO **0,01 mg/kg** (0,1 mg/mL). Dose máxima 1 mg',
-    '{{amiodarona|Amiodarona}} IV/IO **5 mg/kg** em bólus (máx. 300 mg). Pode repetir até 3 doses (máx. 150 mg nas doses seguintes)',
-    'ou {{lidocaina_pcr|Lidocaína}} IV/IO **1 mg/kg**']},
-  {t:'Via aérea avançada',items:[
-    'Intubação endotraqueal ou dispositivo supraglótico',
-    'EtCO₂ para confirmar e monitorizar a posição do tubo']},
+    'Seguir o EtCO₂; se baixo ou a descer, rever a qualidade da RCP']},
   {t:'Causas reversíveis (Hs e Ts)',items:[
-    'Hipovolemia · Hipóxia · Hidrogénio (acidose) · Hipoglicemia · Hipo/hipercaliemia · Hipotermia',
+    'Hipovolemia · Hipóxia · H⁺ (acidose) · Hipoglicemia · Hipo/hipercaliemia · Hipotermia',
     'Pneumotórax hipertensivo · Tamponamento cardíaco · Tóxicos · Trombose pulmonar · Trombose coronária']}
  ]},
 
 {id:'brady',grp:'aha',ico:0,tone:'act',
  title:'Bradicardia com pulso',
- sub:'Criança com bradicardia e pulso presente',
- src:'AHA/AAP 2025 — Pediatric Bradycardia With a Pulse Algorithm (versão 250121). Tradução livre.',
- stages:[
-  {lab:'1',tone:'act',title:'Criança com bradicardia e pulso'},
-  {lab:'?',tone:'q',title:'Compromisso cardiorrespiratório?',items:[
-    'Alteração aguda do estado de consciência','Sinais de choque','Hipotensão'],
-   branches:[
-    {lab:'Não',tone:'info',items:[
-      'Identificar e tratar as causas subjacentes: suporte do ABC, considerar oxigénio, considerar ECG de 12 derivações',
-      'Observar']},
-    {lab:'Sim',tone:'act',items:[
-      '**Avaliação e suporte:** via aérea permeável e oxigénio; ventilação com pressão positiva se necessário; monitor cardiorrespiratório; monitorizar o pulso']}]},
-  {lab:'?',tone:'q',title:'A bradicardia persiste com compromisso cardiorrespiratório?',branches:[
-    {lab:'Não',tone:'info',items:['Identificar e tratar as causas subjacentes; observar']},
-    {lab:'Sim',tone:'crit',items:[
-      '**Iniciar RCP se FC < 60/min**',
-      'Acesso IV/IO',
-      '{{adrenalina|Adrenalina}}',
-      '{{atropina|Atropina}} se aumento do tónus vagal ou bloqueio AV primário',
-      'Identificar e tratar as causas subjacentes',
-      'Considerar pacing transtorácico/transvenoso']}]},
-  {lab:'↻',tone:'info',title:'Verificar o pulso cada 2 min',items:[
-    'Pulso presente: manter a avaliação',
-    'Pulso ausente: **ir para o algoritmo de paragem cardiorrespiratória**'],
-   go:'pcr'}
- ],
+ sub:'Fluxograma interactivo: quando tratar e com quê',
+ src:'Fluxograma original do serviço (estrutura e texto próprios). Valores de dose: AHA PALS 2025 (JN-2699, 12/2025).',
+ flow:{start:'b0',nodes:{
+  b0:{k:'act',t:'Avaliar e dar suporte',items:[
+    'Via aérea permeável e oxigénio; ventilação com pressão positiva se necessário',
+    'Monitor cardiorrespiratório e oximetria; seguir o pulso',
+    'Acesso vascular (IV/IO)'],next:'b1'},
+  b1:{k:'q',t:'Há compromisso cardiorrespiratório?',sub:'Alteração aguda do estado de consciência, sinais de choque ou hipotensão',opts:[
+    {l:'Não',to:'bobs'},{l:'Sim',to:'b3'}]},
+  bobs:{k:'end',t:'Sem compromisso: tratar a causa e observar',items:[
+    'Manter o ABC e considerar oxigénio',
+    'Considerar ECG de 12 derivações',
+    'Identificar e tratar as causas (ver caixa abaixo)','Observar e reavaliar']},
+  b3:{k:'crit',t:'Bradicardia com compromisso',dose:[{k:'adrenalina'},{k:'atropina'}],items:[
+    '**Se FC < 60/min** apesar de oxigenação e ventilação adequadas: iniciar RCP',
+    '{{adrenalina|Adrenalina}} IV/IO',
+    '{{atropina|Atropina}} se aumento do tónus vagal ou bloqueio AV primário',
+    'Identificar e tratar as causas subjacentes',
+    'Considerar pacing transvenoso/transtorácico'],next:'b4'},
+  b4:{k:'q',t:'Verificar o pulso (cada 2 min)',opts:[
+    {l:'Pulso presente, bradicardia persiste',to:'b3'},{l:'Pulso presente, bradicardia resolvida',to:'bobs'},{l:'Sem pulso',to:'pcr',go:true}]}
+ }},
  side:[
-  {t:'Doses / detalhes',items:[
-    '{{adrenalina|Adrenalina}} IV/IO **0,01 mg/kg** (concentração 0,1 mg/mL). Máximo 1 mg',
-    '{{atropina|Atropina}} IV/IO **0,02 mg/kg**. Pode repetir uma vez. Dose mínima 0,1 mg e dose única máxima 0,5 mg']},
   {t:'Causas possíveis',items:[
-    'Hipotermia · Hipóxia · Tóxicos/medicamentos · Hipertensão intracraniana',
-    'Aumento do tónus vagal · Bloqueio cardíaco · Fisiológica/apropriada']}
+    'Hipotermia · Hipóxia · Tóxicos/fármacos · Hipertensão intracraniana',
+    'Aumento do tónus vagal · Bloqueio cardíaco · Resposta fisiológica adequada à situação']}
  ]},
 
 {id:'taqui',grp:'aha',ico:0,tone:'act',
  title:'Taquiarritmia com pulso',
- sub:'Criança com suspeita de taquiarritmia',
- src:'AHA/AAP 2025 — Pediatric Tachyarrhythmia With a Pulse Algorithm (versão 250117). Tradução livre.',
- stages:[
-  {lab:'1',tone:'act',title:'Avaliação inicial e suporte',items:[
-    'Via aérea permeável; ventilação com pressão positiva e oxigénio se necessário',
-    'Monitor cardiorrespiratório',
-    'Acesso IV/IO',
-    'ECG de 12 derivações se disponível']},
-  {lab:'?',tone:'q',title:'Avaliar o ritmo',branches:[
-    {lab:'Provável taquicardia sinusal se…',tone:'info',items:[
-      'Ondas P presentes/normais; intervalo RR variável',
-      'Lactente: frequência habitualmente < 220/min; criança: habitualmente < 180/min',
-      '**Procurar e tratar a causa**']},
-    {lab:'Provável taquicardia supraventricular se…',tone:'act',items:[
-      'Ondas P ausentes/anormais; intervalo RR não variável',
-      'Lactente: habitualmente ≥ 220/min; criança: habitualmente ≥ 180/min',
-      'História de variação abrupta da frequência']}]},
-  {lab:'?',tone:'q',title:'Compromisso cardiorrespiratório?',items:[
-    'Alteração aguda do estado de consciência','Sinais de choque','Hipotensão'],
-   branches:[
-    {lab:'Sim · QRS estreito (≤ 0,09 s)',tone:'crit',items:[
-      'Provável taquicardia supraventricular',
-      'Se houver acesso IV/IO: {{adenosina|adenosina}} **ou** cardioversão sincronizada']},
-    {lab:'Sim · QRS largo (> 0,09 s)',tone:'crit',items:[
-      'Possível taquicardia ventricular',
-      '**Cardioversão sincronizada**',
-      'Recomenda-se consulta de um especialista antes de outras terapêuticas farmacológicas']},
-    {lab:'Não · QRS estreito (≤ 0,09 s)',tone:'act',items:[
-      'Provável taquicardia supraventricular',
-      'Considerar **manobras vagais**',
-      'Administrar {{adenosina|adenosina}} IV/IO']},
-    {lab:'Não · QRS largo (> 0,09 s)',tone:'act',items:[
-      'Possível taquicardia ventricular ou supraventricular com aberrância',
-      'Se o ritmo for regular e o QRS monomórfico, considerar {{adenosina|adenosina}}',
-      '**Recomenda-se consulta de um especialista**']}]}
- ],
+ sub:'Fluxograma interactivo: cardioversão ou adenosina',
+ src:'Fluxograma original do serviço (estrutura e texto próprios). Valores de dose e energia: AHA PALS 2025 (JN-2699, 12/2025).',
+ flow:{start:'t0',nodes:{
+  t0:{k:'act',t:'Avaliar e dar suporte',items:[
+    'Via aérea permeável; oxigénio e ventilação com pressão positiva se necessário',
+    'Monitor cardiorrespiratório; acesso IV/IO',
+    'ECG de 12 derivações se disponível, **sem atrasar o tratamento** de um doente instável'],next:'t1'},
+  t1:{k:'q',t:'Há compromisso cardiorrespiratório?',sub:'Alteração aguda do estado de consciência, sinais de choque ou hipotensão',opts:[
+    {l:'Sim (instável)',to:'t2'},{l:'Não (estável)',to:'t5'}]},
+  t2:{k:'q',t:'Instável: qual o ritmo no monitor?',opts:[
+    {l:'QRS estreito, regular (provável TSV), com acesso IV/IO já disponível',to:'t3'},
+    {l:'QRS largo, ou sem acesso, ou ritmo não esclarecido',to:'t4'}]},
+  t3:{k:'crit',t:'Instável, provável TSV',dose:[{k:'adenosina1',lab:'Adenosina'},{k:'cardiov',pk:[0.5,1],lab:'Cardioversão — energia inicial'}],items:[
+    '{{adenosina|Adenosina}} em bólus rápido seguido de flush, **ou** cardioversão sincronizada',
+    'Não atrasar a cardioversão se a adenosina não estiver imediatamente disponível'],next:'t4'},
+  t4:{k:'crit',end:true,t:'Cardioversão sincronizada',dose:[{k:'cardiov',pk:[0.5,1],lab:'Energia inicial'},{k:'cardiov',pk:[2,2],lab:'Se ineficaz'}],items:[
+    'Sedar se possível, **sem atrasar** a cardioversão',
+    'Começar com 0,5–1 J/kg; se ineficaz, 2 J/kg',
+    'Se refractária: rever a causa, considerar subir a energia e associar antiarrítmico; **consultar especialista**']},
+  t5:{k:'q',t:'Estável: duração do QRS',opts:[
+    {l:'Estreito (≤ 0,09 s)',to:'t6'},{l:'Largo (> 0,09 s)',to:'t9'}]},
+  t6:{k:'q',t:'QRS estreito: que tipo de taquicardia?',opts:[
+    {l:'Ondas P presentes, RR variável, FC < 220 (lactente) ou < 180 (criança)',to:'t7'},
+    {l:'P ausentes ou anormais, RR fixo, FC ≥ 220 (lactente) ou ≥ 180 (criança), início brusco',to:'t8'}]},
+  t7:{k:'end',t:'Provável taquicardia sinusal',items:[
+    '**Procurar e tratar a causa** (febre, dor, hipovolemia, hipóxia, ansiedade, fármacos)',
+    'Não cardiovertir nem dar adenosina']},
+  t8:{k:'act',end:true,t:'Provável TSV, estável',dose:[{k:'adenosina1',lab:'Adenosina — 1.ª dose'},{k:'adenosina2',lab:'Adenosina — 2.ª dose (se necessário)'}],items:[
+    'Considerar **manobras vagais**',
+    '{{adenosina|Adenosina}} IV/IO em bólus rápido seguido de flush',
+    'Se não reverter, repetir com dose maior',
+    'Se refractária ou se ficar instável: cardioversão sincronizada e/ou consultar especialista']},
+  t9:{k:'act',end:true,t:'QRS largo, estável: possível TV (ou TSV com aberrância)',dose:[{k:'adenosina1'}],items:[
+    '**Consultar um especialista** antes de outros fármacos',
+    'Se o ritmo for regular e o QRS monomórfico, pode considerar-se {{adenosina|adenosina}}',
+    'Se ficar instável: cardioversão sincronizada']}
+ }},
  side:[
-  {t:'Cardioversão sincronizada',items:[
-    'Começar com **0,5–1 J/kg**; se não for eficaz, aumentar para **2 J/kg**',
-    'Sedar se necessário, mas não atrasar a cardioversão']},
-  {t:'{{adenosina|Adenosina}} IV/IO',items:[
-    '**0,1 mg/kg** (máx. 6 mg) em bólus rápido, seguido de flush IV',
-    'Considerar repetir com **0,2 mg/kg** em bólus rápido seguido de flush IV; dose máxima 12 mg']},
-  {t:'Critérios de provável TSV',items:[
-    'Ondas P ausentes/anormais · intervalo RR não variável',
-    'Lactente habitualmente ≥ 220/min · criança ≥ 180/min · história de variação abrupta da frequência']}
+  {t:'Critérios orientadores',items:[
+    'Taquicardia sinusal: P normais, RR variável, frequência geralmente < 220/min (lactente) ou < 180/min (criança)',
+    'TSV: P ausentes ou anormais, RR fixo, frequência geralmente ≥ 220/min (lactente) ou ≥ 180/min (criança), mudança brusca de frequência']}
  ]},
 
 {id:'htic',grp:'hff',ico:4,tone:'act',

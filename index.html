@@ -754,6 +754,31 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
 .calc-wrap .chk-sel option{color:#0f3d52;background:#fff}
 .calc-wrap .chk-sel:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(176,138,74,.28)}
 #chkout{margin-top:4px}
+/* fluxogramas interactivos */
+.fl-w{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.fl-w .calc-inp{max-width:130px}.fl-w .actbtn[disabled]{opacity:.4}
+.fl{max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
+.fl-past{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid #d9ddd5;border-left:5px solid #9aa5a0;border-radius:12px;padding:8px 12px;font-size:13px;color:#4a4a44}
+.fl-past.fl-crit{border-left-color:#b3402f}.fl-past.fl-act{border-left-color:#0f6b78}.fl-past.fl-q{border-left-color:#c58a1d}
+.fl-con{align-self:center;display:flex;flex-direction:column;align-items:center;min-height:30px;position:relative;padding:0 0 0 0}
+.fl-con:before{content:"";width:2px;flex:1;background:#8fa0a5;min-height:10px}
+.fl-con span{font-size:11.5px;font-weight:600;color:#0f3d52;background:#e8f0ee;border-radius:999px;padding:2px 10px;margin:2px 0;max-width:92%;text-align:center}
+.fl-con span:empty{display:none}
+.fl-con:after{content:"▼";font-size:10px;color:#8fa0a5;line-height:1}
+.fl-cur{background:#fff;border:2px solid #0f3d52;border-radius:16px;padding:14px 14px 12px;box-shadow:0 4px 16px rgba(15,61,82,.10)}
+.fl-cur.fl-crit{border-color:#b3402f}.fl-cur.fl-q{border-color:#c58a1d}.fl-cur.fl-end{border-color:#2e7d4f}
+.fl-t{font-size:16px;font-weight:700;color:#0f2f3a;line-height:1.25;display:flex;gap:8px;align-items:flex-start}
+.fl-qm{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:#c58a1d;color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.fl-sub{font-size:12.5px;color:#6b6b63;margin-top:4px}
+.fl-cur ul{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.45;color:#2a2a26}.fl-cur li{margin:3px 0}
+.fl-doses{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}
+.fl-dose{background:#f5f4ee;border:1px solid #e2e0d6;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:1px}
+.fl-dose .l{font-size:11.5px;color:#4a4a44;font-weight:600}.fl-dose b{font-family:var(--serif);font-size:20px;color:#0f2f3a}
+.fl-dose .emg-vol{text-align:left;min-width:0;font-size:12.5px}.fl-dose .emg-vol small{display:inline;margin-left:4px}
+.fl-dose .m{font-size:11px;color:#6b6b63}.fl-dose .m i{color:#a61e2a;font-style:normal;font-weight:600}
+.fl-wtn{margin-top:10px;font-size:12.5px;color:#8a5a12;background:#fbf3e0;border-radius:10px;padding:7px 10px}
+.fl-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.fl-opt{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font-size:14px;font-weight:600;color:#fff;background:#0f3d52;border-radius:12px;padding:11px 12px;line-height:1.25}
+.fl-opt:active{transform:scale(.99)}.fl-q .fl-opt{background:#a8740f}.fl-go{background:#0f6b78}
 /* folha de emergência */
 .emg-hd{padding:14px var(--gut) 10px}.emg-hd h2{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--navy);margin:10px 0 4px}.emg-hd p{font-size:13px;color:var(--muted);line-height:1.4;max-width:60ch}
 .emg-w{display:flex;align-items:center;gap:10px;margin-top:12px}.emg-w .calc-inp{max-width:200px}
@@ -1693,6 +1718,7 @@ var _algId=null;
 function showAlg(id){
   var a=(id===ALG_TABLE.id)?ALG_TABLE:ALGS.filter(function(x){return x.id===id})[0]; if(!a) return;
   _algId=id;
+  if(a.flow){flStart(a);return}
   var h='<div class="alg-dh"><button class="backbtn" onclick="goTab(\'alg\')">'+IC_LEFT+'Algoritmos</button>'
     +'<h2>'+E(a.title)+'</h2><div class="alg-ds">'+E(a.sub)+'</div></div><div class="alg-body">';
   if(a.blocks){
@@ -1746,6 +1772,58 @@ function showAlg(id){
     +'<div class="alg-warn">Apoio à decisão. Confirmar sempre a dose e a diluição antes de administrar; em caso de discordância, prevalece o protocolo local em vigor.</div></div>';
   var el=document.getElementById('s-algd'); el.innerHTML=h; el.scrollTo(0,0);
   prevTab=curTab; curTab='alg'; show('algd');
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+  document.getElementById('t-alg').classList.add('on');
+}
+
+
+// ─── FLUXOGRAMAS INTERACTIVOS ─────────────────────────────
+var _fl=null,_flw='';
+function flStart(a){_fl={a:a,path:[{id:a.flow.start,c:''}]};flRender()}
+function flNode(id){return _fl.a.flow.nodes[id]}
+function flDoseHtml(n){
+  if(!n.dose)return '';
+  var wt=parseFloat(String(_flw).replace(',','.'));
+  if(!wt||wt<=0||wt>150)return '<div class="fl-wtn">Introduza o peso em cima para ver as doses calculadas.</div>';
+  return '<div class="fl-doses">'+n.dose.map(function(d){
+    var e=EMERG.filter(function(x){return x.k===d.k})[0];if(!e)return '';
+    var c=emgCalc(e,wt,d.pk);
+    return '<div class="fl-dose"><span class="l">'+E(d.lab||e.t.split(' — ')[0])+'</span><b>'+c.dose+'</b>'+(c.vol||'')
+      +'<span class="m">'+c.perkg+(c.cap?' · <i>limitado a '+emgFmt(e.max,e.u)+'</i>':(e.max!==undefined?' · máx. '+emgFmt(e.max,e.u):'')+(e.min!==undefined?' · mín. '+emgFmt(e.min,e.u):''))+'</span></div>';
+  }).join('')+'</div>';
+}
+function flWt(v){_flw=v;var n=flNode(_fl.path[_fl.path.length-1].id),el=document.getElementById('fl-dz');if(el)el.innerHTML=flDoseHtml(n)}
+function flPick(i){var last=_fl.path[_fl.path.length-1],n=flNode(last.id),o=n.opts[i];
+  if(o.go){showAlg(o.to);return}
+  last.c=o.l;_fl.path.push({id:o.to,c:''});flRender(true)}
+function flNext(){var last=_fl.path[_fl.path.length-1],n=flNode(last.id);last.c='Seguinte';_fl.path.push({id:n.next,c:''});flRender(true)}
+function flBack(){if(_fl.path.length>1){_fl.path.pop();_fl.path[_fl.path.length-1].c='';flRender(true)}}
+function flGoto(i){_fl.path=_fl.path.slice(0,i+1);_fl.path[i].c='';flRender(true)}
+function flReset(){_fl.path=[{id:_fl.a.flow.start,c:''}];flRender(true)}
+function flRender(keep){
+  var a=_fl.a,P=_fl.path,n=flNode(P[P.length-1].id);
+  var h='<div class="alg-dh"><button class="backbtn" onclick="goTab(\'alg\')">'+IC_LEFT+'Algoritmos</button>'
+    +'<h2>'+E(a.title)+'</h2><div class="alg-ds">'+E(a.sub)+'</div>'
+    +'<div class="fl-w"><input class="calc-inp" id="flw" type="number" inputmode="decimal" placeholder="Peso (kg)" min="0.3" max="150" step="0.1" value="'+E(_flw)+'" oninput="flWt(this.value)"><span class="calc-unit">kg</span>'
+    +'<button type="button" class="actbtn" onclick="flBack()"'+(P.length>1?'':' disabled')+'>← Voltar</button><button type="button" class="actbtn" onclick="flReset()">Recomeçar</button></div></div><div class="alg-body"><div class="fl">';
+  P.slice(0,-1).forEach(function(p,i){
+    var pn=flNode(p.id);
+    h+='<button type="button" class="fl-past fl-'+pn.k+'" onclick="flGoto('+i+')"><span class="t">'+aFmt(pn.t)+'</span></button>'
+      +'<div class="fl-con"><span>'+E(p.c)+'</span></div>';
+  });
+  h+='<div class="fl-cur fl-'+n.k+'" id="fl-cur"><div class="fl-t">'+(n.k==='q'?'<i class="fl-qm">?</i>':'')+aFmt(n.t)+'</div>'
+    +(n.sub?'<div class="fl-sub">'+E(n.sub)+'</div>':'')+aList(n.items)
+    +'<div id="fl-dz">'+flDoseHtml(n)+'</div>';
+  if(n.opts){h+='<div class="fl-opts">'+n.opts.map(function(o,i){return '<button type="button" class="fl-opt" onclick="flPick('+i+')">'+E(o.l)+(o.go?' →':'')+'</button>'}).join('')+'</div>'}
+  else if(n.next){h+='<div class="fl-opts"><button type="button" class="fl-opt fl-go" onclick="flNext()">Seguinte ↓</button></div>'}
+  else{h+='<div class="fl-opts"><button type="button" class="fl-opt" onclick="flReset()">Recomeçar</button></div>'}
+  h+='</div></div>';
+  if(a.side){h+='<div class="alg-side">'+a.side.map(function(s2){return '<div class="alg-sec"><h4>'+aFmt(s2.t)+'</h4>'+aList(s2.items)+'</div>'}).join('')+'</div>'}
+  h+='<div class="alg-src">Fonte: '+E(a.src)+'</div>'
+    +'<div class="alg-warn">Apoio à decisão. Confirmar sempre a dose e a diluição antes de administrar; em caso de discordância, prevalece o protocolo local em vigor.</div></div>';
+  var el=document.getElementById('s-algd');el.innerHTML=h;
+  if(keep){var c=document.getElementById('fl-cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})}else el.scrollTo(0,0);
+  prevTab=curTab;curTab='alg';show('algd');
   document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
   document.getElementById('t-alg').classList.add('on');
 }
