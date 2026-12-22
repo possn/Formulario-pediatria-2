@@ -741,6 +741,18 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
 .rnres{font-size:15px;margin:10px 0 2px;color:#0f3d52}
 .rntfg .calc-inp{background:#fff;color:#0f3d52;border:1px solid #cfd6d4;border-radius:12px;font-size:16px;font-weight:600}.rntfg .calc-inp::placeholder{color:#8a96a3;font-weight:400;font-size:14px}
 .chk-wrap{border-top:1px solid rgba(255,255,255,.14)}.chk-perkg{color:#e9eef0}.chk-perkg b{color:#e8d6ac}.chk-note{color:#9fb4ba}.chk-wrap .calc-lbl{padding-left:0;padding-right:0}.chk-row .chk-sel{flex:1 1 40%}
+/* verificador de dose: alinhamento */
+.chk-wrap{padding:16px 18px 18px;margin-top:14px}
+.chk-wrap .calc-lbl{padding:0 0 10px;background:none}
+.chk-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}
+.chk-row .chk-p{grid-column:1/-1}
+.chk-row .calc-inp{width:100%;min-width:0;flex:none}
+.calc-wrap .chk-sel{background-color:var(--navy2);border:1px solid rgba(255,255,255,.12);border-radius:14px;min-height:0;height:54px;padding:0 34px 0 14px;text-align:left;font-size:16px;font-weight:600;color:#fff;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e8d6ac' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center}
+.calc-wrap .chk-sel option{color:#0f3d52;background:#fff}
+.calc-wrap .chk-sel:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(176,138,74,.28)}
+#chkout{margin-top:4px}
 </style>
 </head>
 <body>
@@ -1270,8 +1282,8 @@ function showDet(idx){
       +'<div id="calcout"><p class="calc-empty">Insira o peso para calcular</p></div>'
       +'<div class="chk-wrap"><div class="calc-lbl">Verificar dose prescrita</div>'
       +'<div class="chk-row"><input class="calc-inp" id="chkv" type="number" inputmode="decimal" placeholder="Dose prescrita" min="0" step="any" oninput="chkUpdate()">'
-      +'<select class="chk-sel" id="chku" onchange="chkUpdate()">'+chkUnits(d).map(function(u){return '<option>'+u+'</option>'}).join('')+'</select>'
-      +'<select class="chk-sel" id="chkp" onchange="chkUpdate()"><option value="dose">por administração</option><option value="dia">por dia (total)</option></select></div>'
+      +'<select class="calc-inp chk-sel chk-u" id="chku" onchange="chkUpdate()">'+chkUnits(d).map(function(u){return '<option>'+u+'</option>'}).join('')+'</select>'
+      +'<select class="calc-inp chk-sel chk-p" id="chkp" onchange="chkUpdate()"><option value="dose">por administração</option><option value="dia">por dia (total)</option></select></div>'
       +'<div id="chkout"></div></div>'
       +'</div>';
   }
