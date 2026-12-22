@@ -1260,12 +1260,12 @@ function emgPrintDoc(){
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
   var body=(document.getElementById('emgout')||{}).innerHTML||'';
   body=body.replace('<details','<details open');
-  return '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Emergência por peso</title><style>'+EMG_PRINT_CSS+'</style></head><body><div class="h">'+hd+'</div>'+body+'<script>(function(){var H=960,b=document.body,x=b.scrollHeight;if(x>H)b.style.zoom=Math.max(.5,H/x)})()<\/script></body></html>';
+  return '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Emergência por peso</title><style>'+EMG_PRINT_CSS+'</style></head><body><div class="h">'+hd+'</div>'+body+'<script>(function(){var H=1030,b=document.body,x=b.scrollHeight,z=Math.min(1.7,Math.max(.5,H/x));b.style.zoom=z;var y=b.scrollHeight*z;if(y>H+4)b.style.zoom=z*H/y})()<\/script></body></html>';
 }
 function printEmg(){
   var old=document.getElementById('emgprintfr');if(old)old.remove();
   var fr=document.createElement('iframe');fr.id='emgprintfr';fr.setAttribute('aria-hidden','true');
-  fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  fr.style.cssText='position:fixed;left:-10000px;top:0;width:718px;height:1060px;border:0;opacity:0;pointer-events:none';
   document.body.appendChild(fr);
   var d=fr.contentWindow.document;d.open();d.write(emgPrintDoc());d.close();
   var go=function(){try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){window.print()}setTimeout(function(){if(fr.parentNode)fr.remove()},120000)};
