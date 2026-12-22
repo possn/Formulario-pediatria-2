@@ -1260,7 +1260,7 @@ function emgPrintDoc(){
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
   var body=(document.getElementById('emgout')||{}).innerHTML||'';
   body=body.replace('<details','<details open');
-  return '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Emergência por peso</title><style>'+EMG_PRINT_CSS+'</style></head><body><div class="h">'+hd+'</div>'+body+'</body></html>';
+  return '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Emergência por peso</title><style>'+EMG_PRINT_CSS+'</style></head><body><div class="h">'+hd+'</div>'+body+'<script>(function(){var H=960,b=document.body,x=b.scrollHeight;if(x>H)b.style.zoom=Math.max(.5,H/x)})()<\/script></body></html>';
 }
 function printEmg(){
   var old=document.getElementById('emgprintfr');if(old)old.remove();
