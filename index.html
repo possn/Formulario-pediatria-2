@@ -1546,19 +1546,21 @@ function doCompat(){
     pairs.push({a:selD[i].name,b:selD[j].name,data:data});
     if(!data||data.s!=='C')allok=false;
   }
-  var h='<div class="nbox warnbox"><strong>Dados não verificados.</strong> Resultado indicativo — confirmar antes de administrar.</div>';
-  if(allok)h+='<div class="allok unv">Sem incompatibilidade registada na base (não verificada)</div>';
+  var allv=pairs.every(function(p){return p.data&&p.data.v});
+  var h='<div class="nbox warnbox"><strong>Base limitada.</strong> Os pares verificados vêm da tabela de compatibilidade do Shann (concentrações padrão, mistura em Y junto ao doente). «Sem dados» não significa compatível: confirmar com a farmácia antes de administrar.</div>';
+  if(allok&&allv)h+='<div class="allok">Sem incompatibilidade registada no Shann para esta combinação</div>';
+  else if(allok)h+='<div class="allok unv">Sem incompatibilidade registada (parte dos pares sem verificação)</div>';
   pairs.forEach(function(p){
     var d=p.data,cls,ic,lb;
-    if(!d){cls='cruk';ic='?';lb='Sem dados na literatura'}
-    else if(d.s==='C'){cls='crok';ic='✓';lb='Compatível em Y-site (não verificado)'}
+    if(!d){cls='cruk';ic='?';lb='Sem dados nas fontes disponíveis'}
+    else if(d.s==='C'){cls='crok';ic='✓';lb=d.v?'Compatível (Shann)':'Compatível (não verificado)'}
     else if(d.s==='I'){cls='crno';ic='✕';lb='Incompatível'}
     else if(d.s==='X'){cls='crwn';ic='!';lb='Dados conflituosos'}
-    else{cls='cruk';ic='?';lb='Sem dados'}
+    else{cls='cruk';ic='?';lb='Sem dados (desconhecido no Shann)'}
     h+='<div class="cres '+cls+'"><div class="crh"><span class="cric">'+ic+'</span>'
       +'<span class="crpr">'+E(p.a)+' + '+E(p.b)+'</span></div>'
       +'<div class="crlb">'+lb+'</div>';
-    if(d)h+='<div class="crnt">'+E(d.n)+'</div><div class="crsr">Fonte citada, não verificada: '+E(d.src)+'</div>';
+    if(d)h+='<div class="crnt">'+E(d.n)+'</div><div class="crsr">'+(d.v?'Fonte: ':'Fonte citada, não verificada: ')+E(d.src)+'</div>';
     else h+='<div class="crnt">Combinação não testada. Consulte o farmacêutico.</div>';
     h+='</div>';
   });
