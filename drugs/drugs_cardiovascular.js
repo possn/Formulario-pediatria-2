@@ -1383,5 +1383,200 @@ var DRUGS_CARDIOVASCULAR = [
     "source": "BNFC 2020-21, Amiodarone hydrochloride (p. 83); Saul JP et al. JACC 2005",
     "review": ["A ficha anterior tinha 10–20 mg/kg/dia na carga; o BNFC 2020-21 indica 5–10 mg/kg 2×/dia durante 7–10 dias (10–20 mg/kg/dia), com máximo de 200 mg/dose."]
   
+  },
+  {
+      "id": "labetalol",
+      "name": "Labetalol",
+      "category": "cardiovascular",
+      "class": "Antagonista α1 e β não selectivo (bloqueador alfa e beta)",
+      "brands": "Trandate; ampola 100 mg/20 ml (5 mg/ml); comprimidos 100/200 mg",
+      "indication": [
+          "Emergências hipertensivas (EV)",
+          "Hipertensão arterial (oral)"
+      ],
+      "dose": [
+          {
+              "ind": "Emergência hipertensiva — perfusão EV (neonato)",
+              "val": "Inicial 0,5 mg/kg/h",
+              "max": "4 mg/kg/h",
+              "freq": "Ajustar à resposta em intervalos ≥ 15 min",
+              "note": "BNFC 2020-21 (p. 109-110). Não licenciado em crianças."
+          },
+          {
+              "ind": "Emergência hipertensiva — perfusão EV (1 mês–11 anos)",
+              "val": "Inicial 0,5–1 mg/kg/h",
+              "max": "3 mg/kg/h",
+              "freq": "Ajustar à resposta em intervalos ≥ 15 min",
+              "note": "BNFC 2020-21. Livrinho de Intensivos 2015 e López-Herce: perfusão 0,25–3 mg/kg/h."
+          },
+          {
+              "ind": "Emergência hipertensiva — perfusão EV (12–17 anos)",
+              "val": "Inicial 30–120 mg/hora",
+              "max": "—",
+              "freq": "Ajustar à resposta em intervalos ≥ 15 min",
+              "note": "BNFC 2020-21."
+          },
+          {
+              "ind": "Hipertensão — injecção EV (1 mês–11 anos)",
+              "val": "250–500 mcg/kg",
+              "max": "20 mg/dose",
+              "freq": "1 dose",
+              "note": "BNFC 2020-21. Livrinho de Intensivos 2015: 0,25 mg/kg em 10 min (máx. 10–20 mg/dose). López-Herce: 0,2–1 mg/kg em 1–10 min, repetir em 10–15 min, máx. 300 mg. Shann 17.ª ed.: 0,25–0,5 mg/kg em 2 min, repetir cada 10 min se necessário."
+          },
+          {
+              "ind": "Hipertensão — injecção EV (12–17 anos)",
+              "val": "50 mg, em ≥ 1 min; repetir 50 mg aos 5 min se necessário",
+              "max": "200 mg por tratamento",
+              "freq": "—",
+              "note": "BNFC 2020-21."
+          },
+          {
+              "ind": "Hipertensão — oral (1 mês–11 anos)",
+              "val": "1–2 mg/kg 3–4 vezes/dia",
+              "max": "—",
+              "freq": "3–4×/dia",
+              "note": "BNFC 2020-21. Shann: 1–2 mg/kg 12/12 h, aumentar semanalmente até máx. 10 mg/kg (máx. 600 mg) 6/6 h."
+          },
+          {
+              "ind": "Hipertensão — oral (12–17 anos)",
+              "val": "Inicial 50–100 mg 2×/dia, aumentar em 3–14 dias",
+              "max": "2,4 g/dia",
+              "freq": "Habitual 200–400 mg 2×/dia",
+              "note": "BNFC 2020-21."
+          }
+      ],
+      "prep": "EV: ampola 100 mg/20 ml (5 mg/ml). Perfusão: diluir a 1 mg/ml em G5% ou NaCl 0,9% + G5%; com restrição de líquidos pode administrar-se não diluído, de preferência por cateter venoso central (BNFC). Bólus: diluir em G5% a 1–5 mg/ml, máx. 5 mg/ml no bólus e 1 mg/ml na perfusão (López-Herce); injectar em 5–10 min (Livrinho). Após administração EV evitar a posição vertical durante 3 h (BNFC).",
+      "ci": [
+          "Asma, broncospasmo ou doença obstrutiva das vias aéreas — evitar betabloqueantes (BNFC, beta-bloqueantes)"
+      ],
+      "alert": [
+          "⚠️ Hipotensão e bradicardia excessiva — vigiar TA e FC; a bradicardia pode tratar-se com atropina EV (BNFC)",
+          "⚠️ Encefalopatia hipertensiva: baixar a TA para valores normais em 24–48 h; descida mais rápida pode causar enfarte cerebral, cegueira e morte. Se convulsões, baixar rapidamente mas não até valores normais (BNFC)",
+          "⚠️ Lesão hepática grave descrita; suspender se disfunção hepática (BNFC)",
+          "⚠️ Mascara a hipoglicemia e a tirotoxicose (BNFC)",
+          "Insuficiência renal: pode ser necessária redução da dose (BNFC)",
+          "Interacções: BNFC 2020-21, Apêndice 1 (betabloqueantes não selectivos)"
+      ],
+      "source": "BNFC 2020-21, Labetalol hydrochloride (p. 109-110) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos · Shann Drug Doses 17.ª ed.",
+      "review": [
+          "Ficha nova (22/12/2026). A lista completa de contra-indicações e precauções do labetalol não foi extraída do BNFC; conferir antes de uso."
+      ]
+  },
+  {
+      "id": "esmolol",
+      "name": "Esmolol",
+      "category": "cardiovascular",
+      "class": "Betabloqueante cardiosselectivo de acção ultracurta (β1)",
+      "brands": "Brevibloc; ampola/vial 100 mg/10 ml (10 mg/ml); saco 2,5 g/250 ml",
+      "indication": [
+          "Taquiarritmias supraventriculares e taquicardia sinusal, sobretudo no perioperatório",
+          "Hipertensão grave / hipertensão pós-operatória",
+          "Crise cianótica na tetralogia de Fallot (BNFC)"
+      ],
+      "dose": [
+          {
+              "ind": "Arritmias / hipertensão — criança (BNFC)",
+              "val": "Carga 500 mcg/kg em 1 min; depois perfusão 50 mcg/kg/min durante 4 min",
+              "max": "300 mcg/kg/min (doses superiores não recomendadas)",
+              "freq": "Se resposta inadequada: repetir a carga e subir a perfusão para 100, 150 e 200 mcg/kg/min, cada passo com 4 min",
+              "note": "BNFC 2020-21 (p. 113). Não licenciado em crianças."
+      },
+      {
+        "ind": "Tetralogia de Fallot — neonato (BNFC)",
+        "val": "Inicial 600 mcg/kg EV em 1–2 min; depois perfusão 300–900 mcg/kg/min se necessário",
+        "max": "—",
+        "freq": "—",
+        "note": "BNFC 2020-21 (p. 113); a atribuição deste bloco ao esmolol vem da extracção do PDF, que mistura esmolol e metoprolol — confirmar na fonte."
+          },
+          {
+              "ind": "Taquiarritmia / hipertensão — lactente e criança (López-Herce)",
+              "val": "TSV: 100–500 mcg/kg em 1 min. Hipertensão grave: 500 mcg/kg em 1 min e perfusão 50–250 mcg/kg/min",
+              "max": "—",
+              "freq": "—",
+              "note": "López-Herce, Tabla de fármacos."
+          },
+          {
+              "ind": "Neonato (López-Herce)",
+              "val": "TSV: 100 mcg/kg/min, aumentar 50–100 mcg/kg/min cada 5 min. Hipertensão pós-operatória: 50 mcg/kg/min, aumentar 25–50 mcg/kg/min cada 5 min",
+              "max": "200 mcg/kg/min (hipertensão pós-operatória); perfusão sem exceder 1000 mcg/kg/min",
+              "freq": "—",
+              "note": "López-Herce."
+          },
+          {
+              "ind": "Referência Shann 17.ª ed.",
+              "val": "0,5 mg/kg (500 mcg/kg) EV em 1 min, repetir se necessário",
+              "max": "—",
+              "freq": "Perfusão 25–300 mcg/kg/min (0,15–1,8 ml/kg/h de solução 10 mg/ml)",
+              "note": "Shann: raramente usado > 48 h."
+          },
+          {
+              "ind": "Crise cianótica na tetralogia de Fallot (Livrinho)",
+              "val": "Carga 0,2–0,5 mg/kg em 4 min (algoritmo: 0,5 mg/kg em 1 min); perfusão 50–200 mcg/kg/min",
+              "max": "—",
+              "freq": "—",
+              "note": "Livrinho de Intensivos 2015 (algoritmo de crise cianótica)."
+          }
+      ],
+      "prep": "Ampola 250 mg/ml (Livrinho; diluir até concentração máxima 10 mg/ml) ou vial 100 mg/10 ml (10 mg/ml, BNFC e López-Herce): diluir até concentração máxima 10 mg/ml (Livrinho); López-Herce: concentração máxima 20 mg/ml. Bólus em 1 min seguido de perfusão. Vigiar extravasamento: pode causar irritação e flebite (López-Herce).",
+      "ci": [
+          "Antecedentes de asma, broncospasmo ou doença obstrutiva das vias aéreas — evitar betabloqueantes, incluindo os cardiosselectivos (BNFC)"
+      ],
+      "alert": [
+          "⚠️ Bradicardia, hipotensão e broncospasmo — monitorização contínua de ECG e TA (López-Herce)",
+          "⚠️ Semivida muito curta: o efeito desaparece minutos após parar a perfusão",
+          "⚠️ Extravasamento: irritante, risco de flebite (López-Herce)",
+          "Metoprolol, verapamilo e outros fármacos com efeito sobre a condução: ver BNFC, Apêndice 1 (betabloqueantes selectivos)"
+      ],
+      "source": "BNFC 2020-21, Esmolol hydrochloride (p. 113) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos · Shann Drug Doses 17.ª ed.",
+      "review": [
+          "Ficha nova (22/12/2026). O texto do BNFC sobre esmolol e metoprolol está misturado na extracção do PDF; a dose do BNFC foi lida no bloco de esmolol, mas convém confirmar. Contra-indicações específicas por conferir."
+      ]
+  },
+  {
+      "id": "nitroglicerina",
+      "name": "Nitroglicerina (trinitrato de glicerilo) EV",
+      "category": "cardiovascular",
+      "class": "Nitrato — vasodilatador (sobretudo venoso)",
+      "brands": "Nitroglicerina 5 mg/ml (ampola 10 mg/10 ml, 50 mg/10 ml) ou 1 mg/ml (50 mg/50 ml)",
+      "indication": [
+          "Hipertensão durante e após cirurgia cardíaca",
+          "Insuficiência cardíaca após cirurgia cardíaca",
+          "Vasoconstrição coronária na isquemia miocárdica",
+          "Vasoconstrição em choque"
+      ],
+      "dose": [
+          {
+              "ind": "Perfusão EV — neonato",
+              "val": "0,2–0,5 mcg/kg/min; manutenção 1–3 mcg/kg/min",
+              "max": "10 mcg/kg/min",
+              "freq": "Ajustar à resposta",
+              "note": "BNFC 2020-21 (p. 142-143). Não licenciado em crianças."
+          },
+          {
+              "ind": "Perfusão EV — criança",
+              "val": "0,2–0,5 mcg/kg/min; manutenção 1–3 mcg/kg/min",
+              "max": "10 mcg/kg/min; máx. absoluto 200 mcg/min",
+              "freq": "Ajustar à resposta",
+              "note": "BNFC 2020-21. Livrinho de Intensivos: 0,5–5 mcg/kg/min (início 1 mcg/kg/min). López-Herce: 0,5–10 mcg/kg/min, habitualmente 1–3."
+          }
+      ],
+      "prep": "Diluir em G5% ou NaCl 0,9% até concentração máxima de 400 mcg/ml (já se usou 1 mg/ml por cateter venoso central) (BNFC). Neonatologia: 3 mg/kg em 50 ml; 1 ml/h = 1 mcg/kg/min (BNFC). Livrinho de Intensivos: 3 mg × peso (kg) para obter 1 ml/h = 1 mcg/kg/min; ampola 5 mg/ml diluída preferencialmente até 100 mcg/ml. López-Herce: diluir a 50–100 mcg/ml. Usar vidro ou polietileno; com PVC há perda de potência (BNFC, López-Herce).",
+      "ci": [
+          "Estenose aórtica, tamponamento cardíaco, pericardite constritiva, miocardiopatia hipertrófica (BNFC, nitratos)",
+          "Hipotensão e hipovolemia",
+          "Hipertensão intracraniana por hemorragia cerebral ou traumatismo craniano (BNFC, nitratos)",
+          "Anemia acentuada; estenose mitral; edema pulmonar tóxico (BNFC, nitratos)"
+      ],
+      "alert": [
+          "⚠️ Hipotensão, taquicardia e cefaleia (López-Herce)",
+          "⚠️ Metemoglobinemia (López-Herce; BNFC: rara)",
+          "⚠️ Tolerância com uso contínuo (BNFC)",
+          "Evitar PVC: usar polietileno ou vidro",
+          "Interacções: BNFC 2020-21, Apêndice 1 (nitratos)"
+      ],
+      "source": "BNFC 2020-21, Glyceryl trinitrate (p. 142-143) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos",
+      "review": [
+          "Ficha nova (22/12/2026). Lista de contra-indicações tirada do texto de classe dos nitratos do BNFC; conferir a lista específica da nitroglicerina EV."
+      ]
   }
 ];

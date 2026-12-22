@@ -1364,4 +1364,119 @@ var DRUGS_SEDACAO = [
     "review": ["Dose em laringoespasmo (0,1–1 mg/kg EV, intratraqueal) removida: não consta do BNFC 2020-21."]
   
   },
-  ];
+  {
+      "id": "etomidato",
+      "name": "Etomidato",
+      "category": "sedacao",
+      "class": "Hipnótico não barbitúrico de curta duração (indução anestésica)",
+      "brands": "Hypnomidate; ampola 20 mg/10 ml (2 mg/ml)",
+      "indication": [
+          "Indução de anestesia / sequência rápida de intubação, sobretudo com instabilidade hemodinâmica",
+          "Livrinho de Intensivos: etomidato (± hidrocortisona) ou ketamina como opções de indução"
+      ],
+      "dose": [
+          {
+              "ind": "Indução — 1 mês–14 anos (BNFC)",
+              "val": "150–300 mcg/kg, pode subir a 400 mcg/kg",
+              "max": "60 mg/dose",
+              "freq": "Injecção EV lenta em 30–60 s (60 s se a hipotensão for perigosa)",
+              "note": "BNFC 2020-21 (p. 864). 15–17 anos: 150–300 mcg/kg (máx. 60 mg), mesmo tempo."
+          },
+          {
+              "ind": "Referências do serviço",
+              "val": "0,2–0,4 mg/kg/dose",
+              "max": "—",
+              "freq": "Dose única",
+              "note": "Livrinho de Intensivos 2015 (adulto 10–20 mg/dose). López-Herce: indução 0,2–0,6 mg/kg; sedação 0,1–0,3 mg/kg; manutenção 10–20 mcg/kg/min."
+          }
+      ],
+      "prep": "Ampola 20 mg/10 ml (2 mg/ml); se necessário diluir até 1 mg/ml (Livrinho de Intensivos). Injecção directa, lenta, em 30–60 s (BNFC; López-Herce). Muito irritante: pode pré-medicar-se com lidocaína (López-Herce). A dor à injecção reduz-se usando veia calibrosa ou um opióide imediatamente antes (BNFC).",
+      "ci": [
+          "Porfirias agudas (BNFC)",
+          "Insuficiência suprarrenal (BNFC); cautela em doentes com sépsis"
+      ],
+      "alert": [
+          "⚠️ Supressão adrenocortical, sobretudo em administração contínua — não usar para manutenção; cautela na sépsis (BNFC)",
+          "⚠️ Só por pessoal com formação em anestesia e via aérea, com equipamento de reanimação (BNFC)",
+          "⚠️ Apneia e hipotensão (BNFC); mioclonias e convulsões descritas (López-Herce)",
+          "Choque circulatório agudo, hipovolemia, doença cardiovascular: precaução (BNFC)",
+          "Etomidate-Lipuro: não licenciado em < 6 meses, excepto indicações imperiosas em internamento (BNFC)",
+          "Interacções: BNFC 2020-21, Apêndice 1 (etomidato)"
+      ],
+      "source": "BNFC 2020-21, Etomidate (p. 864) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos",
+      "review": [
+          "Ficha nova (22/12/2026). Redução de dose em cirrose hepática (BNFC) não quantificada."
+      ]
+  },
+  {
+      "id": "tiopental",
+      "name": "Tiopental (Tiopentone)",
+      "category": "sedacao",
+      "class": "Barbitúrico de acção ultracurta — anestésico e anticonvulsivante",
+      "brands": "Vial 0,5 g e 1 g (pó para solução EV)",
+      "indication": [
+          "Estado de mal epiléptico prolongado (BNFC)",
+          "Hipertensão intracraniana refractária (López-Herce; Livrinho de Intensivos)",
+          "Indução de anestesia"
+      ],
+      "dose": [
+          {
+              "ind": "Estado de mal epiléptico — criança (BNFC)",
+              "val": "Inicial até 4 mg/kg em injecção EV lenta; depois perfusão até 8 mg/kg/h",
+              "max": "—",
+              "freq": "Ajustar à resposta",
+              "note": "BNFC 2020-21 (p. 237). Neonato: inicial até 2 mg/kg, depois até 8 mg/kg/h. Não licenciado em estado de mal nem em perfusão."
+          },
+          {
+              "ind": "Indução de anestesia — criança (BNFC)",
+              "val": "Inicial até 4 mg/kg; depois 1 mg/kg, repetir se necessário",
+              "max": "7 mg/kg por tratamento (neonato: 4 mg/kg)",
+              "freq": "Injecção EV lenta",
+              "note": "BNFC 2020-21."
+          },
+          {
+              "ind": "Hipertensão intracraniana (López-Herce)",
+              "val": "Bólus 1–5 mg/kg; perfusão 1–3 mg/kg/h",
+              "max": "—",
+              "freq": "Administração lenta (10–60 min)",
+              "note": "López-Herce. Níveis 30–50 mcg/ml."
+          },
+          {
+              "ind": "Hipertensão intracraniana (Livrinho de Intensivos)",
+              "val": "Bólus 2–5 mg/kg em 10 min; depois perfusão 3–5 mg/kg/h",
+              "max": "—",
+              "freq": "—",
+              "note": "Livrinho de Intensivos 2015 (protocolo de HIC): tiopental 1–3 mg/kg EV."
+          },
+          {
+              "ind": "Convulsões / indução (López-Herce)",
+              "val": "Convulsões: 2–3 mg/kg/dose; indução anestésica: 3–5 mg/kg",
+              "max": "—",
+              "freq": "—",
+              "note": "López-Herce."
+          },
+          {
+              "ind": "Referência Shann 17.ª ed.",
+              "val": "2–5 mg/kg EV lento em dose única",
+              "max": "—",
+              "freq": "Perfusão 1–5 mg/kg/h; nível 150–200 µmol/l",
+              "note": "Shann: cuidado com a hipotensão."
+          }
+      ],
+      "prep": "Reconstituir o pó; concentração máxima 50 mg/ml (López-Herce); Shann: ampola 25 mg/ml em perfusão. Administração lenta, 10–60 min (López-Herce). Extravasamento causa necrose tecidular (López-Herce). Só por pessoal com experiência (BNFC).",
+      "ci": [
+          "Hipotensão e instabilidade hemodinâmica: precaução (Shann; López-Herce)"
+      ],
+      "alert": [
+          "⚠️ Depressão respiratória e miocárdica, hipotensão, bradicardia (López-Herce)",
+          "⚠️ Reacção anafiláctica, laringospasmo, broncospasmo (López-Herce)",
+          "⚠️ Necrose tecidular se extravasamento (López-Herce)",
+          "⚠️ Só administrar por, ou sob supervisão directa de, pessoal experiente (BNFC)",
+          "Niveis terapêuticos: 30–50 mcg/ml (López-Herce)"
+      ],
+      "source": "BNFC 2020-21, Thiopental sodium (p. 237) · Livrinho de Intensivos PT 2015 · López-Herce, Tabla de fármacos · Shann Drug Doses 17.ª ed.",
+      "review": [
+          "Ficha nova (22/12/2026). Lista de contra-indicações e interacções do BNFC não extraída (texto ilegível na extracção); conferir antes de uso. Doses de HIC divergem entre fontes."
+      ]
+  }
+];
