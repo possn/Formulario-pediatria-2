@@ -1092,6 +1092,19 @@ function clrS(){
   var el=document.getElementById('t-'+t); if(el) el.classList.add('on');
   show(t);
 }
+function lev(a,b){
+  var m=a.length,n=b.length,i,j,p=[],c;
+  for(j=0;j<=n;j++)p[j]=j;
+  for(i=1;i<=m;i++){
+    var prev=p[0];p[0]=i;
+    for(j=1;j<=n;j++){
+      c=p[j];
+      p[j]=Math.min(p[j]+1,p[j-1]+1,prev+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+      prev=c;
+    }
+  }
+  return p[n];
+}
 function doSearch(query){
   var q=query.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   var m=[];
@@ -1102,11 +1115,30 @@ function doSearch(query){
     if(d.indication)d.indication.forEach(function(x){
       if(x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))sc+=3
     });
+    if(d.brands&&d.brands.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))sc+=4;
     if(sc>0)m.push({d:d,i:i,sc:sc});
   });
+  var approx=false;
+  if(!m.length&&q.length>=4){
+    // pesquisa aproximada (erros de escrita): distância de edição ao início de cada palavra do nome
+    var tol=q.length>=8?2:1;
+    DRUGS.forEach(function(d,i){
+      var nm=d.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      var best=9;
+      nm.split(/[\s\/\-\+]+/).forEach(function(w){
+        for(var L=q.length-1;L<=q.length+1;L++){
+          if(L<3||L>w.length)continue;
+          var e=lev(q,w.slice(0,L)); if(e<best)best=e;
+        }
+        var e2=lev(q,w); if(e2<best)best=e2;
+      });
+      if(best<=tol)m.push({d:d,i:i,sc:10-best});
+    });
+    approx=m.length>0;
+  }
   m.sort(function(a,b){return b.sc-a.sc});
   var re=new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
-  var h=m.length?'<div class="srct">'+m.length+(m.length===1?' resultado':' resultados')+'</div>'
+  var h=m.length?'<div class="srct">'+m.length+(m.length===1?' resultado':' resultados')+(approx?(m.length===1?' aproximado':' aproximados')+' para "'+E(query)+'"':'')+'</div>'
     :'<div class="nores">Sem resultados para "'+E(query)+'"</div>';
   m.forEach(function(x){
     h+='<div class="srrow" onclick="showDet('+x.i+')">'
