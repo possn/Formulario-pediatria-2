@@ -793,6 +793,7 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
 .fl-opt{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font-size:14px;font-weight:600;color:#fff;background:#0f3d52;border-radius:12px;padding:11px 12px;line-height:1.25}
 .fl-opt:active{transform:scale(.99)}.fl-q .fl-opt{background:#a8740f}.fl-go{background:#0f6b78}
 /* folha de emergência */
+.emg-pt{display:flex;gap:8px;margin-top:10px;max-width:520px}.emg-pt .calc-inp:first-child{flex:1}.emg-pt .calc-inp:last-child{max-width:90px}.emg-pt .calc-inp{font-size:14px;text-align:left}
 .emg-hd{padding:14px var(--gut) 10px}.emg-hd h2{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--navy);margin:10px 0 4px}.emg-hd p{font-size:13px;color:var(--muted);line-height:1.4;max-width:60ch}
 .emg-w{display:flex;align-items:center;gap:10px;margin-top:12px}.emg-w .calc-inp{max-width:200px}
 .emg-body{padding:0 var(--gut) 30px}
@@ -1027,6 +1028,7 @@ function alertRow(x){
   return '<div class="arow '+cls+'"><span class="alab">'+lab+'</span>'+E(stripEmo(x))+'</div>';
 }
 function show(id){
+  if(id!=='emg')emgClearPt();
   document.getElementById('topbar').classList.toggle('compact',id!=='home');
   document.querySelectorAll('.screen').forEach(function(p){p.classList.remove('on')});
   document.getElementById('s-'+id).classList.add('on');
@@ -1093,6 +1095,7 @@ function showCat(i){
   document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
   document.getElementById('t-home').classList.add('on');
 }
+function emgClearPt(){['emgpn','emgpb'].forEach(function(i){var e=document.getElementById(i);if(e)e.value=''})}
 function goHome(){ _catIdx=-1; goTab('home'); }
 function drow(d){
   var i=DRUGS.indexOf(d);
@@ -1184,6 +1187,7 @@ function calcUpdate(){
 function openEmg(){
   var h='<div class="emg-hd"><button class="backbtn" onclick="goHome()">'+IC_LEFT+'Áreas terapêuticas</button>'
    +'<h2>Emergência por peso</h2><p>Doses das fichas de reanimação calculadas para o peso. Documento de apoio: confirmar sempre com o algoritmo vigente e o prescritor.</p>'
+   +'<div class="emg-pt"><input class="calc-inp" id="emgpn" type="text" placeholder="Nome do doente (só impressão)" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" data-lpignore="true"><input class="calc-inp" id="emgpb" type="text" placeholder="Cama" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></div>'
    +'<div class="emg-w"><input class="calc-inp" id="emgw" type="number" inputmode="decimal" placeholder="Peso (kg)" min="0.3" max="150" step="0.1" oninput="emgUpdate()"><span class="calc-unit">kg</span>'
    +'<button type="button" class="actbtn" onclick="printEmg()">Imprimir</button></div></div><div id="emgout" class="emg-body"><p class="calc-empty">Insira o peso para calcular</p></div>';
   var el=document.getElementById('s-emg');el.innerHTML=h;el.scrollTo(0,0);
@@ -1222,7 +1226,8 @@ function printEmg(){
   var hdr=document.getElementById('printhdr');
   if(!hdr){hdr=document.createElement('div');hdr.id='printhdr';document.body.insertBefore(hdr,document.body.firstChild)}
   var wt=(document.getElementById('emgw')||{}).value||'—';
-  hdr.innerHTML='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b> · impresso em '+new Date().toLocaleDateString('pt-PT')
+  var pn=((document.getElementById('emgpn')||{}).value||'').trim(),pb=((document.getElementById('emgpb')||{}).value||'').trim();
+  hdr.innerHTML='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b>'+(pn||pb?' · Doente: <b>'+E(pn||'—')+'</b> · Cama: <b>'+E(pb||'—')+'</b>':'')+' · impresso em '+new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
   var dn=document.getElementById('emgnotes');if(dn)dn.open=true;
   document.body.classList.add('pr-emg');
