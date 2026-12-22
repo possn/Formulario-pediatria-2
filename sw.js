@@ -1,4 +1,4 @@
-const CACHE = 'ucip-v77';
+const CACHE = 'ucip-v78';
 const ASSETS = [
   './', './index.html', './compat_data.js', './logo.svg', './algorithms.js', './manifest.json',
   './apple-touch-icon.png', './icon-192.png', './icon-512.png',
@@ -14,7 +14,7 @@ const ASSETS = [
   './fonts/plex-600.woff2', './fonts/plex-700.woff2'
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(u => fetch(new Request(u, {cache: 'reload'})).then(r => { if (r.ok) return c.put(u, r); })))));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
@@ -25,7 +25,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(e.request, {cache: 'no-cache'}).then(res => {
       const clone = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, clone));
       return res;
