@@ -679,3 +679,107 @@ ALGS.push(
     '**Ácidos gordos livres:** soro (gel); jejum de 12 h; se N-acetilcisteína, paracetamol ou metamizol, colher antes da sua administração']}
  ]}
 );
+
+// ═════ Plasmaférese (Spectra Optia) ═════
+ALGS.push(
+{id:'plasmaferese',grp:'proc',ico:2,tone:'act',
+ title:'Plasmaférese — Spectra Optia®',
+ sub:'Troca plasmática terapêutica por centrifugação (UCIEP)',
+ src:'PTXXX_E_UCIEP v01, «Plasmaferese no equipamento Spectra Optia® Apheresis System» (rev. 2026), UCIEP, HFF. Documento sem numeração definitiva (PTXXX). Indicações adaptadas das guidelines da ASFA; ver notas.',
+ stages:[
+  {lab:'1',tone:'info',title:'Conceito e escolha da técnica',items:[
+    'Técnica extracorporal de remoção e/ou substituição de componentes do plasma; primeira linha (categoria I da ASFA) ou segunda linha (categoria II) em várias situações (tabela abaixo)',
+    'Sistema de **membrana** (ex.: Prismaflex®): remoção por tamanho molecular. Sistema de **centrífuga** (ex.: Spectra Optia®): separação por densidade',
+    'Vantagens da centrifugação: maior eficiência de remoção por volume processado (80–93% vs 27–53%), procedimento mais curto, acesso venoso mais flexível (periférico ou CVC vs cateter de diálise), menos eventos de coagulação (filtro, interrupções, perda de sangue) e menos toxicidade por citrato',
+    '**Na UCIEP o equipamento preferencial é o Spectra Optia®**, com prato standard e kit de troca simples']},
+  {lab:'2',tone:'act',title:'Material a preparar',items:[
+    'Máquina Spectra Optia® com prato standard e kit de troca simples (Exchange Set, Terumo BCT)',
+    'Soro fisiológico 500 mL e anticoagulante **citrato ACD-A 500 mL**',
+    '**Acesso venoso** com fluxo adequado: CVC de duplo lúmen (ou 2 CVC de lúmen único) ou vias periféricas, de preferência com fluxo > 15 mL/min',
+    '**Líquido de reposição** conforme a indicação: albumina 5% (farmácia) ou PFC (serviço de sangue). O volume é calculado pela máquina depois de inseridos os dados do doente',
+    'Ponderar **priming personalizado** com concentrado eritrocitário em doente de baixo peso ou Htc baixo (ver etapa 8)',
+    'Recomendado: torneira de 3 vias nas linhas de retorno e de entrada, para lavagem com SF se houver suspeita de obstrução da via venosa']},
+  {lab:'3',tone:'act',title:'Ligar e preparar o conjunto',items:[
+    'Ligar o equipamento (interruptor lateral direito), junto do doente, com a porta da centrífuga aberta',
+    'Ecrã inicial: seleccionar o procedimento **Plasmaferese terapêutica**; depois preparar o conjunto **kit Spectra Optia® Exchange Set**',
+    'Colocação da cassete, das linhas e das bolsas igual à da eritrocitaferese. Carregar a cassete e seguir o ecrã para inserir a bolsa de ACD-A e o SF do priming do circuito',
+    'Registar os dados na **Folha de Registo de Plasmaferese**',
+    'Recomendado: **alteplase** nos lúmens do CVC durante 1 h antes de cada procedimento']},
+  {lab:'4',tone:'crit',title:'Dados do doente e volume de sangue total (VST)',items:[
+    'Introduzir sexo, altura, peso e Htc% actual: a máquina calcula o VST automaticamente, **excepto em doentes < 25 kg**',
+    '**Ponto crítico:** em doentes < 25 kg introduzir o VST manualmente e reconfirmar: RN–10 kg **85 mL/kg**; 10–20 kg **80 mL/kg**; 20–30 kg **75 mL/kg**',
+    'Volume plasmático (VP) = VST × (1 − Htc/100)']},
+  {lab:'5',tone:'act',title:'Líquido de reposição e balanço hídrico',items:[
+    'Seleccionar o líquido e o balanço hídrico pretendido (habitualmente 0 mL / 100%)',
+    '**PFC:** o mais semelhante ao plasma removido (proteínas e factores da coagulação). Líquido de eleição na PTT e no SHU; aconselhado na doença hepática e na CID',
+    '**Albumina 5% / solução salina:** a albumina 5% é a mais usada, mas pode afectar a pressão oncótica e os factores da coagulação. **Não usar albumina 20%**, ou diluir: 125 mL de albumina 20% + 375 mL de NaCl 0,9% = 500 mL de albumina 5%',
+    '**Personalizado:** usar quando as soluções são diluídas 1:1 com SF. A diluição altera a % de citrato assumida pela máquina (albumina 5% assume 4%; PFC assume 15%)',
+    'Para começar com albumina 5% e acabar com PFC, mudar o tipo de líquido durante o procedimento (menu do estado da troca); isto altera a taxa de infusão de AC']},
+  {lab:'6',tone:'act',title:'Alvos terapêuticos do procedimento',items:[
+    '**Volumes de plasma:** entre 0,5 e 4× a volemia. Habitualmente 1 ou vários ciclos de 1 volemia, conforme a patologia',
+    '**Reposição:** volume calculado automaticamente a partir do VST, do balanço hídrico e dos volumes de troca. Pode fixar-se o volume de reposição disponível e ajustar o alvo de plasma trocado',
+    '**Entrada** (fluxo de retirada de sangue): o valor pré-definido é em geral o que optimiza a técnica; ajustar ao acesso vascular',
+    '**Taxa de AC:** pré-definida 0,8–1,0; alterar só em situações específicas',
+    'Se o sistema recomendar priming personalizado e o operador aceitar: ver etapa 8']},
+  {lab:'7',tone:'act',title:'Priming das linhas e conexão do doente',items:[
+    'Priming das linhas e conexão do líquido de reposição. Para **unipunção / single-needle**: escolher em Executar/Opções e seguir os passos próprios',
+    'Conexão do doente: seguir as instruções do ecrã']},
+  {lab:'8',tone:'q',title:'Priming personalizado (isovolemia)',items:[
+    'Indicado quando é preciso garantir isovolemia: **baixo peso, Htc baixo ou instabilidade hemodinâmica**. A opção aparece após a programação do procedimento',
+    'Objectivo: **Htc mínimo 22%** no início do procedimento',
+    'Concentrado eritrocitário (mín. 200 mL para encher o kit). Programar: líquido **sangue**; Htc **55%**; volume **150–200 mL**; fluxo **50 mL/min**. Execução igual à da eritrocitaferese',
+    'Com priming personalizado **não há reinfusão** no fim. Pode subir o Htc final do doente 2–4%']},
+  {lab:'9',tone:'crit',title:'Durante o procedimento',items:[
+    '**Interface:** controlada pelo sistema AIM (esquema de cores no canto inferior esquerdo) ou vista pelo olho de boi da centrífuga',
+    'Com o **AIM desligado** o sistema funciona só por algoritmos: um erro de Htc, VST ou peso tem repercussão directa',
+    'Estado da troca: ver o balanço de fluidos; é possível mudar o líquido de reposição a meio',
+    'Monitorizar ECG, respiração, temperatura e **sintomas de hipocalcemia** (parestesias periorais e dos membros): considerar reduzir a taxa de AC/citrato',
+    'Em vias periféricas: garrote ou posição anti-Trendelenburg podem ajudar o engurgitamento venoso',
+    'Gestão de alarmes igual à da eritrocitaferese']},
+  {lab:'10',tone:'act',title:'Fim do procedimento',items:[
+    '**Reinfusão de sangue** ao doente (sempre, excepto se foi feito priming com concentrado eritrocitário): seguir o ecrã',
+    'Desconectar o doente e descarregar a cassete segundo o ecrã',
+    'Recomendado: **alteplase** nos lúmens do CVC durante 1 h no fim de cada procedimento']},
+  {lab:'11',tone:'crit',title:'Complicações: hipocalcemia (toxicidade por citrato)',items:[
+    'Com ou sem sintomas (parestesias periorais e das pontas dos dedos)',
+    '{{calcio_gluconato|Gluconato de cálcio}} 10% pode estar indicado perante sintomas e cálcio ionizado < 0,8–1 mmol/L: **0,5–1 mL/kg (10–30 mL)** diluído 1:10 em NaCl 0,9%, em 15–30 min']},
+  {lab:'12',tone:'crit',title:'Complicações: hipofibrinogenemia',items:[
+    'Dosear o fibrinogénio em plasmaférese de elevado volume (≥ 1–1,5×), com albumina 5% e/ou em crianças pequenas. Uma TPE de 1 volemia pode remover 40–60% do fibrinogénio circulante, sem compensação pela produção endógena',
+    'Queda progressiva e fibrinogénio pré-TPE < 2,5: ponderar **PFC como último líquido** de reposição',
+    'Fibrinogénio pré-TPE < 1,5: ponderar **concentrado de fibrinogénio 20–30 mg/kg** após a TPE (ritmo máx. 5 mL/min)',
+    'Fibrinogénio < 1,0 ou hemorragia: concentrado de fibrinogénio **antes e depois** da TPE',
+    'O PFC como líquido de reposição mitiga o risco, mas pode não chegar para compensar a remoção']}
+ ],
+ tables:[
+  {t:'Indicações (adaptado das guidelines da ASFA)',head:['Doença','Categoria ASFA','Observações'],rows:[
+    ['ADEM','II','1–1,5 VP; albumina 5%; 5 a 7 procedimentos'],
+    ['Síndrome de Guillain-Barré (AIDP)','I','1–1,5 VP; albumina 5%; 5 procedimentos'],
+    ['Falência hepática aguda','III','—'],
+    ['AHAI severa a frio / a quente','II / III','Na hemólise a frio pode ser necessário aquecer a sala/equipamento. PFC desaconselhado (fonte de complemento)'],
+    ['Síndrome antifosfolípido catastrófico','I','1–1,5 VP; PFC combinado com albumina 5%'],
+    ['Polineuropatias desmielinizantes crónicas','I / III','—'],
+    ['Linfo-histiocitose hemofagocítica','III','Remoção de tóxicos (falência hepática) e de citocinas; associar à QT HLH-2004. 1–2 VP; albumina 5% / PFC; diário conforme o objectivo'],
+    ['Síndrome de Lambert-Eaton','II','—'],
+    ['Miastenia gravis','I (agudo) / II (crónico)','Agudo: 1–1,5 VP; albumina 5%; 5 procedimentos. Crónico: semanal ou bissemanal'],
+    ['Neuromielite óptica (NMOSD)','II (agudo) / III (crónico)','Agudo: 1–1,5 VP; albumina 5%; 5 procedimentos. Crónico: individualizar (cada 2–12 semanas)'],
+    ['Encefalite anti-NMDAr','I','1–1,5 VP; albumina 5%; 5–10 procedimentos'],
+    ['PANDAS / PANS','II','1–1,5 VP; albumina 5%'],
+    ['Sépsis com FMO','III','1–1,5 VP; PFC'],
+    ['Drepanocitose (colestase intra-hepática, CVO refractária, FMO, embolia gorda)','III','1–1,5 VP; PFC'],
+    ['Lúpus grave','II','1–1,5 VP; albumina 5%'],
+    ['Microangiopatia trombótica','I (factor H) / III (complemento)','1–1,5 VP; PFC ou PFC/albumina 5%'],
+    ['SHU associado a infecção','III (STEC-SHU) / III (pSHU)','STEC-SHU: 1–1,5 VP; PFC. pSHU: 1–1,5 VP; albumina 5%'],
+    ['PTT','I','1–1,5 VP; PFC ou PFC/albumina 5%']],
+   note:'Outras indicações podem ser decididas caso a caso (neurológicas, nefrológicas, doente crítico, doença hepática). VP = volume plasmático. O título da tabela no protocolo refere ASFA 2023, mas a lista de referências cita a edição de 2019: confirmar.'},
+  {t:'Remoção esperada por volemia plasmática trocada',head:['Volemias plasmáticas trocadas','Percentagem removida'],rows:[
+    ['0,5','39%'],['1,0','63%'],['1,5','78%'],['2,0','86%'],['2,5','92%'],['3,0','95%']],
+   note:'Fonte indicada no protocolo: Buffaloe et al., Therapeutic Plasma Exchange Disease Compendium, 1983 (Dau P, ed.).'},
+  {t:'VST a introduzir manualmente (doentes < 25 kg)',head:['Peso','VST (mL/kg)'],rows:[
+    ['RN – 10 kg','85'],['10 – 20 kg','80'],['20 – 30 kg','75']]}
+ ],
+ notes:[
+  'Substância a remover por TPE: idealmente de elevado peso molecular, baixa ligação a proteínas, distribuição sobretudo intravascular, formação lenta e semivida longa. Com distribuição extravascular significativa a remoção é mais lenta e a ressíntese pode causar rebound.',
+  'Para uma redução consistente, repetir a TPE a cada 24–48 h pode ser mais eficaz do que volumes acima de 1–1,5 volemias plasmáticas numa só sessão.',
+  'Pontos a confirmar no protocolo original: (1) as unidades do fibrinogénio (< 2,5; < 1,5; < 1,0 estão escritas «mg/dL», o que não é plausível; provavelmente g/L); (2) o documento ainda não tem número definitivo (PTXXX); (3) o protocolo remete para pontos internos (5.6.2, 5.7.2, 5.9) que aqui estão resumidos nas etapas 5, 6 e 8.'
+ ]}
+);
