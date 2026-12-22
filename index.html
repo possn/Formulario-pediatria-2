@@ -587,6 +587,7 @@ html,body{font-family:var(--sans);font-feature-settings:'tnum' 1,'lnum' 1}
 @media print{
   #topbar,#tabbar,#updbar,.backbtn,.detact,.calc-wrap,.perf-wrap,#overlay,.sheet,.fab{display:none!important}
   html,body,#app,.screen{background:#fff!important;color:#000!important;height:auto!important;overflow:visible!important;position:static!important}
+  #app{display:block!important}#content{display:block!important;position:static!important;overflow:visible!important;height:auto!important}
   .screen:not(.on){display:none!important}
   #s-det{display:block!important;padding:0!important;overflow:visible!important}
   .dethd{position:static!important;background:#fff!important;border:0!important;padding:0 0 6px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -1244,18 +1245,31 @@ function emgUpdate(){
   h+='<div class="emg-tbl">'+rows+'</div>'+emgEtHtml()+'<details class="emg-notes" id="emgnotes"><summary>Notas e fontes</summary><ul>'+nt+'</ul></details>';
   out.innerHTML=h;
 }
-function printEmg(){
-  var hdr=document.getElementById('printhdr');
-  if(!hdr){hdr=document.createElement('div');hdr.id='printhdr';document.body.insertBefore(hdr,document.body.firstChild)}
+var EMG_PRINT_CSS='@page{size:A4;margin:9mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+ +'.h{border-bottom:1px solid #000;padding:0 0 3px;margin:0 0 4px;font-size:11px}.h span{color:#333;font-size:9px}'
+ +'.emg-tbl{columns:2;column-gap:0;border:1px solid #666}.emg-r{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 6px;border-top:1px solid #bbb;break-inside:avoid}'
+ +'.emg-t{flex:1;min-width:0;font-size:11px;font-weight:700;line-height:1.15}.emg-t a{color:#000;text-decoration:none}.emg-t small{display:block;font-weight:400;font-size:8.5px;color:#444}.emg-t small b{color:#000}'
+ +'.emg-d{font-size:13.5px;font-weight:700;white-space:nowrap;text-align:right}.emg-vol{font-size:10.5px;font-weight:700;text-align:right;white-space:nowrap;min-width:70px;line-height:1.15}.emg-vol small{display:block;font-weight:400;font-size:8px;color:#444}.emg-vol.none{min-width:0}'
+ +'.emg-g{background:#444;color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;break-inside:avoid;break-after:avoid;margin:0}.emg-ad{font-size:9px;border:1px solid #999;padding:2px 6px;margin:0 0 4px}'
+ +'.emg-et{margin-top:6px;border:1px solid #666;break-inside:avoid}.emg-et table{width:100%;border-collapse:collapse;font-size:9.5px}.emg-et th{background:#e6e6e6;text-align:left;padding:1px 5px;font-size:8.5px}.emg-et td{padding:1px 5px;border-top:1px solid #ccc}.emg-et tr.on td{background:#ddd;font-weight:700}.emg-ef{font-size:9px;padding:2px 6px}.emg-ef em{font-style:normal;color:#555}'
+ +'.emg-notes{margin-top:6px;font-size:8.5px}.emg-notes summary{display:none}.emg-notes ul{columns:2;margin:0;padding-left:12px}.emg-notes li{margin:1px 0;break-inside:avoid}.emg-notes em{font-style:normal;color:#555}';
+function emgPrintDoc(){
   var wt=(document.getElementById('emgw')||{}).value||'—';
   var pn=((document.getElementById('emgpn')||{}).value||'').trim(),pb=((document.getElementById('emgpb')||{}).value||'').trim(),ag=((document.getElementById('emgag')||{}).value||'').trim();
-  hdr.innerHTML='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b>'+(pn||pb?' · Doente: <b>'+E(pn||'—')+'</b> · Cama: <b>'+E(pb||'—')+'</b>':'')+(ag?' · Idade: <b>'+E(ag)+' anos</b>':'')+' · impresso em '+new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})
+  var hd='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b>'+(pn||pb?' · Doente: <b>'+E(pn||'—')+'</b> · Cama: <b>'+E(pb||'—')+'</b>':'')+(ag?' · Idade: <b>'+E(ag)+' anos</b>':'')+' · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
-  var dn=document.getElementById('emgnotes');if(dn)dn.open=true;
-  document.body.classList.add('pr-emg');
-  window.onafterprint=function(){document.body.classList.remove('pr-emg')};
-  window.print();
-  setTimeout(function(){document.body.classList.remove('pr-emg')},1500);
+  var body=(document.getElementById('emgout')||{}).innerHTML||'';
+  body=body.replace('<details','<details open');
+  return '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Emergência por peso</title><style>'+EMG_PRINT_CSS+'</style></head><body><div class="h">'+hd+'</div>'+body+'</body></html>';
+}
+function printEmg(){
+  var old=document.getElementById('emgprintfr');if(old)old.remove();
+  var fr=document.createElement('iframe');fr.id='emgprintfr';fr.setAttribute('aria-hidden','true');
+  fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  document.body.appendChild(fr);
+  var d=fr.contentWindow.document;d.open();d.write(emgPrintDoc());d.close();
+  var go=function(){try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){window.print()}setTimeout(function(){if(fr.parentNode)fr.remove()},120000)};
+  if(d.readyState==='complete')setTimeout(go,150);else fr.onload=function(){setTimeout(go,150)};
 }
 // ── VALIDAÇÃO CLÍNICA POR FICHA (quem/quando) ───────────────────────
 // Dado fixo: campo opcional d.validated={by,date:'AAAA-MM-DD'} na ficha. Marca local: localStorage 'ucip_val' (por dispositivo).
