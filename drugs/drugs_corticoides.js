@@ -1,5 +1,5 @@
 // UCIP Pediatria — Corticoides & Imunossupressores
-// 12 fármacos
+// 13 fármacos
 // Fontes: ver drugs_sources.js
 
 var DRUGS_CORTICOIDES = [
@@ -740,5 +740,86 @@ var DRUGS_CORTICOIDES = [
     "source": "Brunner HI et al. Arthritis Rheumatol 2020 (PLUTO); não consta do BNFC 2020-21",
     "review": ["O belimumab não consta do BNFC 2020-21: a dose (10 mg/kg EV às semanas 0, 2, 4 e depois cada 4 semanas) provém do ensaio PLUTO (Brunner 2020) e não foi verificada contra as fontes do utilizador."]
 
+  },
+  {
+    "id": "metilprednisolona",
+    "name": "Metilprednisolona",
+    "category": "corticoide",
+    "class": "Corticoide sistémico — potência ~5× hidrocortisona, mineralocorticóide mínimo",
+    "brands": "Solu-Medrone (succinato) pó e solvente 40, 125, 500 mg e 1 g; Medrone comprimidos; Depo-Medrone (acetato, suspensão IM/intra-articular — não EV)",
+    "indication": [
+      "Asma aguda grave (EV)",
+      "Pulsos em rejeição de transplante, nefrite lúpica, AIJ sistémica, eritema multiforme grave",
+      "Doenças inflamatórias e alérgicas graves",
+      "Edema laríngeo pós-extubação (profilaxia)",
+      "SDRA grave (baixa dose, de D3 a D7)",
+      "Lesão medular aguda (controverso)"
+    ],
+    "dose": [
+      {
+        "ind": "Asma aguda grave — EV",
+        "val": "Carga 2 mg/kg; manutenção 0,5–1 mg/kg/dose",
+        "max": "Carga máx. 60 mg",
+        "freq": "Manutenção cada 6 h",
+        "note": "Livrinho de Intensivos 2015 (carga 2 mg/kg, máx. 60 mg; manutenção 2–4 mg/kg/dia ÷ 6 h, máx. 60–80 mg/dia). Shann 17.ª ed.: 0,5–1 mg/kg 6/6 h no dia 1, 12/12 h no dia 2, depois 1 mg/kg/dia."
+      },
+      {
+        "ind": "Doenças inflamatórias e alérgicas — oral ou EV lenta/perfusão",
+        "val": "0,5–1,7 mg/kg/dia",
+        "max": "—",
+        "freq": "Em 2–4 tomas, conforme a doença e a resposta",
+        "note": "BNFC 2020-21 (p. 478)."
+      },
+      {
+        "ind": "Pulso — rejeição de transplante (EV)",
+        "val": "10–20 mg/kg/dia, ou 400–600 mg/m²/dia",
+        "max": "1 g/dose",
+        "freq": "1×/dia durante 3 dias",
+        "note": "BNFC 2020-21 (p. 478)."
+      },
+      {
+        "ind": "Pulso — eritema multiforme grave, nefrite lúpica, AIJ sistémica (EV)",
+        "val": "10–30 mg/kg",
+        "max": "1 g/dose",
+        "freq": "1×/dia ou em dias alternados, até 3 doses",
+        "note": "BNFC 2020-21 (p. 478). Shann: pulso 500 mg/m² (máx. 1 g) EV 1×/dia durante 3 dias."
+      },
+      {
+        "ind": "Edema laríngeo pós-extubação (EV)",
+        "val": "0,5 mg/kg/dose",
+        "max": "20 mg/dose",
+        "freq": "Cada 4 h, 4 doses antes da extubação",
+        "note": "Livrinho de Intensivos 2015 (alternativa à dexametasona)."
+      },
+      {
+        "ind": "SDRA grave (EV, baixa dose)",
+        "val": "2 mg/kg/dia",
+        "max": "—",
+        "freq": "Do dia 3 ao dia 7",
+        "note": "Livrinho de Intensivos 2015: «poderá eventualmente ser considerada, na ausência de pneumopatia vírica»."
+      },
+      {
+        "ind": "Lesão medular aguda — perfusão (controverso)",
+        "val": "Carga 30 mg/kg em 60 min; depois perfusão 5,4 mg/kg/h",
+        "max": "Carga 1 g",
+        "freq": "Perfusão 5,4 mg/kg/h durante 23 h (47 h se iniciada após as 3 h)",
+        "note": "Livrinho de Intensivos 2015: iniciar nas primeiras 8 h (de preferência < 3 h); evidência não suporta nem refuta — opção do serviço. Simplificação: 2 g em 50 ml de SF (40 mg/ml): 1.ª hora 0,75 ml/kg/h; seguintes 0,136 ml/kg/h."
+      }
+    ],
+    "prep": "EV: Solu-Medrone pó + solvente (125 mg/2 ml, 500 mg/7,8 ml, 1 g/15,6 ml; concentração máx. em bólus 125 mg/ml). Pode diluir-se em SF ou G5% (BNFC: também SF 0,45% ou G10%). Tempo de administração (Livrinho de Intensivos): ≤ 125 mg em 3–15 min; ≥ 2 mg/kg ou 250 mg em 15–30 min; ≥ 500 mg (≥ 15 mg/kg) em 60 min. BNFC: injecção em 30 min. Administração rápida de doses elevadas associa-se a colapso cardiovascular.",
+    "ci": [
+      "Infecção sistémica não controlada (relativa)",
+      "Solu-Medrone 40 mg: contém lactose com vestígios de proteínas do leite — não usar em alergia às proteínas do leite de vaca (MHRA/CHM 2017, BNFC)",
+      "Depo-Medrone (acetato) não administrar EV; evitar formulações com álcool benzílico em neonatos"
+    ],
+    "alert": [
+      "⚠️ Doses elevadas em bólus rápido: colapso cardiovascular — respeitar o tempo de perfusão; monitorizar ECG e TA nos pulsos",
+      "⚠️ Hiperglicemia, HTA, alterações psiquiátricas (depressão, psicose), perturbações hidroelectrolíticas; ↑ risco de infecção",
+      "⚠️ Esclerose sistémica: aumento do risco de crise renal esclerodérmica (BNFC)",
+      "Supressão do eixo suprarrenal em tratamento prolongado — desmame; cobertura em stress",
+      "Equivalência (Shann): metilprednisolona 1 mg ≈ hidrocortisona 5 mg na actividade glucocorticóide",
+      "Interacções: BNFC 2020-21, Apêndice 1 (corticosteroides)"
+    ],
+    "source": "BNFC 2020-21, Metilprednisolona (p. 478) · Livrinho de Intensivos PT 2015 · Shann Drug Doses 17.ª ed."
   }
 ];
