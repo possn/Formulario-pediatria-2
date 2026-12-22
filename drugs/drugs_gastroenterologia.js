@@ -1,5 +1,5 @@
 // UCIP Pediatria — Gastroenterologia
-// 11 fármacos
+// 12 fármacos
 // Fontes: ver drugs_sources.js
 
 var DRUGS_GASTROENTEROLOGIA = [
@@ -512,5 +512,74 @@ var DRUGS_GASTROENTEROLOGIA = [
       "Efeito 24–48h após início — não esperar resposta imediata"
     ],
     "source": "BNF for Children 2020-21, Lactulose (p. 46)"
+  },
+  {
+    "id": "esomeprazol",
+    "name": "Esomeprazol",
+    "category": "gastro",
+    "class": "Inibidor da bomba de protões (IBP) — enantiómero S do omeprazol",
+    "brands": "Nexium; cápsulas/comprimidos 20 e 40 mg; granulado 10 mg (saquetas); pó EV 40 mg",
+    "indication": [
+      "Esofagite de refluxo erosiva",
+      "Doença do refluxo gastroesofágico sem esofagite",
+      "Alternativa ao omeprazol/lansoprazol quando as formulações disponíveis não são adequadas",
+      "Profilaxia de hemorragia gástrica em grande queimado (Livrinho Intensivos 2015)"
+    ],
+    "dose": [
+      {
+        "ind": "EV — esofagite de refluxo erosiva, 1–11 anos",
+        "val": "< 20 kg: 10 mg; ≥ 20 kg: 10–20 mg",
+        "max": "20 mg/dose",
+        "freq": "1×/dia, injecção em ≥ 3 min",
+        "note": "BNFC 2020-21 (p. 61)."
+      },
+      {
+        "ind": "EV — esofagite de refluxo erosiva, 12–17 anos",
+        "val": "40 mg",
+        "max": "40 mg/dia",
+        "freq": "1×/dia, injecção em ≥ 3 min",
+        "note": "BNFC 2020-21 (p. 61). O Livrinho de Intensivos 2015 indica 20 mg/dia para ≥ 55 kg (1–17 anos: 10 mg/dia se < 55 kg) — dose mais baixa, usar a do protocolo local."
+      },
+      {
+        "ind": "EV — Livrinho de Intensivos 2015",
+        "val": "< 1 ano: 0,5 mg/kg/dia; 1–17 anos: 10 mg/dia se < 55 kg, 20 mg/dia se ≥ 55 kg",
+        "max": "20 mg/dia (criança)",
+        "freq": "1×/dia",
+        "note": "Livrinho Intensivos PT 2015. Shann 17.ª ed.: 0,4–0,8 mg/kg/dia (adulto 20–40 mg), oral ou EV."
+      },
+      {
+        "ind": "Oral — esofagite de refluxo erosiva, 1–11 anos",
+        "val": "10–19 kg: 10 mg; ≥ 20 kg: 10–20 mg",
+        "max": "20 mg/dose",
+        "freq": "1×/dia durante 8 semanas",
+        "note": "BNFC 2020-21 (p. 61)."
+      },
+      {
+        "ind": "Oral — esofagite de refluxo erosiva, 12–17 anos",
+        "val": "Inicial 40 mg 1×/dia durante 4 semanas; mais 4 semanas se não cicatrizado; manutenção 20 mg/dia",
+        "max": "40 mg/dia",
+        "freq": "1×/dia",
+        "note": "BNFC 2020-21 (p. 61)."
+      },
+      {
+        "ind": "Oral — DRGE sem esofagite",
+        "val": "1–11 anos (≥ 10 kg): 10 mg 1×/dia até 8 semanas; 12–17 anos: 20 mg 1×/dia até 4 semanas",
+        "max": "20 mg/dia",
+        "freq": "1×/dia",
+        "note": "BNFC 2020-21 (p. 61)."
+      }
+    ],
+    "prep": "EV: pó 40 mg reconstituído com 5 ml de G5% ou SF (= 8 mg/ml). Na criança, diluir em G5% ou SF até 50 ml (0,4–0,8 mg/ml) e administrar em 10–30 min; injecção directa lenta (≥ 3 min) segundo o BNFC. Oral: engolir inteiro ou dispersar em água e beber em 30 min; granulado: dispersar em ~15 ml de água (BNFC; sonda gástrica — ver folheto).",
+    "ci": [
+      "Hipersensibilidade a IBPs"
+    ],
+    "alert": [
+      "⚠️ Pode reduzir o Mg²⁺ sérico (Shann) — considerar doseamento antes e durante terapêutica prolongada, sobretudo com digoxina ou diuréticos (BNFC, IBP)",
+      "Insuficiência renal: sem necessidade de ajuste posológico (Tabela de ajuste na IR)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (IBP); metabolizado pelo CYP2C19 (Shann)",
+      "IBP: risco de infecções GI (incl. Clostridioides difficile), lúpus cutâneo subagudo raro (MHRA 2015) e osteoporose em uso prolongado — usar a menor dose pelo menor tempo (BNFC)",
+      "Compatibilidade IV não verificada nesta app — não misturar com outros fármacos na mesma linha sem confirmar"
+    ],
+    "source": "BNFC 2020-21, Esomeprazol (p. 61-62) · Livrinho de Intensivos PT 2015 · Shann Drug Doses 17.ª ed. · Tabela de ajuste posológico na IR (HFF)"
   }
 ];
