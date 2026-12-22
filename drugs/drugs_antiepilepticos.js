@@ -511,23 +511,23 @@ var DRUGS_ANTIEPILEPTICOS = [
     "class": "Antiepiléptico — bloqueador canais Na+ (análogo da carbamazepina)",
     "brands": "Trileptal comp. 150/300/600 mg; susp. 60 mg/ml",
     "indication": [
-      "Epilepsia focal — 1ª ou 2ª linha (≥ 1 mês)",
+      "Epilepsia focal, em monoterapia ou adjuvante (6–17 anos, BNFC)",
       "Epilepsia focal com generalização secundária"
     ],
     "dose": [
       {
-        "ind": "Dose inicial oral",
-        "val": "8–10 mg/kg/dia",
-        "max": "600 mg/dia inicial",
+        "ind": "Monoterapia ou adjuvante — dose inicial oral, 6–17 anos",
+        "val": "4–5 mg/kg 2×/dia (8–10 mg/kg/dia)",
+        "max": "300 mg/dose (600 mg/dia inicial)",
         "freq": "2 doses/dia",
-        "note": "Aumentar 10 mg/kg/semana"
+        "note": "BNFC 2020-21 (p. 218). Aumentar em passos até 5 mg/kg 2×/dia (10 mg/kg/dia), com intervalos semanais, conforme a resposta. Idade < 6 anos: sem dose no BNFC."
       },
       {
-        "ind": "Dose alvo",
-        "val": "30–46 mg/kg/dia",
-        "max": "2400 mg/dia",
+        "ind": "Dose de manutenção e máximo — 6–17 anos",
+        "val": "Adjuvante: manutenção 15 mg/kg 2×/dia; máximo 46 mg/kg/dia (monoterapia e adjuvante)",
+        "max": "46 mg/kg/dia",
         "freq": "2 doses/dia",
-        "note": "Nível terapêutico (10-OH-CBZ): 3–35 mcg/ml"
+        "note": "BNFC 2020-21 (p. 218). Em terapêutica adjuvante pode ser preciso reduzir os outros antiepilépticos com doses altas de oxcarbazepina. O limite de 2400 mg/dia e o nível terapêutico de 10-OH-CBZ (3–35 mcg/ml) da versão anterior não constam do BNFC."
       }
     ],
     "prep": "Oral: suspensão 300 mg/5 ml (60 mg/ml) — agitar bem antes de usar (30 seg); medir com seringa oral graduada. Comprimidos 150/300/600 mg. Pode misturar suspensão em água. Tomar com ou sem alimentos.",
@@ -540,7 +540,8 @@ var DRUGS_ANTIEPILEPTICOS = [
       "Menos interacções que carbamazepina (indutor enzimático mais fraco)",
       "Boa tolerabilidade cognitiva"
     ],
-    "source": "BNF for Children 2020-21, Oxcarbazepine (p. 218)"
+    "source": "BNFC 2020-21, Oxcarbazepina (p. 218)",
+    "review": ["Revisto contra o BNFC em 22/12/2026: doses e idade (6–17 anos) alinhadas. Alertas sobre hiponatremia, reacção cruzada com carbamazepina e HLA-B*1502 mantidos da versão anterior; o BNFC indica evitar em porfiria aguda, doenças da condução cardíaca, insuficiência cardíaca e hiponatremia."]
   },
   {
     "id": "stiripentol",

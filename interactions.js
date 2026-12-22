@@ -81,3 +81,31 @@ function interLine(d,m){
   var L=interLines(d);for(var i=0;i<L.length;i++){if(String(L[i]).indexOf(m)>=0)return String(L[i]);}
   return null;
 }
+
+// ── Risco aditivo por classe ──────────────────────────────────────────────
+// Não há listas manuais: um fármaco pertence a uma classe se um alerta ou contra-indicação da PRÓPRIA ficha
+// descreve esse risco (expressão regular «re»). Quando 2 ou mais fármacos seleccionados partilham a classe,
+// o verificador mostra o aviso com a linha de cada ficha. A ausência de aviso NÃO exclui o risco.
+// Nota: em português «QT» também significa quimioterapia; por isso a expressão exige «prolongamento … QT», «QTc» ou «torsade».
+var INTER_CLASSES=[
+{id:'qt',t:'Prolongamento do intervalo QT / torsade de pointes',re:'prolongamento (?:do )?(?:intervalo )?QT|QTc|torsade',ref:'confirmar no BNFC 2020-21, Apêndice 1, entrada de cada fármaco'},
+{id:'nefro',t:'Nefrotoxicidade',re:'nefrotox',skip:['mesna_protetor','acido_folico_onco'],ref:'confirmar no BNFC 2020-21, Apêndice 1, entrada de cada fármaco'},
+{id:'oto',t:'Ototoxicidade',re:'ototox',ref:'confirmar no BNFC 2020-21, Apêndice 1, entrada de cada fármaco'},
+{id:'resp',t:'Depressão respiratória / apneia',re:'depress[ãa]o respirat|apneia|hipoventila',skip:['naloxona','flumazenil','surfactante_lisa'],ref:'confirmar no BNFC 2020-21, Apêndice 1, entrada de cada fármaco'},
+{id:'sero',t:'Síndrome serotoninérgica',re:'serotonin',ref:'confirmar no BNFC 2020-21, Apêndice 1, entrada de cada fármaco'}
+];
+function interClassHits(ids){
+  var out=[];
+  INTER_CLASSES.forEach(function(c){
+    var re=new RegExp(c.re,'i'),mem=[];
+    ids.forEach(function(id){
+      if((c.skip||[]).indexOf(id)>=0)return;
+      var d=DRUGS.find(function(x){return x.id===id});if(!d)return;
+      var L=[].concat(d.alert||[],d.ci||[]),ln=null;
+      for(var i=0;i<L.length;i++){if(re.test(String(L[i]).normalize('NFC'))){ln=String(L[i]);break}}
+      if(ln)mem.push({id:id,name:d.name,ln:ln});
+    });
+    if(mem.length>=2)out.push({c:c,mem:mem});
+  });
+  return out;
+}

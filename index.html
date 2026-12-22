@@ -997,7 +997,7 @@ window.addEventListener('load', function() {
 });
 
 // Versão da app (nome da cache do service worker) e aviso de nova versão
-var APP_VER='v106'; // tem de coincidir com CACHE em sw.js (validado em tools/validate.js)
+var APP_VER='v107'; // tem de coincidir com CACHE em sw.js (validado em tools/validate.js)
 function initSW(){
   if(!('serviceWorker' in navigator)) return;
   var hadCtl=!!navigator.serviceWorker.controller;
@@ -1418,7 +1418,7 @@ function favChips(ids){
 }
 function revState(d){
   if(d.review&&d.review.length) return {k:'pend',cls:'st-rv-p',t:'Com notas de revisão'};
-  if(/BNFC 2020/i.test(d.source||'')) return {k:'ok',cls:'st-rv-ok',t:'Revista · BNFC 2020-21'};
+  if(/BNFC 2020|BNF for Children 2020/i.test(d.source||'')) return {k:'ok',cls:'st-rv-ok',t:'Revista · BNFC 2020-21'};
   return {k:'nobnfc',cls:'st-rv-n',t:'Sem revisão BNFC 2020-21'};
 }
 function showDet(idx){
@@ -1741,7 +1741,17 @@ function interSection(){
     var ln=interLine(d,it.m);if(!ln)return;
     hits.push({a:it.a,others:others,ln:ln,name:d.name});
   });
-  var h='<div class="inthd">Interacções referidas nas fichas</div>';
+  var h='';
+  var ch=(typeof interClassHits==='function')?interClassHits(ids):[];
+  if(ch.length){
+    h+='<div class="inthd">Risco aditivo por classe</div>';
+    ch.forEach(function(x){
+      h+='<div class="cres crwn"><div class="crh"><span class="cric">!</span><span class="crpr">'+E(x.c.t)+': '+E(x.mem.map(function(m){return m.name}).join(' + '))+'</span></div>'
+        +x.mem.map(function(m){return '<div class="crnt"><b>'+E(m.name)+':</b> '+E(stripEmo(m.ln))+'</div>'}).join('')
+        +'<div class="crsr">Fonte: alertas das fichas · '+E(x.c.ref)+'</div></div>';
+    });
+  }
+  h+='<div class="inthd">Interacções referidas nas fichas</div>';
   if(!hits.length)return h+'<div class="intnone">Nenhuma interacção citada nas fichas para esta combinação. Isto não exclui interacções — confirmar no BNFC (Apêndice 1) e com a farmácia.</div>';
   hits.forEach(function(x){
     h+='<div class="cres crwn"><div class="crh"><span class="cric">!</span><span class="crpr">'+E(nm[x.a])+' ↔ '+E(x.others.map(function(o){return nm[o]}).join(', '))+'</span></div>'
