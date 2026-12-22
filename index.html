@@ -1258,7 +1258,7 @@ function emgPrintDoc(){
   var wt=(document.getElementById('emgw')||{}).value||'—';
   var pn=((document.getElementById('emgpn')||{}).value||'').trim(),pb=((document.getElementById('emgpb')||{}).value||'').trim(),ag=((document.getElementById('emgag')||{}).value||'').trim();
   var big=(pn||pb||ag)?'<div class="pt"><span>DOENTE <b>'+E(pn||'—')+'</b></span><span>CAMA <b>'+E(pb||'—')+'</b></span>'+(ag?'<span>IDADE <b>'+E(ag)+' anos</b></span>':'')+'<span>PESO <b>'+E(wt)+' kg</b></span></div>':'';
-  var hd='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b> · v103 · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
+  var hd='<b>UCIP Pediatria — Emergência por peso ('+E(wt)+' kg)</b> · v104 · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
   var body=(document.getElementById('emgout')||{}).innerHTML||'';
   body=body.replace('<details','<details open');

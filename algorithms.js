@@ -120,12 +120,12 @@ var ALGS=[
   t2:{k:'q',t:'Instável: qual o ritmo no monitor?',opts:[
     {l:'QRS estreito, regular (provável TSV), com acesso IV/IO já disponível',to:'t3'},
     {l:'QRS largo, ou sem acesso, ou ritmo não esclarecido',to:'t4'}]},
-  t3:{k:'crit',t:'Instável, provável TSV',dose:[{k:'adenosina1',lab:'Adenosina'},{k:'cardiov',pk:[0.5,1],lab:'Cardioversão — energia inicial'}],items:[
+  t3:{k:'crit',t:'Instável, provável TSV',dose:[{k:'adenosina1',lab:'Adenosina'},{k:'cardiov',pk:[0.5,0.5],lab:'Cardioversão — energia inicial'}],items:[
     '{{adenosina|Adenosina}} em bólus rápido seguido de flush, **ou** cardioversão sincronizada',
     'Não atrasar a cardioversão se a adenosina não estiver imediatamente disponível'],next:'t4'},
-  t4:{k:'crit',end:true,t:'Cardioversão sincronizada',dose:[{k:'cardiov',pk:[0.5,1],lab:'Energia inicial'},{k:'cardiov',pk:[2,2],lab:'Se ineficaz'}],items:[
+  t4:{k:'crit',end:true,t:'Cardioversão sincronizada',dose:[{k:'cardiov',pk:[0.5,0.5],lab:'Energia inicial'},{k:'cardiov',pk:[2,2],lab:'Se ineficaz'}],items:[
     'Sedar se possível, **sem atrasar** a cardioversão',
-    'Começar com 0,5–1 J/kg; se ineficaz, 2 J/kg',
+    'Começar com 0,5 J/kg (AHA: 0,5–1 J/kg); se ineficaz, 2 J/kg',
     'Se refractária: rever a causa, considerar subir a energia e associar antiarrítmico; **consultar especialista**']},
   t5:{k:'q',t:'Estável: duração do QRS',opts:[
     {l:'Estreito (≤ 0,09 s)',to:'t6'},{l:'Largo (> 0,09 s)',to:'t9'}]},

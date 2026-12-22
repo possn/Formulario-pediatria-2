@@ -155,7 +155,7 @@ var DRUGS_SEDACAO = [
       "Depressão respiratória não monitorizada"
     ],
     "alert": [
-      "⚠️ Depressão respiratória — antídoto: naloxona 0,01 mg/kg EV",
+      "⚠️ Depressão respiratória — antídoto: naloxona (dose depende da indicação: ver ficha)",
       "⚠️ Síndrome abstinência após uso prolongado — desmame 10–20%/dia",
       "⚠️ Libertação histamina — hipotensão, broncoespasmo (menos fentanil)",
       "Obstipação — administrar laxante profilático em uso > 3 dias",
@@ -218,7 +218,7 @@ var DRUGS_SEDACAO = [
       "Depressão respiratória não monitorizada"
     ],
     "alert": [
-      "⚠️ Rigidez torácica ('wooden chest') com bólus rápidos e doses altas — tratar com naloxona ou BNMND",
+      "⚠️ Rigidez torácica ('wooden chest') com bólus rápidos e doses altas — tratar com naloxona (ver ficha) ou BNMND",
       "⚠️ Síndrome abstinência após uso prolongado",
       "Vantagens vs morfina: sem histamina, maior estabilidade hemodinâmica",
       "100× mais potente que morfina",
