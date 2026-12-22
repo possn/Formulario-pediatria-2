@@ -41,7 +41,7 @@ var SEARCH_SYN = {
   vitamina_k:['fitomenadiona','phytomenadione','vitamin k','konakion'], levotiroxina:['levothyroxine','eutirox'], magnesio:['magnesium','sulfato de magnesio','mgso4'],
   potassio:['potassium','kcl','cloreto de potassio'], albumina:['albumin'], manitol:['mannitol'], cafeina_citrato:['caffeine citrate','cafeina'],
   acetilcisteina:['acetylcysteine','nac','fluimucil'], propranolol:['inderal'], carvedilol:['coreg'], diltiazem:['cardizem'], sotalol:['betapace'],
-  surfactante:['curosurf','poractant','surfactant'], surfactante_ards:['surfactant'], hidroxizina:['hydroxyzine','atarax'], difenidramina:['diphenhydramine','benadryl'],
+  surfactante_lisa:['lisa','insure','minimamente invasivo'], surfactante:['curosurf','poractant','surfactant'], surfactante_ards:['surfactant'], hidroxizina:['hydroxyzine','atarax'], difenidramina:['diphenhydramine','benadryl'],
   cetirizina:['cetirizine'], loratadina:['loratadine'], clobazam:['frisium'], diazepam:['valium','diazepam retal'], lorazepam:['ativan','lorazepam sl'],
   midazolam_in:['midazolam intranasal','midazolam bucal'], remifentanil:['ultiva','remifentanilo'], tramadol:['tramal'], pregabalina:['pregabalin','lyrica'], gabapentina:['gabapentin','neurontin'],
   clonidina:['clonidine','catapresan'], hidrato_cloral:['chloral hydrate','cloral'], heliox:['helio e oxigenio'], mesalazina:['mesalamine','asacol'],

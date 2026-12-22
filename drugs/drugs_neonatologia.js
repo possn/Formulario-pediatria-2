@@ -21,7 +21,7 @@ var DRUGS_NEONATOLOGIA = [
         "val": "200 mg/kg IT",
         "max": "—",
         "freq": "dose única; 2ª dose 100 mg/kg após 12h se necessário",
-        "note": "Dose 200 mg/kg superior a 100 mg/kg (Cochrane 2019)"
+        "note": "Dose 200 mg/kg superior a 100 mg/kg (Cochrane 2019). Shann Drug Doses 17.ª ed. (poractant alfa, 80 mg/ml): intratraqueal 1,25–2,5 ml/kg (= 100–200 mg/kg) de início; depois até 2 doses adicionais de 1,25 ml/kg (100 mg/kg) cada 12 h se necessário."
       },
       {
         "ind": "Profilaxia (sala partos < 28 sem)",
@@ -40,9 +40,11 @@ var DRUGS_NEONATOLOGIA = [
       "⚠️ Reduzir FiO2 e pressões ventilatórias rapidamente após administração (risco pneumotórax e hiperoxia)",
       "⚠️ Hemorragia pulmonar (raro — mais em RNMBP < 26 semanas)",
       "Conservar a 2–8°C. Não recongelar.",
-      "Monitorização SpO2 contínua durante administração"
+      "Monitorização SpO2 contínua durante administração",
+      "Técnicas de administração minimamente invasiva (LISA / INSURE): ver a ficha «Surfactante — técnica LISA / INSURE»"
     ],
-    "source": "Sweet DG et al. European Consensus Guidelines Neonatology 2023; Cochrane Reviews 2019"
+    "source": "Sweet DG et al. European Consensus Guidelines Neonatology 2023; Cochrane Reviews 2019; Shann Drug Doses 17.ª ed.",
+    "review": ["Fonte principal (consenso europeu 2023, Cochrane 2019) não está entre as tuas fontes em PDF; só a nota de Shann foi conferida. Rever contra o protocolo da neonatologia do HFF."]
   },
   {
     "id": "cafeina_citrato",
@@ -256,8 +258,8 @@ var DRUGS_NEONATOLOGIA = [
 
   },
   {
-    "id": "inositol_neo",
-    "name": "Surfactante + Técnica LISA/INSURE",
+    "id": "surfactante_lisa",
+    "name": "Surfactante — técnica LISA / INSURE",
     "category": "neonatologia",
     "src": "added",
     "class": "Protocolo clínico — administração de surfactante minimamente invasiva",
@@ -293,7 +295,8 @@ var DRUGS_NEONATOLOGIA = [
       "⚠️ Reduzir FiO2 rapidamente após administração (risco hiperoxia)",
       "⚠️ LISA requer operador experiente — curva aprendizagem",
       "Evidência (ESNEC, NINSAPP, AMV trials): LISA reduz intubação e BDP vs INSURE",
-      "Conservar Curosurf a 2–8°C. Não recongelar."
+      "Conservar Curosurf a 2–8°C. Não recongelar.",
+      "Doses e indicações do surfactante: ver a ficha «Surfactante Exógeno (Poractant alfa)»"
     ],
     "source": "Sweet DG et al. European Consensus Guidelines Neonatology 2023; Göpel W. Lancet 2011 (NINSAPP); Kanmaz HG. Pediatrics 2013"
   },

@@ -727,9 +727,20 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
 .alg-lab{overflow-wrap:anywhere;hyphens:auto}
 .logo{padding:0;overflow:hidden;border:1px solid rgba(232,214,172,.55);box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .logo img{display:block;width:100%;height:100%;transform:scale(1.32)}
-.renal .rnadj{font-weight:600;font-size:15px;line-height:1.4}.renal .rnmeta{font-size:13px;color:#6b6b63;margin-top:6px}.renal .rnwarn{font-size:12px;color:#8a5a2b;margin-top:8px}.renal .rnsrc{font-size:11px;color:#8a8a80;margin-top:6px}
+.renal .rnadj{font-size:15px}.renal .rnmeta{font-size:13px;color:#6b6b63;margin-top:6px}.renal .rnwarn{font-size:12px;color:#8a5a2b;margin-top:8px}.renal .rnsrc{font-size:11px;color:#8a8a80;margin-top:6px}
 @media print{.renal{break-inside:avoid}}
 .inthd{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b6b63;margin:18px 0 8px}.intnone{font-size:12.5px;color:#6b6b63;margin:8px 0 4px;line-height:1.4}
+.chk-wrap{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.15)}
+.chk-row{display:flex;gap:6px;flex-wrap:wrap}.chk-row .calc-inp{flex:1 1 110px;min-width:0}
+.chk-sel{border:1px solid #cfd6d4;border-radius:10px;background:#fff;padding:0 8px;font-size:14px;color:#0f3d52;min-height:40px}
+.chk-perkg{font-size:13.5px;margin:10px 0 6px;color:#0f3d52}.chk-note{font-size:12px;color:#6b6b63;margin-top:8px;line-height:1.4}
+.rnc{padding:7px 10px;margin:4px 0;border-radius:10px;background:#f6f5ef;font-weight:600;font-size:14.5px;line-height:1.4;border:1px solid transparent}
+.rnc.on{background:#fff3d6;border-color:#e1c27a;box-shadow:inset 3px 0 0 #c58a1a}.rnc.off{opacity:.45}
+.rntfg{margin-top:12px;padding-top:10px;border-top:1px dashed #d8d8d0}.rnlbl{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7a80;margin-bottom:6px}
+.rnrow{display:flex;gap:6px;flex-wrap:wrap}.rnrow .calc-inp{flex:1 1 110px;min-width:0}.rnrow .chk-sel{flex:1 1 100%}
+.rnres{font-size:15px;margin:10px 0 2px;color:#0f3d52}
+.rntfg .calc-inp{background:#fff;color:#0f3d52;border:1px solid #cfd6d4;border-radius:12px;font-size:16px;font-weight:600}.rntfg .calc-inp::placeholder{color:#8a96a3;font-weight:400;font-size:14px}
+.chk-wrap{border-top:1px solid rgba(255,255,255,.14)}.chk-perkg{color:#e9eef0}.chk-perkg b{color:#e8d6ac}.chk-note{color:#9fb4ba}.chk-wrap .calc-lbl{padding-left:0;padding-right:0}.chk-row .chk-sel{flex:1 1 40%}
 </style>
 </head>
 <body>
@@ -951,6 +962,7 @@ function goTab(t){
   prevTab=curTab; curTab=t;
   document.querySelectorAll('.tab').forEach(function(el){el.classList.remove('on')});
   var el=document.getElementById('t-'+t); if(el) el.classList.add('on');
+  if(t==='src'&&typeof buildSrc==='function')buildSrc();
   show(t);
 }
 
@@ -1090,6 +1102,125 @@ function calcUpdate(){
       +'</div>';
   });
   out.innerHTML=h||'<p class="calc-empty">Nenhuma dose em mg/kg encontrada</p>';
+  chkUpdate();
+}
+// ── VALIDAÇÃO CLÍNICA POR FICHA (quem/quando) ───────────────────────
+// Dado fixo: campo opcional d.validated={by,date:'AAAA-MM-DD'} na ficha. Marca local: localStorage 'ucip_val' (por dispositivo).
+function fmtDate(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(iso||'')}
+function valLocal(){try{return JSON.parse(localStorage.getItem('ucip_val')||'{}')||{}}catch(e){return {}}}
+function valOf(d){
+  var v=d.validated,loc=false;
+  if(!v){var l=valLocal()[d.id];if(l){v=l;loc=true}}
+  if(!v||!v.by||!v.date)return null;
+  var age=(Date.now()-new Date(v.date).getTime())/86400000;
+  return {by:v.by,date:v.date,local:loc,stale:age>365};
+}
+function toggleVal(id){
+  var d=DRUGS.find(function(x){return x.id===id});if(!d)return;
+  var all=valLocal(),cur=valOf(d);
+  if(cur&&cur.local){
+    if(!confirm('Remover a validação de «'+d.name+'» neste dispositivo?'))return;
+    delete all[id];
+  }else{
+    var by='';try{by=localStorage.getItem('ucip_valby')||''}catch(e){}
+    by=prompt('Validação clínica de «'+d.name+'». Nome de quem valida:',by);
+    if(!by||!by.trim())return;
+    by=by.trim();try{localStorage.setItem('ucip_valby',by)}catch(e){}
+    all[id]={by:by,date:new Date().toISOString().slice(0,10)};
+  }
+  try{localStorage.setItem('ucip_val',JSON.stringify(all))}catch(e){}
+  showDet(DRUGS.indexOf(d));
+}
+function valExport(){
+  var o=valLocal(),t=JSON.stringify(o,null,1);
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){alert('Validações copiadas ('+Object.keys(o).length+'). Cole-as numa mensagem para serem incorporadas nos dados da app.')},function(){prompt('Copie:',t)});
+  else prompt('Copie:',t);
+}
+// ── REGISTO LOCAL DE PESQUISAS SEM RESULTADO ───────────────────────
+function logMiss(q){
+  var m={};try{m=JSON.parse(localStorage.getItem('ucip_miss')||'{}')||{}}catch(e){}
+  var e=m[q]||{n:0};e.n++;e.d=new Date().toISOString().slice(0,10);m[q]=e;
+  var ks=Object.keys(m);if(ks.length>60){ks.sort(function(a,b){return m[a].d<m[b].d?-1:1});delete m[ks[0]]}
+  try{localStorage.setItem('ucip_miss',JSON.stringify(m))}catch(e2){}
+}
+function missList(){var m={};try{m=JSON.parse(localStorage.getItem('ucip_miss')||'{}')||{}}catch(e){}
+  return Object.keys(m).map(function(k){return {q:k,n:m[k].n,d:m[k].d}}).sort(function(a,b){return b.n-a.n||(a.d<b.d?1:-1)})}
+function missExport(){var t=missList().map(function(x){return x.q+' ('+x.n+')'}).join('\n');
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){alert('Lista copiada.')},function(){prompt('Copie:',t)});else prompt('Copie:',t)}
+function missClear(){if(confirm('Apagar o registo de pesquisas sem resultado?')){try{localStorage.removeItem('ucip_miss')}catch(e){}buildSrc()}}
+// ── TFG (Schwartz) → destaca a linha aplicável do cartão renal ──────
+// Fórmula e valores de K: Livrinho de Intensivos PT 2015 (TFG = K × estatura(cm) / creatinina(mg/dl), ml/min/1,73 m²)
+function renalClauses(a){
+  return String(a).split(/;\s*/).map(function(t){
+    var m=t.match(/TFG\s*([<>]=?)?\s*(\d+)(?:\s*[–\-]\s*(\d+))?/);
+    if(!m)return {t:t,lo:null,hi:null};
+    var x=+m[2],y=m[3]?+m[3]:null;
+    if(y!==null)return {t:t,lo:Math.min(x,y),hi:Math.max(x,y)};
+    if(m[1]&&m[1].charAt(0)==='<')return {t:t,lo:0,hi:x-0.0001};
+    if(m[1]&&m[1].charAt(0)==='>')return {t:t,lo:x+0.0001,hi:9999};
+    return {t:t,lo:null,hi:null};
+  });
+}
+function rnCalcHtml(){
+  return '<div class="rntfg"><div class="rnlbl">Calcular TFG (Schwartz)</div><div class="rnrow">'
+   +'<input class="calc-inp" id="rnh" type="number" inputmode="decimal" placeholder="Altura (cm)" oninput="rnUpdate()">'
+   +'<input class="calc-inp" id="rnc" type="number" inputmode="decimal" step="any" placeholder="Creatinina (mg/dl)" oninput="rnUpdate()">'
+   +'<select class="chk-sel" id="rnk" onchange="rnUpdate()"><option value="0.45">RN termo / lactente &lt; 2 anos (K 0,45)</option><option value="0.33">Pré-termo (K 0,33)</option><option value="0.55">2–12 anos (K 0,55)</option><option value="0.55">13–21 anos fem. (K 0,55)</option><option value="0.70">13–21 anos masc. (K 0,70)</option></select></div>'
+   +'<div id="rnout"></div></div>';
+}
+function rnUpdate(){
+  var h=parseFloat((document.getElementById('rnh').value||'').replace(',','.')),c=parseFloat((document.getElementById('rnc').value||'').replace(',','.'));
+  var k=parseFloat(document.getElementById('rnk').value),out=document.getElementById('rnout');
+  var cl=document.querySelectorAll('#s-det .rnc');
+  for(var i=0;i<cl.length;i++)cl[i].classList.remove('on','off');
+  if(!h||!c||h<=0||c<=0){out.innerHTML='';return}
+  var tfg=k*h/c;
+  out.innerHTML='<div class="rnres">TFG estimada: <b>'+Math.round(tfg*10)/10+' ml/min/1,73 m²</b></div>'
+    +'<div class="rnmeta">Livrinho de Intensivos 2015: normal após os 2 anos ≥ 90 ml/min/1,73 m². Estimativa válida com creatinina estável; em lesão renal aguda em evolução pode sobrestimar a função.</div>';
+  var any=false;
+  for(var j=0;j<cl.length;j++){var lo=cl[j].getAttribute('data-lo'),hi=cl[j].getAttribute('data-hi');
+    if(lo===''||hi===''){continue}
+    if(tfg>=+lo&&tfg<=+hi){cl[j].classList.add('on');any=true}else cl[j].classList.add('off');}
+  if(!any)out.innerHTML+='<div class="rnmeta">Acima dos limiares listados: aplica-se a dose habitual (ou a linha sem limiar de TFG).</div>';
+}
+// ── VERIFICADOR DE DOSE PRESCRITA ─────────────────────────────────
+var CHK_F={'μg':1,'mg':1000,'g':1000000};
+function chkIsDaily(t){return /\/\s*(dia|24\s*h|day)\b/i.test(t||'')}
+function chkUnits(d){var u=[];(d.dose||[]).forEach(function(dv){var p=parseDose(dv.val);if(p&&!p.permin&&u.indexOf(p.unit)<0)u.push(p.unit)});return u}
+function chkConv(v,from,to){if(from===to)return v;if(CHK_F[from]&&CHK_F[to])return v*CHK_F[from]/CHK_F[to];return null}
+function chkUpdate(){
+  var out=document.getElementById('chkout'),wi=document.getElementById('calcwt');
+  if(!out||!_calcDrug)return;
+  var x=parseFloat((document.getElementById('chkv').value||'').replace(',','.'));
+  var wt=parseFloat((wi&&wi.value||'').replace(',','.'));
+  if(!x||x<=0){out.innerHTML='';return}
+  if(!wt||wt<=0||wt>150){out.innerHTML='<p class="calc-empty">Insira primeiro o peso (acima)</p>';return}
+  var unit=document.getElementById('chku').value,mode=document.getElementById('chkp').value;
+  var rows=[];
+  (_calcDrug.dose||[]).forEach(function(dv){
+    var p=parseDose(dv.val);if(!p||p.permin)return;
+    if((mode==='dia')!==chkIsDaily(dv.val))return;
+    var f=chkConv(1,p.unit,unit);if(f===null)return;
+    var mn=p.min*wt*f,mx=p.max*wt*f,cap=null;
+    var parts=String(dv.max||'').split(/[;|]/),mo=null;
+    for(var k=0;k<parts.length&&!mo;k++){if(chkIsDaily(parts[k])===(mode==='dia'))mo=parseMax(parts[k]);}
+    if(mo){var c=mo.perkg?mo.val*wt:mo.val,cf=chkConv(c,mo.unit,unit);if(cf!==null)cap=cf;}
+    var st,cls;
+    if(cap!==null&&x>cap*1.0001){st='ACIMA DO MÁXIMO da ficha ('+fmtN(cap,unit)+')';cls='crno'}
+    else if(x>mx*1.0001){st='Acima do intervalo (+'+Math.round((x/mx-1)*100)+'% sobre o limite superior)';cls='crno'}
+    else if(x<mn*0.9999){st='Abaixo do intervalo (−'+Math.round((1-x/mn)*100)+'% sob o limite inferior)';cls='crwn'}
+    else{st='Dentro do intervalo';cls='crok'}
+    rows.push({ind:dv.ind,rng:Math.abs(mx-mn)<1e-9?fmtN(mn,unit):fmtN(mn,unit)+' – '+fmtN(mx,unit),st:st,cls:cls,freq:dv.freq});
+  });
+  if(!rows.length){out.innerHTML='<p class="calc-empty">A ficha não tem doses em mg/kg '+(mode==='dia'?'diárias':'por administração')+' nesta unidade para comparar.</p>';return}
+  var ok=rows.some(function(r){return r.cls==='crok'});
+  var h='<div class="chk-perkg">'+fmtN(x,unit)+' ÷ '+wt+' kg = <b>'+fmtN(x/wt,unit+'/kg')+'</b></div>';
+  rows.forEach(function(r){
+    h+='<div class="cres '+r.cls+'"><div class="crh"><span class="cric">'+(r.cls==='crok'?'✓':r.cls==='crno'?'✕':'!')+'</span><span class="crpr">'+E(r.st)+'</span></div>'
+     +'<div class="crnt">'+E(r.ind)+' — intervalo para '+wt+' kg: '+E(r.rng)+(r.freq?' · '+E(r.freq):'')+'</div></div>';
+  });
+  h+='<div class="chk-note">'+(ok?'Compatível com pelo menos uma indicação da ficha. ':'')+'Compara apenas com os intervalos desta ficha; não valida a indicação, a via, o intervalo entre doses nem a função renal/hepática.</div>';
+  out.innerHTML=h;
 }
 // ─── FAVORITOS / RECENTES (localStorage, por dispositivo) ───
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'[]')||[]}catch(e){return []}}
@@ -1128,6 +1259,8 @@ function showDet(idx){
   pushRecent(d.id);
   var rvs=revState(d);
   st+=' <span class="stag '+rvs.cls+'">'+rvs.t+'</span>';
+  var vv=valOf(d);
+  if(vv)st+=' <span class="stag '+(vv.stale?'st-rv-p':'st-rv-ok')+'">'+(vv.stale?'Validação com mais de 12 meses · ':'Validada · ')+E(vv.by)+' · '+E(fmtDate(vv.date))+(vv.local?' (neste dispositivo)':'')+'</span>';
   var hasPkg=d.dose&&d.dose.some(function(dv){return parseDose(dv.val);});
   var calcW='';
   if(hasPkg){
@@ -1135,6 +1268,11 @@ function showDet(idx){
       +'<div class="calc-lbl">Calculadora de dose por peso</div>'
       +'<div class="calc-row"><input class="calc-inp" id="calcwt" type="number" inputmode="decimal" placeholder="Peso (kg)" min="0.3" max="150" step="0.1" oninput="calcUpdate()" onchange="calcUpdate()"><span class="calc-unit">kg</span></div>'
       +'<div id="calcout"><p class="calc-empty">Insira o peso para calcular</p></div>'
+      +'<div class="chk-wrap"><div class="calc-lbl">Verificar dose prescrita</div>'
+      +'<div class="chk-row"><input class="calc-inp" id="chkv" type="number" inputmode="decimal" placeholder="Dose prescrita" min="0" step="any" oninput="chkUpdate()">'
+      +'<select class="chk-sel" id="chku" onchange="chkUpdate()">'+chkUnits(d).map(function(u){return '<option>'+u+'</option>'}).join('')+'</select>'
+      +'<select class="chk-sel" id="chkp" onchange="chkUpdate()"><option value="dose">por administração</option><option value="dia">por dia (total)</option></select></div>'
+      +'<div id="chkout"></div></div>'
       +'</div>';
   }
   var inds='',doses='',prep='',ci='',alerts='',src='';
@@ -1171,7 +1309,8 @@ function showDet(idx){
   var renal='';
   if(typeof RENAL_DATA!=='undefined'&&RENAL_DATA[d.id]){var rn=RENAL_DATA[d.id];
     renal='<div class="card renal"><div class="ctit">Ajuste na insuficiência renal</div>'
-      +'<div class="rnadj">'+E(rn.a)+'</div>'
+      +'<div class="rnadj">'+renalClauses(rn.a).map(function(c){return '<div class="rnc" data-lo="'+(c.lo===null?'':c.lo)+'" data-hi="'+(c.hi===null?'':c.hi)+'">'+E(c.t)+'</div>'}).join('')+'</div>'
+      +(/TFG/.test(rn.a)?rnCalcHtml():'')
       +'<div class="rnmeta">Dose habitual de adulto na tabela: '+E(rn.u)+'</div>'
       +(rn.n?'<div class="rnmeta">'+E(rn.n)+'</div>':'')
       +'<div class="rnwarn">Tabela escrita para adultos: os mg indicados não são doses pediátricas. TFG em ml/min; td = titulação de dose.</div>'
@@ -1180,6 +1319,7 @@ function showDet(idx){
   document.getElementById('s-det').innerHTML=
     '<div class="dethd"><div class="dettop"><button class="backbtn" onclick="goBack()">'+IC_LEFT+'Voltar</button>'
     +'<span class="detact"><button type="button" id="favbtn" class="actbtn'+(isFav(d.id)?' on':'')+'" onclick="toggleFav(\''+d.id+'\')">'+(isFav(d.id)?'★ Favorito':'☆ Favorito')+'</button>'
+    +'<button type="button" id="valbtn" class="actbtn'+(valOf(d)&&!valOf(d).stale?' on':'')+'" onclick="toggleVal(\''+d.id+'\')">'+(valOf(d)&&valOf(d).local?'✓ Validada':'Validar')+'</button>'
     +'<button type="button" class="actbtn" onclick="printDrug()">Imprimir</button></span></div>'
     +'<div class="detname">'+E(d.name)+'</div>'
     +'<div class="detcls">'+E(d.class)+'</div>'+st+'</div>'
@@ -1322,6 +1462,8 @@ function doSearch(query){
     var m0=marks[0];
     return E(txt.slice(0,m0[0]))+'<span class="hl">'+E(txt.slice(m0[0],m0[1]))+'</span>'+E(txt.slice(m0[1]));
   }
+  clearTimeout(window._missT);
+  if(!m.length&&q.length>=3){window._missT=setTimeout(function(){var el=document.getElementById('sinp');if(!el||nrm(el.value).trim()===q)logMiss(q)},1500)}
   var h=m.length?'<div class="srct">'+m.length+(m.length===1?' resultado':' resultados')+(approx?(m.length===1?' aproximado':' aproximados')+' para "'+E(query)+'"':'')+'</div>'
     :'<div class="nores">Sem resultados para "'+E(query)+'"</div>';
   m.forEach(function(x){
@@ -1556,6 +1698,13 @@ function buildSrc(){
     +'<details><summary>Com notas de revisão ('+cnt.pend.length+')</summary><div class="rv-list">'+rvList(cnt.pend)+'</div></details>'
     +'<details><summary>Sem revisão BNFC 2020-21 ('+cnt.nobnfc.length+')</summary><div class="rv-list">'+rvList(cnt.nobnfc)+'</div></details>'
     +'<div class="rv-note">«Revista» significa que a ficha cita o BNFC 2020-21 e foi conferida com ele. As «notas de revisão» (cartão âmbar na ficha) registam o que foi corrigido em relação à versão anterior e o que ainda falta confirmar. Fármacos fora do BNFC (ex.: neonatologia, oncologia) usam outras fontes indicadas na ficha.</div></div>';
+  var nv=0,ns=0,vl=[];DRUGS.forEach(function(d,i){var v=valOf(d);if(v){v.stale?ns++:nv++;vl.push({n:d.name,i:i,v:v})}});
+  h+='<div class="src-section">Validação clínica</div><div class="rv-box"><div class="rv-sum"><span class="stag st-rv-ok">'+nv+' validadas</span> <span class="stag st-rv-p">'+ns+' com validação &gt; 12 meses</span> <span class="stag st-rv-n">'+(DRUGS.length-nv-ns)+' sem validação registada</span></div>'
+    +(vl.length?'<details><summary>Validadas ('+vl.length+')</summary><div class="rv-list">'+vl.sort(function(a,b){return a.n.localeCompare(b.n,'pt')}).map(function(x){return '<a class="rv-link" onclick="showDet('+x.i+')">'+E(x.n)+' — '+E(x.v.by)+', '+E(fmtDate(x.v.date))+(x.v.local?' (local)':'')+'</a>'}).join('')+'</div></details>':'')
+    +'<div class="rv-note">Use «Validar» na ficha para registar quem a validou e quando; fica guardado neste dispositivo. Para incorporar nos dados da app (visível em todos os dispositivos), copie as validações e envie-as.</div>'
+    +'<button type="button" class="actbtn" onclick="valExport()">Copiar validações</button></div>';
+  var ml=missList();
+  if(ml.length)h+='<div class="src-section">Pesquisas sem resultado (neste dispositivo)</div><div class="rv-box"><div class="rv-list">'+ml.slice(0,25).map(function(x){return '<span class="rv-link">'+E(x.q)+' ×'+x.n+'</span>'}).join('')+'</div><div class="rv-note">Termos pesquisados sem qualquer ficha encontrada — indicam fármacos ou sinónimos em falta.</div><button type="button" class="actbtn" onclick="missExport()">Copiar lista</button> <button type="button" class="actbtn" onclick="missClear()">Limpar</button></div>';
   h+='<div class="disclaimer-box"><strong>Aviso legal</strong>'+E(SOURCES.disclaimer)+'</div>';
   h+='<div class="app-version" id="appver">'+E(SOURCES.version)+' · '+E(SOURCES.app)+'</div>';
   document.getElementById('s-src').innerHTML=h;

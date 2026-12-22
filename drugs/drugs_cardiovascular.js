@@ -396,7 +396,7 @@ var DRUGS_CARDIOVASCULAR = [
         "val": "RN e 1 mês–11 anos: inicial 15–20 mcg/kg",
         "max": "100 mcg/kg/dose",
         "freq": "Repetir 15–20 mcg/kg cada 6–8 h (RN cada 12 h) se necessário",
-        "note": "BNFC 2020-21 (p. 111). ECG obrigatório durante a administração."
+        "note": "BNFC 2020-21 (p. 111). ECG obrigatório durante a administração. Livrinho de Intensivos 2015 (crise cianótica de Fallot): 0,1 mg/kg EV lento; prevenção oral 1–5 mg/kg/dia q6h; dose EV 0,01–0,1 mg/kg (máx. 1 mg/dose)."
       },
       {
         "ind": "Tetralogia de Fallot — oral",
@@ -413,14 +413,14 @@ var DRUGS_CARDIOVASCULAR = [
         "note": "BNFC 2020-21 (p. 111). EV: RN 20–50 mcg/kg; criança 25–50 mcg/kg (máx. 5 mg) cada 6–8 h em 10 min."
       },
       {
-        "ind": "Hemangioma infantil (não consta do BNFC)",
-        "val": "1 mg/kg/dia (semana 1) → 2 mg/kg/dia (semana 2) → 3 mg/kg/dia",
-        "max": "3 mg/kg/dia",
-        "freq": "2 doses/dia",
-        "note": "Monitorizar FC, glicemia e TA."
+        "ind": "Hemangioma infantil — oral (não consta do BNFC)",
+        "val": "5 semanas–5 meses: 0,6 mg/kg/dose (semana 1) → 1,1 mg/kg/dose (semana 2) → 1,7 mg/kg/dose",
+        "max": "—",
+        "freq": "Cada 12 h, por via oral com alimento",
+        "note": "Shann Drug Doses 17.ª ed. (propranolol). O texto de Shann não diz explicitamente que as doses das semanas 1 e 2 são por toma; está interpretado como 12/12 h em todo o esquema. O esquema anterior (1→2→3 mg/kg/dia) não tinha fonte e foi retirado. Monitorizar FC, glicemia e TA."
       }
     ],
-    "prep": "EV: administrar não diluído (1 mg/ml) MUITO LENTAMENTE — 1 mg/min máximo (arritmias e colapso cardiovascular com infusão rápida). Monitorização ECG contínua. Oral: solução 1 mg/ml ou 5 mg/ml; comprimidos 10/40/80 mg — podem ser triturados. Tomar COM alimentos (aumenta biodisponibilidade 50%). Fonte: NHS Medusa 2024.",
+    "prep": "EV: ampola 1 mg/ml, pode ser diluída em SF ou G5%; injectar MUITO LENTAMENTE em 10 min (máx. 1 mg/min) sob monitorização ECG contínua (Livrinho de Intensivos 2015, Fármacos EV; BNFC 2020-21: injecção em 10 min). Oral: comprimidos 10/40/80 mg; no hemangioma administrar com alimento (Shann). Fonte: Livrinho de Intensivos 2015; BNFC 2020-21; Shann 17.ª ed.",
     "ci": [
       "Asma / DPOC (broncoespasmo)",
       "Bloqueio AV 2º/3º grau",
@@ -435,8 +435,8 @@ var DRUGS_CARDIOVASCULAR = [
       "⚠️ Não suspender abruptamente (angina de rebote em adultos)",
       "Antídoto: glucagon 50–150 mcg/kg EV"
     ],
-    "source": "BNFC 2020-21, Propranolol hydrochloride (p. 111); Formulário de Pediatria 3ª Ed.",
-    "review": ["A ficha anterior tinha o EV antiarrítmico em 10–100 mcg/kg e a crise hipóxica de Fallot em 10–250 mcg/kg (máx. 1 mg), muito acima do BNFC 2020-21 (Fallot: 15–20 mcg/kg, máx. 100 mcg/kg). Corrigido.", "Hemangioma infantil não consta do BNFC 2020-21: o esquema 1→2→3 mg/kg/dia deve ser confirmado no RCM do medicamento específico."]
+    "source": "BNFC 2020-21, Propranolol hydrochloride (p. 111); Formulário de Pediatria 3ª Ed.; Livrinho de Intensivos PT 2015; Shann Drug Doses 17.ª ed.",
+    "review": ["A ficha anterior tinha o EV antiarrítmico em 10–100 mcg/kg e a crise hipóxica de Fallot em 10–250 mcg/kg (máx. 1 mg), muito acima do BNFC 2020-21 (Fallot: 15–20 mcg/kg, máx. 100 mcg/kg). Corrigido.", "Hemangioma infantil: não consta do BNFC 2020-21; dose agora de Shann 17.ª ed. (interpretação 12/12 h por confirmar). Prep EV: removida a citação «NHS Medusa 2024» (não verificável) e as afirmações sem fonte (biodisponibilidade +50 %, trituração)."]
   
   },
   {

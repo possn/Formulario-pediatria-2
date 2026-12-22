@@ -34,6 +34,7 @@ try{load('interactions.js')}catch(e){errs.push('interactions.js: '+e.message)}
 (ctx.INTERACTIONS||[]).forEach(it=>{const d=D.find(x=>x.id===it.a);if(!d){errs.push('interactions.js: id inexistente '+it.a);return}
   if(!ctx.interLine(d,it.m))errs.push('interactions.js: excerto não encontrado na ficha '+it.a+': «'+it.m+'»');
   it.b.forEach(b=>{if(!ids.has(b))errs.push('interactions.js: id inexistente '+b+' (em '+it.a+')')})});
+D.forEach(d=>{if(d.validated&&(!d.validated.by||!/^\d{4}-\d{2}-\d{2}$/.test(d.validated.date||'')))errs.push(d.id+': validated precisa de by e date AAAA-MM-DD')});
 try{load('search_syn.js')}catch(e){errs.push('search_syn.js: '+e.message)}
 Object.keys(ctx.SEARCH_SYN||{}).forEach(id=>{if(!ids.has(id))errs.push('search_syn.js: id inexistente '+id)});
 // scripts referenciados pelo index.html existem; sw.js lista todos os ficheiros de dados
