@@ -2293,5 +2293,175 @@ var DRUGS_ANTIBIOTICOS = [
     "review": [
       "Ficha nova (22/12/2026). Via inalatória (FQ) não incluída."
     ]
+  },
+  {
+    "id": "imipenem_cilastatina",
+    "name": "Imipenem + cilastatina",
+    "category": "antibiotico",
+    "class": "Carbapenem",
+    "brands": "Tienam 500 mg/500 mg",
+    "indication": [
+      "Infecções graves por Gram-positivos e Gram-negativos aeróbios e anaeróbios (não indicado em infecções do SNC)",
+      "Septicemia hospitalar",
+      "Neutropenia febril",
+      "Infecção por Pseudomonas ou organismos menos sensíveis, fibrose quística"
+    ],
+    "dose": [
+      {
+        "ind": "Infecções por germes sensíveis — RN ≤ 7 dias",
+        "val": "20 mg/kg",
+        "max": "—",
+        "freq": "Cada 12 h, perfusão EV",
+        "note": "BNFC 2020-21 (p. 336). Dose expressa em imipenem."
+      },
+      {
+        "ind": "Infecções por germes sensíveis — RN 7–20 dias",
+        "val": "20 mg/kg",
+        "max": "—",
+        "freq": "Cada 8 h, perfusão EV",
+        "note": "BNFC 2020-21 (p. 336)."
+      },
+      {
+        "ind": "Infecções por germes sensíveis — RN 21–28 dias; 1–2 meses",
+        "val": "20 mg/kg",
+        "max": "—",
+        "freq": "Cada 6 h, perfusão EV",
+        "note": "BNFC 2020-21 (p. 336)."
+      },
+      {
+        "ind": "Infecções por germes sensíveis — 3 meses–17 anos",
+        "val": "15 mg/kg",
+        "max": "500 mg/dose",
+        "freq": "Cada 6 h, perfusão EV",
+        "note": "BNFC 2020-21 (p. 336)."
+      },
+      {
+        "ind": "Pseudomonas / germes menos sensíveis, neutropenia febril, infecção com risco de vida, fibrose quística — 3 meses–17 anos",
+        "val": "25 mg/kg",
+        "max": "1 g/dose",
+        "freq": "Cada 6 h, perfusão EV",
+        "note": "BNFC 2020-21 (p. 336). Fibrose quística: criança 25 mg/kg cada 6 h (máx. 1 g)."
+      }
+    ],
+    "prep": "Perfusão EV: diluir a 5 mg/ml (em imipenem) em NaCl 0,9%; até 500 mg em 20–30 min, mais de 500 mg em 40–60 min (BNFC). Pó para perfusão pode conter sódio.",
+    "ci": [
+      "História de reacção de hipersensibilidade imediata a β-lactâmicos (evitar); usar com cautela se sensibilidade a β-lactâmicos (BNFC)"
+    ],
+    "alert": [
+      "⚠️ Risco de convulsões e outros efeitos no SNC, sobretudo em perturbações do SNC, epilepsia ou insuficiência renal (BNFC, Apêndice 1: carbapenemos)",
+      "⚠️ Não indicado em infecções do SNC (BNFC)",
+      "Não licenciado em < 1 ano (BNFC)",
+      "Insuficiência renal: sem dados para doseamento pediátrico quando creatinina > 2 mg/dl; no adulto reduzir a dose (consultar informação do produto) (BNFC)",
+      "Teste de Coombs positivo; colite pseudomembranosa; reacções cutâneas graves (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (carbapenemos)"
+    ],
+    "source": "BNFC 2020-21, Imipenem com cilastatina (p. 336–337)",
+    "review": [
+      "Ficha nova (23/12/2026)."
+    ]
+  },
+  {
+    "id": "ertapenem",
+    "name": "Ertapenem",
+    "category": "antibiotico",
+    "class": "Carbapenem (1 toma/dia no adolescente)",
+    "brands": "Invanz 1 g",
+    "indication": [
+      "Infecções abdominais",
+      "Infecções ginecológicas agudas",
+      "Pneumonia adquirida na comunidade",
+      "Pé diabético com infecção da pele e tecidos moles (13–17 anos)"
+    ],
+    "dose": [
+      {
+        "ind": "Infecção abdominal, ginecológica aguda, pneumonia comunitária — 3 meses–12 anos",
+        "val": "15 mg/kg",
+        "max": "1 g/dia",
+        "freq": "Cada 12 h, perfusão EV",
+        "note": "BNFC 2020-21 (p. 336)."
+      },
+      {
+        "ind": "Infecção abdominal, ginecológica aguda, pneumonia comunitária — 13–17 anos",
+        "val": "1 g",
+        "max": "—",
+        "freq": "1×/dia, perfusão EV",
+        "note": "BNFC 2020-21 (p. 336). Pé diabético: 1 g 1×/dia (13–17 anos)."
+      }
+    ],
+    "prep": "Perfusão EV intermitente em NaCl 0,9%: reconstituir 1 g com 10 ml de água para injectáveis ou NaCl 0,9%, diluir até concentração final ≤ 20 mg/ml e dar em 30 min. Incompatível com soluções de glucose (BNFC).",
+    "ci": [
+      "História de reacção de hipersensibilidade imediata a β-lactâmicos (evitar) (BNFC)"
+    ],
+    "alert": [
+      "⚠️ Risco de convulsões; usar com cautela em perturbações do SNC; evitar se TFGe < 30 ml/min/1,73 m² (BNFC)",
+      "Reacções psiquiátricas (agressividade, alucinações) descritas (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (carbapenemos)"
+    ],
+    "source": "BNFC 2020-21, Ertapenem (p. 336)",
+    "review": [
+      "Ficha nova (23/12/2026). Sem dose abaixo dos 3 meses no BNFC."
+    ]
+  },
+  {
+    "id": "cefepima",
+    "name": "Cefepima",
+    "category": "antibiotico",
+    "class": "Cefalosporina de 4.ª geração",
+    "brands": "Maxipime 1 g, 2 g",
+    "indication": [
+      "Infecções graves por Gram-positivos e Gram-negativos sensíveis",
+      "Infecção por Pseudomonas resistente (uso restrito)"
+    ],
+    "dose": [
+      {
+        "ind": "Infecções por germes sensíveis — 1 mês",
+        "val": "30 mg/kg",
+        "max": "—",
+        "freq": "Cada 8–12 h, EV (preferida em infecção grave) ou IM",
+        "note": "BNFC 2020-21 (p. 346). Experiência limitada em < 2 meses: consultar a informação do produto."
+      },
+      {
+        "ind": "Infecções por germes sensíveis — 2 meses–17 anos, até 41 kg",
+        "val": "50 mg/kg",
+        "max": "2 g/dose",
+        "freq": "Cada 12 h; aumentar a cada 8 h em infecção grave",
+        "note": "BNFC 2020-21 (p. 346)."
+      },
+      {
+        "ind": "ITU ligeira a moderada — ≥ 41 kg",
+        "val": "0,5–1 g",
+        "max": "—",
+        "freq": "Cada 12 h",
+        "note": "BNFC 2020-21 (p. 347)."
+      },
+      {
+        "ind": "Infecções ligeiras a moderadas — ≥ 41 kg",
+        "val": "1 g",
+        "max": "—",
+        "freq": "Cada 12 h",
+        "note": "BNFC 2020-21 (p. 347)."
+      },
+      {
+        "ind": "Infecções graves — ≥ 41 kg",
+        "val": "2 g",
+        "max": "—",
+        "freq": "Cada 12 h; se necessário cada 8 h (infecção muito grave)",
+        "note": "BNFC 2020-21 (p. 347)."
+      }
+    ],
+    "prep": "Perfusão EV: reconstituir com 50 ml de glucose 5% ou 10% ou NaCl 0,9% e dar em 30 min. Injecção EV: reconstituir com 10 ml dos mesmos fluidos. IM: 3 ml de água para injectáveis. A solução reconstituída fica amarela a amarelo-acastanhada (BNFC).",
+    "ci": [
+      "Hipersensibilidade a cefalosporinas"
+    ],
+    "alert": [
+      "⚠️ Encefalopatia, mioclonias, convulsões, coma e confusão descritos (frequência desconhecida) (BNFC)",
+      "Nefrotoxicidade e insuficiência renal descritas; insuficiência renal: reduzir a dose (consultar informação do produto) (BNFC)",
+      "Reservar para infecção por Pseudomonas resistente quando as opções de 1.ª linha falham ou estão contra-indicadas (recomendação AWMSG citada no BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (cefalosporinas)"
+    ],
+    "source": "BNFC 2020-21, Cefepima (p. 346–347)",
+    "review": [
+      "Ficha nova (23/12/2026). Contra-indicação de hipersensibilidade a cefalosporinas é a regra da classe, não transcrita literalmente."
+    ]
   }
 ];

@@ -1,6 +1,7 @@
 // Sinónimos para a pesquisa: nomes em inglês/brasileiros, comerciais e abreviaturas.
 // SEARCH_SYN: id da ficha -> termos alternativos. SEARCH_TERMS: termo clínico -> expressões equivalentes.
 var SEARCH_SYN = {
+  imipenem_cilastatina:['imipenem','tienam','carbapenem'], ertapenem:['invanz','carbapenem'], cefepima:['cefepime','maxipime'], azul_metileno:['metiltionínio','methylene blue','metemoglobinemia','methemoglobinemia'], glicopirronio:['glicopirrolato','glycopyrronium','glycopyrrolate','sialorreia'],
   neostigmina:['neostigmine','prostigmin','reversao bloqueio'], protamina:['protamine','reversao heparina'], dantroleno:['dantrolene','hipertermia maligna'],
   haloperidol:['haldol','delirio','delirium','agitacao'], ceftazidima:['ceftazidime','fortum'], cefazolina:['cefazolin','cephazolin','profilaxia cirurgica'],
   teicoplanina:['teicoplanin','targocid'], tobramicina:['tobramycin'], carbamazepina:['carbamazepine','tegretol'], lamotrigina:['lamotrigine','lamictal'],

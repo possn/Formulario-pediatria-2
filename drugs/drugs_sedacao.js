@@ -1749,5 +1749,82 @@ var DRUGS_SEDACAO = [
     "review": [
       "Ficha nova (22/12/2026). O BNFC não indica doses numéricas para uso regional."
     ]
+  },
+  {
+    "id": "glicopirronio",
+    "name": "Glicopirrónio (glicopirrolato)",
+    "category": "bnmnd",
+    "class": "Antimuscarínico",
+    "brands": "Glicopirrónio 200 mcg/ml (ampola); Sialanar solução oral",
+    "indication": [
+      "Pré-medicação na indução anestésica",
+      "Bradicardia intra-operatória",
+      "Controlo dos efeitos muscarínicos da neostigmina na reversão de bloqueio neuromuscular",
+      "Controlo de secreções das vias aéreas superiores e sialorreia (não licenciado)"
+    ],
+    "dose": [
+      {
+        "ind": "Pré-medicação — IM ou EV, RN",
+        "val": "5 mcg/kg",
+        "max": "—",
+        "freq": "Dose única",
+        "note": "BNFC 2020-21 (p. 870)."
+      },
+      {
+        "ind": "Pré-medicação — IM ou EV, 1 mês–11 anos",
+        "val": "4–8 mcg/kg",
+        "max": "200 mcg/dose",
+        "freq": "Dose única",
+        "note": "BNFC 2020-21 (p. 870). 12–17 anos: 200–400 mcg, ou 4–5 mcg/kg (máx. 400 mcg)."
+      },
+      {
+        "ind": "Bradicardia intra-operatória — EV, RN",
+        "val": "10 mcg/kg",
+        "max": "—",
+        "freq": "Repetir se necessário",
+        "note": "BNFC 2020-21 (p. 870)."
+      },
+      {
+        "ind": "Bradicardia intra-operatória — EV, criança",
+        "val": "4–8 mcg/kg",
+        "max": "200 mcg/dose",
+        "freq": "Repetir se necessário",
+        "note": "BNFC 2020-21 (p. 870)."
+      },
+      {
+        "ind": "Efeitos muscarínicos da neostigmina na reversão de bloqueio — EV, RN",
+        "val": "10 mcg/kg",
+        "max": "—",
+        "freq": "Dose única",
+        "note": "BNFC 2020-21 (p. 870)."
+      },
+      {
+        "ind": "Efeitos muscarínicos da neostigmina na reversão de bloqueio — EV, 1 mês–11 anos",
+        "val": "10 mcg/kg",
+        "max": "500 mcg/dose",
+        "freq": "Dose única",
+        "note": "BNFC 2020-21 (p. 870). 12–17 anos: 10–15 mcg/kg, ou 200 mcg por cada 1 mg de neostigmina."
+      },
+      {
+        "ind": "Secreções das vias aéreas / hipersalivação — SC, IM ou EV, 1 mês–11 anos",
+        "val": "4–10 mcg/kg",
+        "max": "200 mcg/dose",
+        "freq": "4×/dia, se necessário",
+        "note": "BNFC 2020-21 (p. 870). Oral: 40–100 mcg/kg 3–4×/dia (máx. 2 mg/dose). Infusão SC: 12–40 mcg/kg em 24 h (máx. 1,2 mg). Uso não licenciado."
+      }
+    ],
+    "prep": "Pode ser administrado EV, IM ou SC. Para uso oral podem usar-se o soluto injectável ou comprimidos esmagados em água (BNFC).",
+    "ci": [
+      "Consultar o BNFC 2020-21 (glicopirrónio): contra-indicações não transcritas"
+    ],
+    "alert": [
+      "⚠️ Antimuscarínicos como pré-medicação só por pessoal com experiência no seu uso, ou sob supervisão directa (BNFC)",
+      "Com uso oral: acatisia, ansiedade, alterações de comportamento, diminuição de secreções brônquicas, febre, obstipação (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (glicopirrónio)"
+    ],
+    "source": "BNFC 2020-21, Glicopirrónio (p. 870)",
+    "review": [
+      "Ficha nova (23/12/2026). Contra-indicações não transcritas; a ficha da neostigmina cita a associação neostigmina + glicopirrónio."
+    ]
   }
 ];

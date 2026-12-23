@@ -594,5 +594,56 @@ var DRUGS_EMERGENCIA = [
     "review": [
       "Ficha nova (22/12/2026). Uso oral em espasticidade crónica (BNFC) omitido por não ser indicação de UCIP."
     ]
+  },
+  {
+    "id": "azul_metileno",
+    "name": "Azul de metileno (cloreto de metiltionínio)",
+    "category": "emergencia",
+    "class": "Antídoto — metemoglobinemia",
+    "brands": "Cloreto de metiltionínio 5 mg/ml (ampola); Provayblue",
+    "indication": [
+      "Metemoglobinemia induzida por fármacos ou químicos",
+      "Metemoglobinemia por anilina ou dapsona"
+    ],
+    "dose": [
+      {
+        "ind": "Metemoglobinemia por fármacos ou químicos — EV lenta, 3 meses–17 anos",
+        "val": "Inicial 1–2 mg/kg; repetir 1–2 mg/kg após 30–60 min se necessário",
+        "max": "7 mg/kg por curso",
+        "freq": "Dar em 5 min; pedir parecer ao centro antivenenos se forem precisas mais doses",
+        "note": "BNFC 2020-21 (p. 903)."
+      },
+      {
+        "ind": "Metemoglobinemia por anilina ou dapsona — EV lenta, 3 meses–17 anos",
+        "val": "Inicial 1–2 mg/kg; repetir 1–2 mg/kg após 30–60 min se necessário",
+        "max": "4 mg/kg por curso",
+        "freq": "Dar em 5 min",
+        "note": "BNFC 2020-21 (p. 903)."
+      },
+      {
+        "ind": "RN e 1–2 meses",
+        "val": "Pedir parecer ao centro de informação antivenenos",
+        "max": "—",
+        "freq": "—",
+        "note": "BNFC 2020-21 (p. 903): o BNFC remete para o NPIS do Reino Unido; em Portugal contactar o CIAV."
+      }
+    ],
+    "prep": "EV lenta, diluir em glucose 5% se necessário para reduzir a dor no local de injecção; não compatível com NaCl 0,9% (BNFC).",
+    "ci": [
+      "Défice de G6PD (pedir parecer ao centro antivenenos)",
+      "Intoxicação por cloratos (reduz a eficácia)",
+      "Metemoglobinemia por tratamento de intoxicação por cianeto com nitrito de sódio (pedir parecer)"
+    ],
+    "alert": [
+      "⚠️ A oximetria de pulso pode dar leitura falsa de SpO₂ (BNFC)",
+      "⚠️ Crianças < 3 meses são mais susceptíveis a metemoglobinemia com doses altas (BNFC)",
+      "Hemólise, hiperbilirrubinemia em lactentes, arritmias, hipo ou hipertensão, necrose no local de injecção (BNFC)",
+      "Descolora a urina (BNFC)",
+      "Interacções: BNFC 2020-21, Apêndice 1 (metiltionínio)"
+    ],
+    "source": "BNFC 2020-21, Cloreto de metiltionínio (p. 903)",
+    "review": [
+      "Ficha nova (23/12/2026)."
+    ]
   }
 ];
