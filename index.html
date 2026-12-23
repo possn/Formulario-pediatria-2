@@ -824,6 +824,7 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
 .emg-hd .actbtn,.emg-w .calc-unit,.emg-hd .backbtn,.emg-hd p,.emg-pt{display:none!important}.emg-hd{padding:0 0 4px}.emg-hd h2{font-size:15px;margin:0}.emg-w .calc-inp{border:0;font-weight:700;font-size:14px;max-width:80px;padding:0}.emg-w{margin:0}
 .emg-body{padding:0}.emg-tbl{columns:2;column-gap:0;border:1px solid #777;border-radius:0}.emg-r{padding:3px 6px;border-top:1px solid #bbb;break-inside:avoid}.emg-r:nth-child(even){background:#fff}.emg-t{font-size:12.5px}.emg-t small{font-size:10px}.emg-d{font-size:15px}.emg-vol{font-size:12px;min-width:80px}.emg-vol small{font-size:9.5px}.emg-r{padding:5px 7px!important}.emg-w .calc-inp{background:#fff!important;color:#000!important;box-shadow:none!important}
 .emg-g{font-size:8.5px;padding:2px 6px;background:#444!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.emg-et{margin-top:6px;border-radius:0;break-inside:avoid}.emg-et table{font-size:9px}.emg-et th,.emg-et td{padding:1px 5px}.emg-ef{font-size:9px;padding:2px 6px}.emg-ad{font-size:9px;padding:2px 6px}.emg-notes{font-size:9.5px;margin-top:6px}.emg-notes summary{display:none}.emg-notes ul{columns:2;margin:0;padding-left:12px}}
+.calc-warn{margin:6px 0 0;padding:8px 10px;border:1.5px solid #b3261e;background:#fdecea;color:#7a1511;border-radius:8px;font-size:13px;font-weight:600;line-height:1.35}.calc-dblk.over{border-left:4px solid #b3261e}
 </style>
 </head>
 <body>
@@ -999,7 +1000,7 @@ window.addEventListener('load', function() {
 });
 
 // Versão da app (nome da cache do service worker) e aviso de nova versão
-var APP_VER='v109'; // tem de coincidir com CACHE em sw.js (validado em tools/validate.js)
+var APP_VER='v111'; // tem de coincidir com CACHE em sw.js (validado em tools/validate.js)
 function initSW(){
   if(!('serviceWorker' in navigator)) return;
   var hadCtl=!!navigator.serviceWorker.controller;
@@ -1142,15 +1143,18 @@ var _calcDrug=null;
 function parseDose(v){
   if(!v)return null;
   var s=v.replace(/,/g,'.').replace(/\u00b5/g,'μ');
-  var um=s.match(/(μg|mcg|mg|g|UI|mEq|mmol|ml)\s*\/\s*kg/i);
-  if(!um)return null;
-  var unit=um[1].replace('mcg','μg');
-  var permin=/\/\s*(min|h)/.test(s);
-  var rng=s.match(/(\d+\.?\d*)\s*[–\-]\s*(\d+\.?\d*)/);
-  var mn,mx;
-  if(rng){mn=parseFloat(rng[1]);mx=parseFloat(rng[2]);}
-  else{var sg=s.match(/[^0-9]*(\d+\.?\d*)/);if(!sg)return null;mn=mx=parseFloat(sg[1]);}
-  return isNaN(mn)?null:{min:mn,max:mx,unit:unit,permin:permin};
+  // número (ou intervalo) colado à unidade "/kg": evita tomar idades ("1–2 meses") ou pesos como dose
+  var m=s.match(/(\d+\.?\d*)(?:\s*[–\-]\s*(\d+\.?\d*))?\s*(μg|mcg|mg|g|UI|mEq|mmol|ml)\s*\/\s*kg(\s*\/\s*(min|h|hora))?/i);
+  if(!m)return null;
+  var mn=parseFloat(m[1]),mx=m[2]?parseFloat(m[2]):mn;
+  if(isNaN(mn)||isNaN(mx))return null;
+  return {min:Math.min(mn,mx),max:Math.max(mn,mx),unit:m[3].replace('mcg','μg'),permin:!!m[5],per:m[5]?(/^min/i.test(m[5])?'min':'h'):'',pre:s.slice(0,m.index).replace(/[\s:–\-]+$/,'')};
+}
+// uma linha de dose pode ter várias cláusulas separadas por ";" (faixas etárias, bólus + perfusão): calcula cada uma
+function doseClauses(dv){
+  var parts=String(dv.val||'').split(/;\s*/),out=[];
+  parts.forEach(function(t){var p=parseDose(t);if(p)out.push({txt:t,p:p,multi:parts.length>1})});
+  return out;
 }
 function parseMax(s){
   if(!s||s==='—'||s==='-')return null;
@@ -1164,6 +1168,21 @@ function fmtN(v,unit){
   var s=v>=100?Math.round(v):v>=10?(Math.round(v*10)/10):v>=1?(Math.round(v*100)/100):(Math.round(v*1000)/1000);
   return s+' '+unit;
 }
+// Máximo da ficha aplicável a esta linha de dose. Aplica-se automaticamente só se o texto for inequívoco
+// (uma cláusula, sem faixa etária/peso/indicação); caso contrário devolve o texto para mostrar, sem o aplicar.
+function chkIsDailyTxt(t){return /\/\s*(dia|24\s*h|day)\b/i.test(t||'')}
+function capQualified(t){return /\b(RN|neonat|lactente|adulto|adolescente|criança|\d+\s*[–\-]\s*\d+\s*(meses|m[êe]s|anos|sem|kg)|\d+\s*(meses|m[êe]s|anos)|[<≥≤>]\s*\d)|\(/i.test(t||'')}
+function doseCap(dv,p,wt){
+  var raw=String(dv.max||'').trim();
+  if(!raw||raw==='—'||raw==='-')return null;
+  var daily=chkIsDailyTxt(dv.val),parts=raw.split(/[;|]/),clause=null;
+  for(var k=0;k<parts.length&&clause===null;k++){if(chkIsDailyTxt(parts[k])===daily&&parseMax(parts[k]))clause=parts[k].trim();}
+  if(clause===null)return {txt:raw,auto:false};
+  var mo=parseMax(clause);
+  if(parts.length>1||capQualified(clause)) return {txt:raw,auto:false};
+  var v=mo.perkg?mo.val*wt:mo.val;
+  return {txt:clause,auto:true,val:v,unit:mo.unit,perkg:mo.perkg,mo:mo};
+}
 function calcUpdate(){
   var inp=document.getElementById('calcwt');
   var out=document.getElementById('calcout');
@@ -1172,23 +1191,28 @@ function calcUpdate(){
   if(!wt||wt<=0||wt>150){out.innerHTML='<p class="calc-empty">Insira um peso entre 0,3 e 150 kg</p>';return;}
   var h='';
   _calcDrug.dose&&_calcDrug.dose.forEach(function(dv){
-    var p=parseDose(dv.val);if(!p)return;
-    var mn=p.min*wt,mx=p.max*wt;
-    var maxo=parseMax(dv.max);
-    var cap=false;
-    var capv=maxo?(maxo.perkg?maxo.val*wt:maxo.val):0;
-    if(maxo&&maxo.unit.toLowerCase()===p.unit.toLowerCase()){
-      if(mn>capv){mn=capv;cap=true;}
-      if(mx>capv){mx=capv;cap=true;}
+   doseClauses(dv).forEach(function(cl){
+    var p=cl.p,mn=p.min*wt,mx=p.max*wt;
+    var cp=cl.multi?(dv.max&&dv.max!=='—'?{txt:String(dv.max),auto:false}:null):doseCap({val:cl.txt,max:dv.max},p,wt),capmsg='',over=false;
+    if(cp){
+      var cv=cp.auto?chkConv(cp.val,cp.unit,p.unit):null;
+      if(cp.auto&&cv!==null){
+        if(mx>cv*1.0001){over=true;capmsg='<div class="calc-warn">⚠ A dose calculada ('+(Math.abs(mx-mn)<0.001?fmtN(mx,p.unit):fmtN(mn,p.unit)+' – '+fmtN(mx,p.unit))+') excede o máximo da ficha. Limitada a <b>'+fmtN(cv,p.unit)+'</b>'+(cp.perkg?' ('+fmtN(cp.mo.val,cp.unit)+'/kg)':'')+'.</div>';}
+        if(mn>cv)mn=cv;if(mx>cv)mx=cv;
+      }else{
+        capmsg='<div class="calc-max">Máximo da ficha (confirmar manualmente; não aplicado ao cálculo): '+E(cp.txt)+'</div>';
+      }
     }
-    var ds=Math.abs(mx-mn)<0.001?(fmtN(mn,p.unit)+(p.permin?'/min':''))
-      :(fmtN(mn,p.unit)+' – '+fmtN(mx,p.unit)+(p.permin?'/min':''));
-    h+='<div class="calc-dblk">'
-      +'<div class="calc-ind">'+E(dv.ind)+'</div>'
+    var pm=p.permin?(p.per==='h'?'/h':'/min'):'';
+    var ds=Math.abs(mx-mn)<0.001?(fmtN(mn,p.unit)+pm)
+      :(fmtN(mn,p.unit)+' – '+fmtN(mx,p.unit)+pm);
+    h+='<div class="calc-dblk'+(over?' over':'')+'">'
+      +'<div class="calc-ind">'+E(dv.ind)+(cl.multi&&p.pre?' — '+E(p.pre.slice(0,60)):'')+'</div>'
       +'<div class="calc-dose">'+ds+'</div>'
-      +(cap?'<div class="calc-max">Limitado à dose máxima: '+fmtN(capv,maxo.unit)+(maxo.perkg?' ('+fmtN(maxo.val,maxo.unit)+'/kg)':'')+'</div>':'')
+      +capmsg
       +(dv.freq?'<div class="calc-frq">'+E(dv.freq)+'</div>':'')
       +'</div>';
+   });
   });
   out.innerHTML=h||'<p class="calc-empty">Nenhuma dose em mg/kg encontrada</p>';
   chkUpdate();
@@ -1400,7 +1424,7 @@ function rnUpdate(){
 // ── VERIFICADOR DE DOSE PRESCRITA ─────────────────────────────────
 var CHK_F={'μg':1,'mg':1000,'g':1000000};
 function chkIsDaily(t){return /\/\s*(dia|24\s*h|day)\b/i.test(t||'')}
-function chkUnits(d){var u=[];(d.dose||[]).forEach(function(dv){var p=parseDose(dv.val);if(p&&!p.permin&&u.indexOf(p.unit)<0)u.push(p.unit)});return u}
+function chkUnits(d){var u=[];(d.dose||[]).forEach(function(dv){doseClauses(dv).forEach(function(c){if(!c.p.permin&&u.indexOf(c.p.unit)<0)u.push(c.p.unit)})});return u}
 function chkConv(v,from,to){if(from===to)return v;if(CHK_F[from]&&CHK_F[to])return v*CHK_F[from]/CHK_F[to];return null}
 function chkUpdate(){
   var out=document.getElementById('chkout'),wi=document.getElementById('calcwt');
@@ -1411,27 +1435,29 @@ function chkUpdate(){
   if(!wt||wt<=0||wt>150){out.innerHTML='<p class="calc-empty">Insira primeiro o peso (acima)</p>';return}
   var unit=document.getElementById('chku').value,mode=document.getElementById('chkp').value;
   var rows=[];
-  (_calcDrug.dose||[]).forEach(function(dv){
-    var p=parseDose(dv.val);if(!p||p.permin)return;
+  (_calcDrug.dose||[]).forEach(function(dv0){
+   doseClauses(dv0).forEach(function(cl){
+    var dv={ind:dv0.ind+(cl.multi&&cl.p.pre?' — '+cl.p.pre.slice(0,60):''),val:cl.txt,max:dv0.max,freq:dv0.freq},p=cl.p;
+    if(p.permin)return;
     if((mode==='dia')!==chkIsDaily(dv.val))return;
     var f=chkConv(1,p.unit,unit);if(f===null)return;
-    var mn=p.min*wt*f,mx=p.max*wt*f,cap=null;
-    var parts=String(dv.max||'').split(/[;|]/),mo=null;
-    for(var k=0;k<parts.length&&!mo;k++){if(chkIsDaily(parts[k])===(mode==='dia'))mo=parseMax(parts[k]);}
-    if(mo){var c=mo.perkg?mo.val*wt:mo.val,cf=chkConv(c,mo.unit,unit);if(cf!==null)cap=cf;}
+    var mn=p.min*wt*f,mx=p.max*wt*f,cap=null,capTxt=null;
+    var cp=cl.multi?(dv0.max&&dv0.max!=='—'?{txt:String(dv0.max),auto:false}:null):doseCap(dv,p,wt);
+    if(cp){var cf=cp.auto?chkConv(cp.val,cp.unit,unit):null;if(cf!==null)cap=cf;else capTxt=cp.txt;}
     var st,cls;
     if(cap!==null&&x>cap*1.0001){st='ACIMA DO MÁXIMO da ficha ('+fmtN(cap,unit)+')';cls='crno'}
     else if(x>mx*1.0001){st='Acima do intervalo (+'+Math.round((x/mx-1)*100)+'% sobre o limite superior)';cls='crno'}
     else if(x<mn*0.9999){st='Abaixo do intervalo (−'+Math.round((1-x/mn)*100)+'% sob o limite inferior)';cls='crwn'}
     else{st='Dentro do intervalo';cls='crok'}
-    rows.push({ind:dv.ind,rng:Math.abs(mx-mn)<1e-9?fmtN(mn,unit):fmtN(mn,unit)+' – '+fmtN(mx,unit),st:st,cls:cls,freq:dv.freq});
+    rows.push({capTxt:capTxt,ind:dv.ind,rng:Math.abs(mx-mn)<1e-9?fmtN(mn,unit):fmtN(mn,unit)+' – '+fmtN(mx,unit),st:st,cls:cls,freq:dv.freq});
+   });
   });
   if(!rows.length){out.innerHTML='<p class="calc-empty">A ficha não tem doses em mg/kg '+(mode==='dia'?'diárias':'por administração')+' nesta unidade para comparar.</p>';return}
   var ok=rows.some(function(r){return r.cls==='crok'});
   var h='<div class="chk-perkg">'+fmtN(x,unit)+' ÷ '+wt+' kg = <b>'+fmtN(x/wt,unit+'/kg')+'</b></div>';
   rows.forEach(function(r){
     h+='<div class="cres '+r.cls+'"><div class="crh"><span class="cric">'+(r.cls==='crok'?'✓':r.cls==='crno'?'✕':'!')+'</span><span class="crpr">'+E(r.st)+'</span></div>'
-     +'<div class="crnt">'+E(r.ind)+' — intervalo para '+wt+' kg: '+E(r.rng)+(r.freq?' · '+E(r.freq):'')+'</div></div>';
+     +'<div class="crnt">'+E(r.ind)+' — intervalo para '+wt+' kg: '+E(r.rng)+(r.freq?' · '+E(r.freq):'')+'</div>'+(r.capTxt?'<div class="crnt"><b>Máximo da ficha (confirmar manualmente):</b> '+E(r.capTxt)+'</div>':'')+'</div>';
   });
   h+='<div class="chk-note">'+(ok?'Compatível com pelo menos uma indicação da ficha. ':'')+'Compara apenas com os intervalos desta ficha; não valida a indicação, a via, o intervalo entre doses nem a função renal/hepática.</div>';
   out.innerHTML=h;
@@ -1636,7 +1662,7 @@ function doSearch(query){
     toks.forEach(function(t){
       if(!ok) return;
       var best={sc:0,hit:''};
-      expandTok(t).forEach(function(a){var r=scoreTok(e,a);if(r.sc>best.sc)best=r});
+      expandTok(t).forEach(function(a,ai){var r=scoreTok(e,a);if(ai===0&&r.sc===3)r.sc=4;if(r.sc>best.sc)best=r});
       if(best.sc===0){ok=false;return}
       total+=best.sc; if(!hit&&best.hit)hit=best.hit;
     });
@@ -2358,11 +2384,12 @@ function perfFichaRanges(drug){
   var rows=[];
   if(!drug||!drug.dose) return rows;
   drug.dose.forEach(function(dv){
-    var p=parseDose(dv.val); if(!p) return;
-    var isPerf=dv.val.indexOf('/min')>-1||dv.val.indexOf('/h')>-1
+    var cls=doseClauses(dv); if(!cls.length) return;
+    var pc=cls.filter(function(c){return c.p.permin})[0]||cls[0], p=pc.p, vt=pc.txt;
+    var isPerf=vt.indexOf('/min')>-1||vt.indexOf('/h')>-1
       ||/perfus|contín|manuten/i.test(dv.ind+' '+(dv.freq||''));
     if(!isPerf) return;
-    rows.push({ind:dv.ind,p:p,perMin:/\/\s*kg\s*\/\s*min/i.test(dv.val)||dv.val.indexOf('/min')>-1});
+    rows.push({ind:dv.ind,p:p,perMin:/\/\s*kg\s*\/\s*min/i.test(vt)||vt.indexOf('/min')>-1});
   });
   return rows;
 }

@@ -46,6 +46,12 @@ const srv=http.createServer((q,r)=>{
     if(pages!==1)fail('folha de perfusões a '+wt+' kg imprime '+pages+' páginas (esperado 1)');
     await q.close();
   }
+  // calculadora de dose: máximos e cláusulas
+  const calc=async(id,w)=>pg.evaluate(([id,w])=>{showDet(DRUGS.findIndex(d=>d.id===id));var e=document.getElementById('calcwt');e.value=w;calcUpdate();return document.getElementById('calcout').innerText},[id,w]);
+  let t=await calc('adrenalina','20');if(!/excede o máximo/.test(t)||!/5000 μg/.test(t))fail('adrenalina 20 kg: máximo de 5 mg (unidade diferente) não aplicado');
+  t=await calc('naloxona','30');if(!/excede o máximo/.test(t)||!/2000 μg/.test(t))fail('naloxona 30 kg: máximo de 2 mg não aplicado');
+  t=await calc('midazolam','20');if(/20 μg – 40 μg/.test(t))fail('midazolam: idade "1–2 meses" lida como dose');
+  if(!/Bólus[\s\S]*3000 μg – 4000 μg/.test(t)||!/1\.2 mg\/h/.test(t))fail('midazolam EV: bólus/perfusão mal separados');
   if(errs.length)fail('erros JS: '+errs.slice(0,3).join(' | '));
   await b.close();srv.close();
   console.log(bad?bad+' falha(s)':'smoke OK: '+n+' fichas');process.exit(bad?1:0);

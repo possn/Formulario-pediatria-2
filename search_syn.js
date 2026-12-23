@@ -57,7 +57,7 @@ var SEARCH_SYN = {
 };
 // Termos clínicos → expressões que aparecem nas fichas
 var SEARCH_TERMS = {
-  convulsao:['convuls','epilept','status','mal epileptico','crise'], convulsoes:['convuls','epilept','status','crise'], crise:['convuls','epilept','crise'],
+  convulsao:['convuls','epilept','status','mal epileptico','crise epilept','crise convuls'], convulsoes:['convuls','epilept','status','crise epilept','crise convuls'], crise:['convuls','epilept','crise'],
   anafilaxia:['anafila'], anafilatico:['anafila'], choque:['choque','shock'], sepsis:['sepsis','sepse','septic'], sepse:['sepsis','sepse','septic'],
   pcr:['paragem','reanima','pcr'], paragem:['paragem','reanima'], intubacao:['intubacao','sequencia rapida','isr','bloqueio neuromuscular'],
   febre:['febre','antipiret','hipertermia'], dor:['dor','analgesi'], hipoglicemia:['hipoglic'], hipoglicemia_:['hipoglic'],
