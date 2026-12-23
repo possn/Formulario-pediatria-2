@@ -52,6 +52,10 @@ const srv=http.createServer((q,r)=>{
   t=await calc('naloxona','30');if(!/excede o máximo/.test(t)||!/2000 μg/.test(t))fail('naloxona 30 kg: máximo de 2 mg não aplicado');
   t=await calc('midazolam','20');if(/20 μg – 40 μg/.test(t))fail('midazolam: idade "1–2 meses" lida como dose');
   if(!/Bólus[\s\S]*3000 μg – 4000 μg/.test(t)||!/1\.2 mg\/h/.test(t))fail('midazolam EV: bólus/perfusão mal separados');
+  // idade em meses na folha de emergência
+  t=await pg.evaluate(()=>{openEmg();document.getElementById('emgw').value='11';document.getElementById('emgag').value='18';document.getElementById('emgagu').value='m';emgUpdate();return {fm:document.getElementById('emgout').innerText,pr:emgPrintDoc()}});
+  if(!/1,5 anos/.test(t.fm))fail('idade 18 meses não convertida em 1,5 anos nas fórmulas do TET');
+  if(!/IDADE <b>18 meses/.test(t.pr))fail('impressão não mostra a idade em meses');
   if(errs.length)fail('erros JS: '+errs.slice(0,3).join(' | '));
   await b.close();srv.close();
   console.log(bad?bad+' falha(s)':'smoke OK: '+n+' fichas');process.exit(bad?1:0);

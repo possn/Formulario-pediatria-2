@@ -825,6 +825,15 @@ a.algdrug{color:#0f5f6c;font-weight:600;border-bottom:1px dotted #0f5f6c;cursor:
 .emg-body{padding:0}.emg-tbl{columns:2;column-gap:0;border:1px solid #777;border-radius:0}.emg-r{padding:3px 6px;border-top:1px solid #bbb;break-inside:avoid}.emg-r:nth-child(even){background:#fff}.emg-t{font-size:12.5px}.emg-t small{font-size:10px}.emg-d{font-size:15px}.emg-vol{font-size:12px;min-width:80px}.emg-vol small{font-size:9.5px}.emg-r{padding:5px 7px!important}.emg-w .calc-inp{background:#fff!important;color:#000!important;box-shadow:none!important}
 .emg-g{font-size:8.5px;padding:2px 6px;background:#444!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.emg-et{margin-top:6px;border-radius:0;break-inside:avoid}.emg-et table{font-size:9px}.emg-et th,.emg-et td{padding:1px 5px}.emg-ef{font-size:9px;padding:2px 6px}.emg-ad{font-size:9px;padding:2px 6px}.emg-notes{font-size:9.5px;margin-top:6px}.emg-notes summary{display:none}.emg-notes ul{columns:2;margin:0;padding-left:12px}}
 .calc-warn{margin:6px 0 0;padding:8px 10px;border:1.5px solid #b3261e;background:#fdecea;color:#7a1511;border-radius:8px;font-size:13px;font-weight:600;line-height:1.35}.calc-dblk.over{border-left:4px solid #b3261e}
+.emg-w2{display:grid;grid-template-columns:1fr 1.15fr auto;gap:10px;align-items:end;margin-top:12px;max-width:520px}
+.emg-w2 label{display:block;min-width:0}.emg-w2 label>span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4d6068;margin:0 0 4px 2px}
+.emg-w2 .fw{display:flex;align-items:center;gap:6px;min-width:0}.emg-w2 .fw b{font-size:14px;color:#4d6068;font-weight:600}
+.emg-w2 .calc-inp{flex:1;min-width:0;max-width:none;width:100%;height:50px;font-size:20px}
+.emg-w2 select{flex:none;height:50px;border-radius:14px;background:var(--navy2);color:#fff;border:1px solid rgba(255,255,255,.12);padding:0 8px;font-size:14px;font-weight:600}
+.emg-w2 .emg-pr{height:50px;padding:0 16px;font-size:14px;border-radius:14px}
+.emg-pt .calc-inp::placeholder{color:#a9bcc2}
+.home-emg{grid-column:auto!important;flex-direction:column;align-items:flex-start!important;gap:8px!important;padding:14px!important}.home-emg .darr{display:none}.home-emg b{font-size:15px}.home-emg span{font-size:12.5px!important;line-height:1.3!important;display:block}.home-emg>div:not(.ag){line-height:1.3}.home-emg b{line-height:1.2;margin-bottom:2px}
+.ind-more{margin-top:4px}.ind-more>summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:13.5px;padding:8px 0;list-style:none}.ind-more>summary::-webkit-details-marker{display:none}.ind-more[open]>summary{display:none}
 </style>
 </head>
 <body>
@@ -1000,7 +1009,7 @@ window.addEventListener('load', function() {
 });
 
 // Versão da app (nome da cache do service worker) e aviso de nova versão
-var APP_VER='v112'; // tem de coincidir com CACHE em sw.js (validado em tools/validate.js)
+var APP_VER='v114'; // tem de coincidir com CACHE em sw.js (validado em tools/validate.js)
 function initSW(){
   if(!('serviceWorker' in navigator)) return;
   var hadCtl=!!navigator.serviceWorker.controller;
@@ -1067,8 +1076,8 @@ function buildHome(){
   if(fav.length) h+='<div class="fsec"><div class="flbl"><span class="fstar">★</span>Favoritos<em>'+fav.length+'</em></div><div class="fchips">'+favChips(fav)+'</div></div>';
   if(rec.length) h+='<div class="fsec rec"><div class="flbl">Vistos recentemente</div><div class="fchips scroll">'+favChips(rec)+'</div></div>';
   h+='<div class="cards">';
-  h+='<div class="home-alg home-emg" onclick="openEmg()"><div class="ag">'+glyph(0,22)+'</div><div><b>Emergência por peso</b><span>Doses e volumes de reanimação para o peso do doente</span></div><span class="darr">'+IC_RIGHT+'</span></div>';
-  h+='<div class="home-alg home-emg home-prf" onclick="openPrf()"><div class="ag">'+glyph(0,22)+'</div><div><b>Perfusões por peso</b><span>Diluição e ml/h das perfusões habituais para o peso do doente</span></div><span class="darr">'+IC_RIGHT+'</span></div>';  h+='<div class="home-alg" onclick="goTab(\'alg\')"><div class="ag">'+glyph(0,22)+'</div><div><b>Algoritmos</b><span>Reanimação, protocolos e técnicas da UCIEP</span></div><span class="darr">'+IC_RIGHT+'</span></div>';
+  h+='<div class="home-alg home-emg" onclick="openEmg()"><div class="ag">'+glyph(0,22)+'</div><div><b>Emergência por peso</b><span>Doses de reanimação para o peso</span></div><span class="darr">'+IC_RIGHT+'</span></div>';
+  h+='<div class="home-alg home-emg home-prf" onclick="openPrf()"><div class="ag">'+glyph(0,22)+'</div><div><b>Perfusões por peso</b><span>Diluição e ml/h das perfusões</span></div><span class="darr">'+IC_RIGHT+'</span></div>';  h+='<div class="home-alg" onclick="goTab(\'alg\')"><div class="ag">'+glyph(0,22)+'</div><div><b>Algoritmos</b><span>Reanimação, protocolos e técnicas da UCIEP</span></div><span class="darr">'+IC_RIGHT+'</span></div>';
 
   SECS.forEach(function(s,i){
     var drugs=secDrugs(s);
@@ -1222,8 +1231,10 @@ function openEmg(){
   var h='<div class="emg-hd"><button class="backbtn" onclick="goHome()">'+IC_LEFT+'Áreas terapêuticas</button>'
    +'<h2>Emergência por peso</h2><p>Doses das fichas de reanimação calculadas para o peso. Documento de apoio: confirmar sempre com o algoritmo vigente e o prescritor.</p>'
    +'<div class="emg-pt"><input class="calc-inp" id="emgpn" type="text" placeholder="Nome do doente (só impressão)" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" data-lpignore="true"><input class="calc-inp" id="emgpb" type="text" placeholder="Cama" maxlength="10" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></div>'
-   +'<div class="emg-w"><input class="calc-inp" id="emgw" type="number" inputmode="decimal" placeholder="Peso (kg)" min="0.3" max="150" step="0.1" oninput="emgUpdate()"><span class="calc-unit">kg</span><input class="calc-inp" id="emgag" type="number" inputmode="decimal" placeholder="Idade (anos)" min="0" max="25" step="0.1" oninput="emgUpdate()" autocomplete="off">'
-   +'<button type="button" class="actbtn" onclick="printEmg()">Imprimir</button></div></div><div id="emgout" class="emg-body"><p class="calc-empty">Insira o peso para calcular</p></div>';
+   +'<div class="emg-w2"><label><span>Peso</span><div class="fw"><input class="calc-inp" id="emgw" type="number" inputmode="decimal" placeholder="0" min="0.3" max="150" step="0.1" oninput="emgUpdate()"><b>kg</b></div></label>'
+   +'<label><span>Idade</span><div class="fw"><input class="calc-inp" id="emgag" type="number" inputmode="decimal" placeholder="—" min="0" max="300" step="any" oninput="emgUpdate()" autocomplete="off"><select id="emgagu" onchange="emgUpdate()" aria-label="Unidade da idade"><option value="a">anos</option><option value="m">meses</option></select></div></label>'
+   +'<button type="button" class="actbtn emg-pr" onclick="printEmg()">Imprimir</button></div></div>'
+   +'<div id="emgout" class="emg-body"><p class="calc-empty">Insira o peso para calcular</p></div>';
   var el=document.getElementById('s-emg');el.innerHTML=h;el.scrollTo(0,0);
   prevTab=curTab;curTab='emg';show('emg');
 }
@@ -1241,8 +1252,20 @@ function emgCalc(e,wt,pk){
 }
 var ET_TAB=[['Pré-termo','','2,5–3','','','0'],['RN','> 2','3–3,5','9','11','0–1'],['3 m','6','3,5','10','12','1'],['< 1','até 10','4','12,5','15,5','1'],['2','12','4,5','13','16','2'],['4','16','5','14','17','2'],['6','20','5,5','15','18','2'],['8','24','6','16','19','2'],['10','30','6,5','17','20','2–3'],['12','38','7','18','22','2–3'],['14','50','7,5','20','24','2–3']];
 var ET_AGE=[null,null,0.25,0.99,2,4,6,8,10,12,14];
+// idade em anos a partir do campo (anos ou meses)
+function emgAgeY(){
+  var v=parseFloat(String((document.getElementById('emgag')||{}).value||'').replace(',','.'));
+  if(!(v>=0))return NaN;
+  var u=document.getElementById('emgagu');return (u&&u.value==='m')?v/12:v;
+}
+function emgAgeTxt(){
+  var e=document.getElementById('emgag'),u=document.getElementById('emgagu');
+  var v=e&&String(e.value||'').trim();if(!v)return '';
+  return v+((u&&u.value==='m')?(parseFloat(v.replace(',','.'))===1?' mês':' meses'):' anos');
+}
 function emgEtHtml(){
-  var age=parseFloat(String((document.getElementById('emgag')||{}).value||'').replace(',','.')),hl=-1,fm='';
+  var age=emgAgeY(),hl=-1,fm='';
+  if(age>=0&&age<0.25)hl=1;
   if(age>=0){for(var i=ET_AGE.length-1;i>=2;i--){if(ET_AGE[i]!==null&&age>=ET_AGE[i]){hl=i;break}}
     if(age>=1){var t=age/4+4,b=age/2+12,n=age/2+15;fm='<div class="emg-ef">Fórmulas do serviço para '+emgFmt(age,'anos').replace(' anos',' anos')+': TET <b>'+emgFmt(t,'').trim()+'</b> · fixar a <b>'+emgFmt(b,'cm')+'</b> (boca) / <b>'+emgFmt(n,'cm')+'</b> (nariz)</div>'}}
   return '<div class="emg-et"><div class="emg-g">Tubo endotraqueal e lâmina</div>'+fm
@@ -1284,8 +1307,8 @@ var EMG_PRINT_CSS='@page{size:A4;margin:9mm}*{box-sizing:border-box}html,body{ma
 function emgPrintDoc(c){
   c=c||{o:'emgout',w:'emgw',pn:'emgpn',pb:'emgpb',ag:'emgag',t:'Emergência por peso'};
   var g=function(i){return i?((document.getElementById(i)||{}).value||'').trim():''};
-  var wt=g(c.w)||'—',pn=g(c.pn),pb=g(c.pb),ag=g(c.ag);
-  var big=(pn||pb||ag)?'<div class="pt"><span>DOENTE <b>'+E(pn||'—')+'</b></span><span>CAMA <b>'+E(pb||'—')+'</b></span>'+(ag?'<span>IDADE <b>'+E(ag)+' anos</b></span>':'')+'<span>PESO <b>'+E(wt)+' kg</b></span></div>':'';
+  var wt=g(c.w)||'—',pn=g(c.pn),pb=g(c.pb),ag=c.ag?emgAgeTxt():'';
+  var big=(pn||pb||ag)?'<div class="pt"><span>DOENTE <b>'+E(pn||'—')+'</b></span><span>CAMA <b>'+E(pb||'—')+'</b></span>'+(ag?'<span>IDADE <b>'+E(ag)+'</b></span>':'')+'<span>PESO <b>'+E(wt)+' kg</b></span></div>':'';
   var hd='<b>UCIP Pediatria — '+E(c.t)+' ('+E(wt)+' kg)</b> · '+APP_VER+' · impresso em '+E(new Date().toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}))
     +'<br><span>Documento de apoio; confirmar sempre com o algoritmo vigente e o prescritor antes de administrar.</span>';
   var body=(document.getElementById(c.o)||{}).innerHTML||'';
@@ -1518,8 +1541,11 @@ function showDet(idx){
   var inds='',doses='',prep='',ci='',alerts='',src='';
   if(d.indication&&d.indication.length){
     inds='<div class="card"><div class="ctit">Indicações</div><ul class="ilist">';
-    d.indication.forEach(function(x){inds+='<li>'+E(x)+'</li>';});
-    inds+='</ul></div>';
+    var _ni=d.indication.length;
+    d.indication.forEach(function(x,k){
+      if(_ni>5&&k===4)inds+='</ul><details class="ind-more"><summary>+ '+(_ni-4)+' indicações</summary><ul class="ilist">';
+      inds+='<li>'+E(x)+'</li>';});
+    inds+=(_ni>5?'</ul></details>':'</ul>')+'</div>';
   }
   if(d.dose&&d.dose.length){
     var perfW=buildPerfWidget(d);
