@@ -645,5 +645,77 @@ var DRUGS_EMERGENCIA = [
     "review": [
       "Ficha nova (23/12/2026)."
     ]
+  },
+  {
+    "id": "carvao_ativado",
+    "name": "Carvão activado",
+    "category": "emergencia",
+    "class": "Adsorvente intestinal — intoxicações",
+    "brands": "Charcodote 200 mg/ml suspensão oral (RU)",
+    "indication": [
+      "Redução da absorção de tóxicos no tubo digestivo",
+      "Eliminação activa de tóxicos (doses repetidas)"
+    ],
+    "dose": [
+      {
+        "ind": "Redução da absorção de tóxicos — RN",
+        "val": "1 g/kg",
+        "max": "—",
+        "freq": "Dose única, via oral",
+        "note": "BNFC 2020-21 (p. 898). Quanto mais cedo, mais eficaz; pode ainda ser eficaz até 1 h após a ingestão (mais tempo com libertação modificada ou antimuscarínicos) (BNFC p. 892)."
+      },
+      {
+        "ind": "Redução da absorção de tóxicos — 1 mês–11 anos",
+        "val": "1 g/kg",
+        "max": "50 g/dose",
+        "freq": "Dose única, via oral",
+        "note": "BNFC 2020-21 (p. 898)."
+      },
+      {
+        "ind": "Redução da absorção de tóxicos — 12–17 anos",
+        "val": "50 g",
+        "max": "—",
+        "freq": "Dose única, via oral",
+        "note": "BNFC 2020-21 (p. 898)."
+      },
+      {
+        "ind": "Eliminação activa de tóxicos — RN",
+        "val": "1 g/kg",
+        "max": "—",
+        "freq": "Cada 4 h, via oral; se não tolerado reduzir a dose e aumentar a frequência (pode comprometer a eficácia)",
+        "note": "BNFC 2020-21 (p. 898)."
+      },
+      {
+        "ind": "Eliminação activa de tóxicos — 1 mês–11 anos",
+        "val": "1 g/kg",
+        "max": "50 g/dose",
+        "freq": "Cada 4 h, via oral; se não tolerado reduzir a dose e aumentar a frequência (pode comprometer a eficácia)",
+        "note": "BNFC 2020-21 (p. 898)."
+      },
+      {
+        "ind": "Eliminação activa de tóxicos — 12–17 anos",
+        "val": "Inicial 50 g; depois 50 g cada 4 h (se não tolerado: 25 g cada 2 h, ou 12,5 g cada 1 h)",
+        "max": "—",
+        "freq": "Via oral",
+        "note": "BNFC 2020-21 (p. 898)."
+      }
+    ],
+    "prep": "Suspensão ou pó reconstituído pode misturar-se com bebidas (p. ex. cola dietética sem cafeína) ou sumos de fruta para mascarar o sabor (BNFC).",
+    "ci": [
+      "Não usar em intoxicação por derivados de petróleo, substâncias corrosivas, álcoois, malatião, cianetos e sais metálicos (incluindo ferro e lítio) (BNFC p. 892)"
+    ],
+    "alert": [
+      "⚠️ Cautela se doente comatoso ou sonolento (risco de aspiração: garantir via aérea protegida) e se motilidade gastrointestinal reduzida (risco de obstrução) (BNFC)",
+      "Doses repetidas reconhecidas pelo BNFC para: carbamazepina, dapsona, fenobarbital, quinino e teofilina (BNFC p. 892)",
+      "Se houver vómitos após a dose, tratá-los (p. ex. antiemético), porque reduzem a eficácia (BNFC)",
+      "Uma 2.ª dose pode ser necessária se a concentração do tóxico continuar a subir (libertação retardada ou esvaziamento gástrico lento) (BNFC)",
+      "Não se recomenda o uso de laxantes em associação; nas crianças pequenas risco de desequilíbrio hidroelectrolítico (BNFC)",
+      "Efeitos adversos: bezoar, obstipação, diarreia (BNFC)",
+      "Para o tóxico concreto, consultar o CIAV (BNFC remete para o NPIS/TOXBASE)"
+    ],
+    "source": "BNFC 2020-21, Carvão activado (p. 898) e Emergency treatment of poisoning (p. 892)",
+    "review": [
+      "Ficha nova (23/12/2026)."
+    ]
   }
 ];

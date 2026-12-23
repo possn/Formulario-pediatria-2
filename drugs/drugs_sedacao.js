@@ -1826,5 +1826,55 @@ var DRUGS_SEDACAO = [
     "review": [
       "Ficha nova (23/12/2026). Contra-indicações não transcritas; a ficha da neostigmina cita a associação neostigmina + glicopirrónio."
     ]
+  },
+  {
+    "id": "melatonina",
+    "name": "Melatonina",
+    "category": "sedacao",
+    "class": "Hormona pineal — hipnótico",
+    "brands": "Circadin 2 mg LP; Slenyto 1 mg e 5 mg LP",
+    "indication": [
+      "Insónia de início do sono e síndrome de fase atrasada do sono (início sob supervisão especializada; não licenciado)",
+      "Insónia em doentes com dificuldades de aprendizagem",
+      "Insónia com perturbação do espectro do autismo ou síndrome de Smith-Magenis (Slenyto, 2–17 anos)"
+    ],
+    "dose": [
+      {
+        "ind": "Insónia de início do sono / síndrome de fase atrasada do sono — oral, comprimidos de libertação modificada",
+        "val": "Criança: inicial 2–3 mg/dia durante 1–2 semanas; depois, se necessário, 4–6 mg/dia",
+        "max": "10 mg/dia",
+        "freq": "Antes de deitar",
+        "note": "BNFC 2020-21 (p. 312). Uso não licenciado."
+      },
+      {
+        "ind": "Insónia em doentes com dificuldades de aprendizagem — oral, libertação modificada",
+        "val": "Criança: inicial 2 mg 1×/dia; depois, se necessário, 4–6 mg 1×/dia",
+        "max": "10 mg/dia",
+        "freq": "30–60 min antes de deitar",
+        "note": "BNFC 2020-21 (p. 312). Se medidas de higiene do sono insuficientes; não licenciado."
+      },
+      {
+        "ind": "Insónia com autismo ou síndrome de Smith-Magenis — Slenyto, 2–17 anos",
+        "val": "Inicial 2 mg 1×/dia; depois, se necessário, 5 mg 1×/dia",
+        "max": "10 mg/dia",
+        "freq": "30–60 min antes de deitar",
+        "note": "BNFC 2020-21 (p. 312). Se medidas de higiene do sono insuficientes."
+      }
+    ],
+    "prep": "Comprimidos de libertação modificada tomados com ou após alimentos (BNFC).",
+    "ci": [
+      "Consultar o BNFC 2020-21 (melatonina): contra-indicações não transcritas"
+    ],
+    "alert": [
+      "Cautela em doença autoimune (o fabricante aconselha evitar; sem informação) (BNFC)",
+      "Insuficiência hepática: o fabricante aconselha evitar; insuficiência renal: sem informação, usar com cautela (BNFC)",
+      "Pouco se sabe sobre efeitos a longo prazo na criança; rever a necessidade de continuar a cada 6 meses (BNFC p. 311)",
+      "Usada também antes de RM, TC ou EEG (BNFC p. 311), sem posologia específica no BNFC",
+      "Interacções: BNFC 2020-21, Apêndice 1 (melatonina)"
+    ],
+    "source": "BNFC 2020-21, Melatonina (p. 311–312)",
+    "review": [
+      "Ficha nova (23/12/2026). Contra-indicações não transcritas. Sem posologia para uso em UCIP/sedação."
+    ]
   }
 ];
